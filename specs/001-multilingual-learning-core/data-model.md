@@ -71,7 +71,7 @@ Index: `{ courseId, level, skill }`, `{ courseId, placement, level }`.
 | `_id` | ObjectId | |
 | `courseId`, `level` | CourseId, Level | |
 | `status` | `in-progress \| completed \| abandoned` | see state transitions |
-| `exerciseIds` | string[] | 10–20 items, no duplicates in one session (FR-006) |
+| `exerciseIds` | string[] | 10–20 items, fewer only when the level has fewer available exercises (spec edge case); no duplicates in one session (FR-006) |
 | `reviewExerciseIds` | string[] | subset of `exerciseIds` that are due review items (≤ 30%) |
 | `attempts` | AnswerAttempt[] | embedded, in order |
 | `score` | `{ overall: %, perSkill: { [Skill]: % \| null } }` | set on completion (FR-019) |
@@ -108,7 +108,7 @@ Index: `{ courseId, completedAt }`.
 | `recommendedLevel` | Level \| null | set on completion |
 | `perSkill` | `{ [Skill]: % }` | |
 | `chosenLevel` | Level \| null | what the learner accepted or picked (FR-014) |
-| `startedAt`, `completedAt`, `elapsedMs` | date, date, number | `elapsedMs` ≤ 25 min |
+| `startedAt`, `completedAt`, `elapsedMs` | date, date, number | `elapsedMs` is informational only; no time limit is enforced (FR-013) |
 
 Older placement tests are kept for history (US2 scenario 4).
 
@@ -120,6 +120,7 @@ Older placement tests are kept for history (US2 scenario 4).
 | `courseId`, `exerciseId` | CourseId, string | unique together |
 | `fsrs` | FSRS card state (`due`, `stability`, `difficulty`, `reps`, `lapses`, `state`, `lastReview`) | from `ts-fsrs` (research R7) |
 | `history` | `{ at, result }[]` | |
+| `explained` | boolean | true if the learner read an explanation for the mistake that created or last lapsed this item; used for SC-010 |
 
 Index: `{ courseId, 'fsrs.due' }`.
 
@@ -144,6 +145,7 @@ only happens when the learner accepts.
 
 - **Progress overview** (FR-021): per course, aggregated from `Session` and `PlacementTest`:
   current level, overall score per session over time, mean per-skill score over the last 10
-  sessions, weakest `grammarTags` by error rate.
+  sessions, weakest `grammarTags` by error rate, and the first-review accuracy of explained
+  mistakes (SC-010).
 - **Export** (FR-024): JSON file with `LearnerProfile`, all `Session`, `PlacementTest` and
   `ReviewItem` documents, plus the format version.

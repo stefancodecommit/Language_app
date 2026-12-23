@@ -40,7 +40,8 @@ All of `npm test` and `npm run test:e2e` must pass before any commit (constituti
 npm run dev                 # Electron window + Vite hot reload
 ```
 
-On first start the setup screen offers the model download (~3 GB) or picking local files.
+On first start the setup screen offers the model download (~3 GB) or picking local files. The
+download runs in the background; practice can start straight away (FR-028).
 
 ## Validation scenarios
 
@@ -57,8 +58,9 @@ On first start the setup screen offers the model download (~3 GB) or picking loc
 | V9 | US4 | Do 3 sessions over (simulated) days with mistakes | History lists 3 sessions; earlier mistakes return as review items when due |
 | V10 | US4 | Export data, then delete all data | Readable JSON with all results; after delete, progress is empty |
 | V11 | All | Disconnect the network, run V1, V3 and V7 | All work (SC-009) |
-| V12 | All | Do V1 and V5 with keyboard only and a screen reader (Orca/NVDA) | Fully usable; axe reports no violations |
+| V12 | All | Do V1 and V5 with keyboard only, with a screen reader (Orca/NVDA), and at 200% zoom | Fully usable; nothing clipped at 200%; axe reports no violations |
 | V13 | Content | Break a level file (remove an `answers` field), restart | Clear error naming file, id and field; course hidden, others unaffected |
+| V14 | First run | Fresh install, accept the download, close the setup screen and start Spaans A1 | First exercise answered within 2 minutes; speaking items skipped with "nog niet beschikbaar" until the speech model is ready (SC-001) |
 
 Detailed request/response shapes: [contracts/local-api.md](./contracts/local-api.md). Content
 format: [contracts/content-format.md](./contracts/content-format.md).

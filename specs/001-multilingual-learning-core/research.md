@@ -74,6 +74,9 @@ Each entry records the decision, why it was chosen, and what else was considered
   WAV, and sends it to the server. The server writes it to a temporary file in the app data
   folder, transcribes it, and deletes the file immediately after scoring unless the learner chose
   to keep recordings (FR-010).
+- **Upload parsing**: `multer` parses the multipart upload in memory (WAV only, max 2 MB). It is
+  the standard, maintained Express middleware for file uploads; using `busboy` directly was
+  rejected as more code for the same result (constitution: runtime dependencies justified).
 - **Uncertain recognition**: whisper.cpp returns per-token probabilities; if the average is below
   a threshold (tuned in the SC-008 test) or the text is empty, the app asks the learner to try
   again (max 3 attempts, spec edge case).
@@ -117,12 +120,14 @@ Each entry records the decision, why it was chosen, and what else was considered
     blocks).
   - Start at A2. Block score ≥ 75% → move up a level; ≤ 33% → move down; otherwise stay for one
     more block, then stop.
-  - Stop when the level is settled (passed level N, failed N+1), at 8 blocks, or at 25 minutes.
+  - Stop when the level is settled (passed level N, failed N+1) or at 8 blocks. There is **no
+    time limit** (WCAG 2.2.1, constitution V): the screen shows elapsed time only, and the
+    learner can pause and resume at any time.
   - Result = highest level passed with ≥ 60%; all wrong → A1, everything passed → C2 (spec edge
     cases). The per-skill indication is the % correct per skill across all blocks.
   - State is saved after every answer, so the test can be resumed (FR-015).
 - **Rationale**: Simple, explainable and testable with fixed answer patterns (US2 independent test);
-  max ~48 items fits 25 minutes.
+  at most ~48 items is designed to fit about 25 minutes.
 - **Alternatives**: IRT/CAT (needs calibrated item difficulties from many learners — not
   available).
 
@@ -173,6 +178,10 @@ Each entry records the decision, why it was chosen, and what else was considered
   **not** in the installer: at first start a setup screen explains what will be downloaded, from
   where, and that no learner data is sent, then downloads them with SHA-256 checks. The learner
   can instead pick already-downloaded model files from disk, fully offline.
+- **First run without waiting (FR-028, SC-001)**: the download runs in the background and the
+  setup screen can be closed or skipped straight away. Practice works immediately: speaking
+  exercises are skipped with reason `speech-unavailable` and explanations report
+  `feature_unavailable` until their model is ready. Download progress stays visible in Settings.
 - **Rationale**: Keeps the installer small; this is the opt-in, disclosed, upload-free network use
   constitution I allows; after setup everything works offline (SC-009).
 

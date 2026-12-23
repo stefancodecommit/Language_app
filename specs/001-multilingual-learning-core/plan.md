@@ -24,7 +24,8 @@ bundles its own Node runtime.
 
 **Primary Dependencies**: Electron, electron-builder; Express, Mongoose, Zod; React, Vite,
 react-router, react-i18next, React Aria Components, @tanstack/react-query; node-llama-cpp
-(local LLM); whisper.cpp CLI (speech); ts-fsrs (spaced repetition). Content tooling: Piper TTS.
+(local LLM); whisper.cpp CLI (speech); multer (speech upload, R5); ts-fsrs (spaced repetition).
+Content tooling: Piper TTS.
 
 **Storage**: MongoDB Community (bundled `mongod`, per-user data folder, loopback only); course
 content as JSON + Opus audio files in `content/`.
@@ -59,7 +60,7 @@ WCAG 2.2 AA.
 | II. Test-First | Tests before code for every task; each user story has a Playwright e2e test of its acceptance scenarios; checker, scoring, FSRS and placement logic unit-tested; API integration tests use a real `mongod` (R11). | ✅ Pass |
 | III. Learning-Science Driven | Spaced repetition: FSRS, default parameters, retention 0.90 (R7); active recall: production exercises (translate, dictation, speak) in every session; immediate feedback after each answer. Measured by review accuracy (SC-006) and per-skill scores. | ✅ Pass |
 | IV. Multilingual Content as Data | Courses are folders of validated JSON + audio (contracts/content-format.md); new language = new folder; UTF-8/NFC; `scriptDirection` supports RTL; UI strings in react-i18next. | ✅ Pass |
-| V. Accessibility | React Aria Components; keyboard-only and screen-reader validation (V12); transcripts for all audio, shown after answering; result shown by text + icon, not colour alone; axe checks in component and e2e tests. | ✅ Pass |
+| V. Accessibility | React Aria Components; keyboard-only, screen-reader and 200% zoom validation (V12); no time limits (placement shows elapsed time only, R8); transcripts for all audio, shown after answering; result shown by text + icon, not colour alone; axe checks in component and e2e tests. | ✅ Pass |
 | Stack & Constraints | MERN locally: MongoDB, Express, React, Node (Electron). Desktop shell chosen: Electron. Every runtime dependency justified in research.md. | ✅ Pass |
 | Development Workflow | Followed spec → plan; tasks next. | ✅ Pass |
 
@@ -76,7 +77,7 @@ specs/001-multilingual-learning-core/
 ├── plan.md              # This file
 ├── research.md          # Phase 0: decisions R1–R13
 ├── data-model.md        # Phase 1: collections, fields, state transitions
-├── quickstart.md        # Phase 1: setup, tests, validation scenarios V1–V13
+├── quickstart.md        # Phase 1: setup, tests, validation scenarios V1–V14
 ├── contracts/
 │   ├── local-api.md     # UI ↔ server HTTP API
 │   └── content-format.md# Course content files

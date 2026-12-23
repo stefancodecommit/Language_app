@@ -26,6 +26,11 @@ already a usable product.
 contained all four skill types, that feedback appeared after each answer, and that a session
 score with a per-skill breakdown was shown at the end.
 
+**Learning method**: active recall (the learner produces answers in writing, dictation and
+speaking, not only recognises them) and immediate feedback after every answer. Effect on the
+learner is measured by the per-skill score trend per level over sessions (FR-021) and by review
+accuracy (SC-006).
+
 **Acceptance Scenarios**:
 
 1. **Given** the learner has not chosen a course, **When** they open the app, **Then** they can
@@ -89,6 +94,10 @@ but practice with right/wrong feedback (US1) already works without them.
 explanation, and confirm it names the conjugation error, shows the correct form and is written in
 Dutch.
 
+**Learning method**: corrective feedback that explains the learner's own error. Effect on the
+learner is measured by how often explained mistakes are answered correctly when they return as
+review items (SC-010).
+
 **Acceptance Scenarios**:
 
 1. **Given** an incorrect answer, **When** the learner requests an explanation, **Then** an
@@ -124,8 +133,8 @@ reappear in later sessions as review items.
    results, kept separate from other courses.
 2. **Given** the learner made a mistake in an earlier session, **When** that item becomes due for
    review, **Then** it is included in a later session.
-3. **Given** the learner consistently scores at least 80% at their current level over the last
-   five sessions, **When** they finish a session, **Then** the app suggests moving to the next
+3. **Given** the learner's average score at their current level over the last five sessions is
+   at least 80%, **When** they finish a session, **Then** the app suggests moving to the next
    level.
 4. **Given** the learner closes and reopens the app, **When** they view progress, **Then** all
    earlier results are still there.
@@ -144,6 +153,8 @@ reappear in later sessions as review items.
   app says so, the affected feature is turned off, and the rest of the app keeps working.
 - The local AI's explanation contradicts the expected answer in the content: the content's
   expected answer wins and is always shown.
+- The speech model is still downloading or failed to install: speaking exercises are skipped as
+  with no microphone, and the learner is told why.
 - The learner has no audio output: listening exercises offer to be skipped; the transcript is
   shown only after answering or skipping.
 - A writing answer contains a small typo or a missing accent (e.g. "pao" for "pão"): it is marked
@@ -201,8 +212,9 @@ reappear in later sessions as review items.
 
 - **FR-012**: Each course MUST offer a placement test covering all four skills that recommends one
   CEFR level from A1 to C2.
-- **FR-013**: The placement test MUST adapt its difficulty to previous answers and MUST take no
-  more than 25 minutes for a typical learner.
+- **FR-013**: The placement test MUST adapt its difficulty to previous answers and MUST be
+  designed to take about 25 minutes for a typical learner (at most 8 blocks of questions). It
+  MUST NOT impose a time limit: the learner can pause and resume at any time (WCAG 2.2.1).
 - **FR-014**: The learner MUST be able to skip the test (start at A1), accept the recommended
   level, or choose a different level.
 - **FR-015**: Placement progress MUST be saved so the test can be resumed after interruption.
@@ -240,6 +252,10 @@ reappear in later sessions as review items.
   and incorrect feedback MUST NOT be conveyed by colour alone.
 - **FR-027**: The app's interface MUST be in Dutch, with interface texts kept separate from code
   so other interface languages can be added later.
+- **FR-028**: On first start the learner MUST be able to begin practising immediately. The
+  one-time model download (after consent) runs in the background; until a model is ready, the
+  feature that needs it (speaking or explanations) shows "nog niet beschikbaar" and speaking
+  exercises are skipped without lowering the score.
 
 ### Key Entities
 
@@ -263,7 +279,7 @@ reappear in later sessions as review items.
 
 - **SC-001**: A new learner can choose a course and finish their first exercise within 2 minutes
   of opening the app for the first time.
-- **SC-002**: A learner can complete a placement test in at most 25 minutes, and in a test with 10
+- **SC-002**: 90% of learners complete a placement test in 25 minutes or less, and in a test with 10
   learners of known level, at least 8 are placed at their known level or one level away.
 - **SC-003**: Feedback on an answer appears within 2 seconds in 95% of cases; an explanation
   appears within 10 seconds in 95% of cases.
@@ -278,6 +294,8 @@ reappear in later sessions as review items.
   least 90% of correct spoken answers as correct (tested with 100 recorded answers).
 - **SC-009**: With the network disconnected, every feature (including explanations and speech
   recognition) works for a full session.
+- **SC-010**: At least 70% of mistakes for which the learner read an explanation are answered
+  correctly at their first review.
 
 ## Assumptions
 

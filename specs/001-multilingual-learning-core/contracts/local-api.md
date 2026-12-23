@@ -35,7 +35,7 @@ against them.
 | `GET /sessions/:id` | Resume a session | same as above plus `attempts[]` |
 | `POST /sessions/:id/answers` | Submit `{ exerciseId, response }` (text or choice) | `AttemptFeedback` |
 | `POST /sessions/:id/answers/speech` | `multipart/form-data`: `exerciseId`, `audio` (16 kHz mono WAV) | `AttemptFeedback`, or `422 speech_uncertain` with `{ triesLeft }` |
-| `POST /sessions/:id/skip` | Skip `{ exerciseId, reason: "no-microphone" \| "no-audio" }` | `AttemptFeedback` (`result: skipped`) |
+| `POST /sessions/:id/skip` | Skip `{ exerciseId, reason: "no-microphone" \| "no-audio" \| "speech-unavailable" }` | `AttemptFeedback` (`result: skipped`) |
 | `POST /sessions/:id/complete` | Finish the session | `SessionSummary` |
 | `DELETE /sessions/:id` | Abandon an in-progress session | `204` |
 
@@ -74,7 +74,7 @@ chosenLevel }`.
 
 | Method & path | Purpose | Response |
 |---|---|---|
-| `GET /courses/:courseId/progress` | Progress overview (FR-021) | `{ currentLevel, sessions: [{ completedAt, level, overall }], perSkill, weakTags[], dueReviews }` |
+| `GET /courses/:courseId/progress` | Progress overview (FR-021) | `{ currentLevel, sessions: [{ completedAt, level, overall }], perSkill, weakTags[], dueReviews, explainedReviewAccuracy }` |
 | `GET /courses/:courseId/sessions?limit&before` | Session history (FR-020) | `SessionSummary & { id, level, completedAt }[]` |
 
 ## Data control (FR-024)
