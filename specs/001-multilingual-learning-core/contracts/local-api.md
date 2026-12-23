@@ -88,7 +88,7 @@ chosenLevel }`.
 
 | Method & path | Purpose | Response |
 |---|---|---|
-| `GET /models` | Model status `{ id, purpose, sizeBytes, state: missing \| downloading \| ready \| invalid }[]` | list |
+| `GET /models` | Model status `{ id, purpose, sizeBytes, source, fallback?, state: missing \| downloading \| ready \| invalid, progress?, error? }[]` | list |
 | `POST /models/:id/download` | Start the one-time download (opt-in) | `202` |
 | `POST /models/:id/import` | Use a local file `{ path }` (chosen via the desktop file dialog) | `200` after checksum check |
 

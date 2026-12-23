@@ -1,10 +1,29 @@
-# Python-generated files
-__pycache__/
-*.py[oc]
-build/
+# Dependencies and build output
+node_modules/
 dist/
-wheels/
-*.egg-info
+out/
+build/
+.vite/
+*.tsbuildinfo
 
-# Virtual environments
-.venv
+# Tests and coverage
+coverage/
+test-results/
+playwright-report/
+
+# Downloaded binaries and AI models (fetched by scripts, never committed)
+bin/
+models/
+
+# Local app data, logs, env
+.data/
+*.log
+.env*
+
+# Editors / OS
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+.idea/
+.vscode/

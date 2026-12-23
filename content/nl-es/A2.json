@@ -1,0 +1,283 @@
+{
+  "formatVersion": 1,
+  "courseId": "nl-es",
+  "level": "A2",
+  "exercises": [
+    {
+      "id": "nl-es.A2.r.0001",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Ayer fui al mercado con mi madre. Compramos fruta, pan y queso. Después comimos en un restaurante pequeño cerca de la plaza.",
+        "text": "Met wie ging de schrijver naar de markt?"
+      },
+      "choices": ["met zijn of haar moeder", "met een vriend", "alleen"],
+      "answers": ["met zijn of haar moeder"],
+      "grammarTags": ["preterite"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A2.r.0002",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Ayer fui al mercado con mi madre. Compramos fruta, pan y queso. Después comimos en un restaurante pequeño cerca de la plaza.",
+        "text": "Wat kochten ze níet?"
+      },
+      "choices": ["vis", "fruit", "kaas"],
+      "answers": ["vis"],
+      "grammarTags": ["food"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A2.r.0003",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Ayer fui al mercado con mi madre. Compramos fruta, pan y queso. Después comimos en un restaurante pequeño cerca de la plaza.",
+        "text": "Waar aten ze?"
+      },
+      "choices": ["in een klein restaurant", "thuis", "op de markt"],
+      "answers": ["in een klein restaurant"],
+      "grammarTags": ["places"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A2.r.0004",
+      "skill": "reading",
+      "type": "text-answer",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Mañana va a llover en el norte, pero en el sur hará sol.",
+        "text": "Welk Spaans woord in de tekst beschrijft het weer in het zuiden?"
+      },
+      "answers": ["sol"],
+      "grammarTags": ["weather", "future"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.r.0005",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "El tren a Madrid sale del andén 4 a las 10:15.",
+        "text": "Van welk perron vertrekt de trein?"
+      },
+      "choices": ["4", "10", "15"],
+      "answers": ["4"],
+      "grammarTags": ["travel"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.w.0001",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Gisteren heb ik een boek gelezen."
+      },
+      "answers": ["Ayer leí un libro."],
+      "acceptAlso": ["Ayer yo leí un libro."],
+      "grammarTags": ["preterite"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A2.w.0002",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "We gaan morgen naar het strand."
+      },
+      "answers": ["Mañana vamos a la playa."],
+      "acceptAlso": [
+        "Vamos a la playa mañana.",
+        "Mañana vamos a ir a la playa.",
+        "Vamos a ir a la playa mañana."
+      ],
+      "grammarTags": ["ir-a", "future"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A2.w.0003",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul de juiste vorm in (verleden tijd).",
+      "prompt": {
+        "text": "Ayer yo ___ a las ocho. (levantarse)"
+      },
+      "answers": ["me levanté"],
+      "grammarTags": ["preterite", "reflexive"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A2.w.0004",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Mijn zus is langer dan ik."
+      },
+      "answers": ["Mi hermana es más alta que yo."],
+      "grammarTags": ["comparatives"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.w.0005",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Ser of estar? Vul de juiste vorm in.",
+      "prompt": {
+        "text": "La sopa ___ fría."
+      },
+      "answers": ["está"],
+      "grammarTags": ["ser-estar"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.l.0001",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Waar gaat de persoon dit weekend heen?",
+      "prompt": {
+        "audio": "audio/A2/nl-es.A2.l.0001.ogg"
+      },
+      "transcript": "Este fin de semana voy a visitar a mis abuelos en Toledo.",
+      "choices": ["naar de grootouders", "naar het werk", "naar de dokter"],
+      "answers": ["naar de grootouders"],
+      "grammarTags": ["ir-a"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A2.l.0002",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A2/nl-es.A2.l.0002.ogg"
+      },
+      "transcript": "El año pasado viajé a México.",
+      "answers": ["El año pasado viajé a México."],
+      "grammarTags": ["preterite"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A2.l.0003",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Hoeveel kost het?",
+      "prompt": {
+        "audio": "audio/A2/nl-es.A2.l.0003.ogg"
+      },
+      "transcript": "Son doce euros con cincuenta.",
+      "choices": ["€ 12,50", "€ 2,50", "€ 15,20"],
+      "answers": ["€ 12,50"],
+      "grammarTags": ["numbers", "shopping"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A2.l.0004",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A2/nl-es.A2.l.0004.ogg"
+      },
+      "transcript": "Necesito comprar un billete de tren.",
+      "answers": ["Necesito comprar un billete de tren."],
+      "grammarTags": ["travel"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.l.0005",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Hoe is het weer?",
+      "prompt": {
+        "audio": "audio/A2/nl-es.A2.l.0005.ogg"
+      },
+      "transcript": "Hace mucho calor hoy.",
+      "choices": ["het is erg warm", "het regent", "het is koud"],
+      "answers": ["het is erg warm"],
+      "grammarTags": ["weather"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.s.0001",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Gisteren ben ik naar de bioscoop gegaan.",
+      "prompt": {
+        "text": "Gisteren ben ik naar de bioscoop gegaan.",
+        "audio": "audio/A2/nl-es.A2.s.0001.ogg"
+      },
+      "transcript": "Ayer fui al cine.",
+      "answers": ["Ayer fui al cine."],
+      "grammarTags": ["preterite"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A2.s.0002",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Mag ik de rekening, alstublieft?",
+      "prompt": {
+        "text": "Mag ik de rekening, alstublieft?",
+        "audio": "audio/A2/nl-es.A2.s.0002.ogg"
+      },
+      "transcript": "La cuenta, por favor.",
+      "answers": ["La cuenta, por favor."],
+      "acceptAlso": ["¿Me trae la cuenta, por favor?", "¿Me da la cuenta, por favor?"],
+      "grammarTags": ["restaurant"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A2.s.0003",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik ga morgen werken.",
+      "prompt": {
+        "text": "Ik ga morgen werken.",
+        "audio": "audio/A2/nl-es.A2.s.0003.ogg"
+      },
+      "transcript": "Mañana voy a trabajar.",
+      "answers": ["Mañana voy a trabajar."],
+      "acceptAlso": ["Voy a trabajar mañana."],
+      "grammarTags": ["ir-a"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A2.s.0004",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik woon al drie jaar in Utrecht.",
+      "prompt": {
+        "text": "Ik woon al drie jaar in Utrecht.",
+        "audio": "audio/A2/nl-es.A2.s.0004.ogg"
+      },
+      "transcript": "Vivo en Utrecht desde hace tres años.",
+      "answers": ["Vivo en Utrecht desde hace tres años."],
+      "acceptAlso": ["Hace tres años que vivo en Utrecht.", "Llevo tres años viviendo en Utrecht."],
+      "grammarTags": ["desde-hace"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.s.0005",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Wat heb je in het weekend gedaan?",
+      "prompt": {
+        "text": "Wat heb je in het weekend gedaan?",
+        "audio": "audio/A2/nl-es.A2.s.0005.ogg"
+      },
+      "transcript": "¿Qué hiciste el fin de semana?",
+      "answers": ["¿Qué hiciste el fin de semana?"],
+      "grammarTags": ["preterite", "questions"],
+      "placement": false
+    }
+  ]
+}

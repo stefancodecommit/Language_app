@@ -32,19 +32,19 @@ on its own.
 
 **Purpose**: Replace the Python scaffold with the Node workspace layout and its tooling
 
-- [ ] T001 Remove the Python scaffold (`pyproject.toml`, `.python-version`, `src/language_app/`) and rewrite `.gitignore` for Node (node_modules, dist, out, .vite, coverage, test-results, playwright-report, `bin/`, `models/`) per R13
-- [ ] T002 Create root `package.json` with npm workspaces (`apps/*`, `packages/*`) and scripts `dev`, `build`, `test`, `test:e2e`, `content:validate`, `content:audio`, `fetch:binaries`, `eval:explanations`, `eval:speech`; add `.nvmrc` with `26`
-- [ ] T003 [P] Create `tsconfig.base.json` (strict, ES2023, NodeNext) and extend it from each workspace's `tsconfig.json`
-- [ ] T004 [P] Configure ESLint (typescript-eslint, eslint-plugin-react-hooks, eslint-plugin-jsx-a11y) and Prettier in `eslint.config.js` and `.prettierrc`
-- [ ] T005 [P] Create the `packages/shared` workspace (`packages/shared/package.json`, `packages/shared/src/index.ts`) with Zod as dependency
-- [ ] T006 [P] Create the `apps/server` workspace (`apps/server/package.json`, `apps/server/src/index.ts`) with express, mongoose, multer, zod and dev deps vitest, supertest, mongodb-memory-server
-- [ ] T007 [P] Create the `apps/web` workspace with Vite + React + TypeScript (`apps/web/package.json`, `apps/web/vite.config.ts`, `apps/web/index.html`, `apps/web/src/main.tsx`) with react-router, react-i18next, react-aria-components, @tanstack/react-query and dev deps @testing-library/react, vitest-axe, jsdom
-- [ ] T008 [P] Create the `apps/desktop` Electron workspace (`apps/desktop/package.json`, `apps/desktop/src/main.ts`, `apps/desktop/src/preload.ts`, `apps/desktop/electron-builder.yml`) per R1
-- [ ] T009 Configure Vitest projects for shared, server, web and tools in `vitest.workspace.ts`, with coverage reporting
-- [ ] T010 [P] Configure Playwright for Electron in `playwright.config.ts` and a launch fixture in `e2e/fixtures/app.ts` that starts the built app with `LANGAPP_FAKE_SPEECH=1`, `LANGAPP_FAKE_LLM=1` and a temporary data directory
-- [ ] T011 Write failing tests in `tools/binaries/fetch.test.ts` (mocked downloads): a checksum mismatch is rejected and the partial file removed; an unsupported platform gives a clear error; an already-present binary with a valid checksum is not downloaded again
-- [ ] T012 Write `tools/binaries/fetch.ts` and `tools/binaries/manifest.json`: download pinned `mongod` and `whisper-cli` builds for the current platform into `bin/<platform>/`, verifying SHA-256 (R3, R5)
-- [ ] T013 [P] Rewrite `README.md`: what the app is, prerequisites, and a link to `specs/001-multilingual-learning-core/quickstart.md`
+- [X] T001 Remove the Python scaffold (`pyproject.toml`, `.python-version`, `src/language_app/`) and rewrite `.gitignore` for Node (node_modules, dist, out, .vite, coverage, test-results, playwright-report, `bin/`, `models/`) per R13
+- [X] T002 Create root `package.json` with npm workspaces (`apps/*`, `packages/*`) and scripts `dev`, `build`, `test`, `test:e2e`, `content:validate`, `content:audio`, `fetch:binaries`, `eval:explanations`, `eval:speech`; add `.nvmrc` with `26`
+- [X] T003 [P] Create `tsconfig.base.json` (strict, ES2023, NodeNext) and extend it from each workspace's `tsconfig.json`
+- [X] T004 [P] Configure ESLint (typescript-eslint, eslint-plugin-react-hooks, eslint-plugin-jsx-a11y) and Prettier in `eslint.config.js` and `.prettierrc`
+- [X] T005 [P] Create the `packages/shared` workspace (`packages/shared/package.json`, `packages/shared/src/index.ts`) with Zod as dependency
+- [X] T006 [P] Create the `apps/server` workspace (`apps/server/package.json`, `apps/server/src/index.ts`) with express, mongoose, multer, zod and dev deps vitest, supertest, mongodb-memory-server
+- [X] T007 [P] Create the `apps/web` workspace with Vite + React + TypeScript (`apps/web/package.json`, `apps/web/vite.config.ts`, `apps/web/index.html`, `apps/web/src/main.tsx`) with react-router, react-i18next, react-aria-components, @tanstack/react-query and dev deps @testing-library/react, vitest-axe, jsdom
+- [X] T008 [P] Create the `apps/desktop` Electron workspace (`apps/desktop/package.json`, `apps/desktop/src/main.ts`, `apps/desktop/src/preload.ts`, `apps/desktop/electron-builder.yml`) per R1
+- [X] T009 Configure Vitest projects for shared, server, web and tools in `vitest.workspace.ts`, with coverage reporting
+- [X] T010 [P] Configure Playwright for Electron in `playwright.config.ts` and a launch fixture in `e2e/fixtures/app.ts` that starts the built app with `LANGAPP_FAKE_SPEECH=1`, `LANGAPP_FAKE_LLM=1` and a temporary data directory
+- [X] T011 Write failing tests in `tools/binaries/fetch.test.ts` (mocked downloads): a checksum mismatch is rejected and the partial file removed; an unsupported platform gives a clear error; an already-present binary with a valid checksum is not downloaded again
+- [X] T012 Write `tools/binaries/fetch.ts` and `tools/binaries/manifest.json`: download pinned `mongod` and `whisper-cli` builds for the current platform into `bin/<platform>/`, verifying SHA-256 (R3, R5)
+- [X] T013 [P] Rewrite `README.md`: what the app is, prerequisites, and a link to `specs/001-multilingual-learning-core/quickstart.md`
 
 ---
 
@@ -57,66 +57,66 @@ model setup, desktop process supervision, and the UI shell
 
 ### Shared schemas
 
-- [ ] T014 [P] Write failing tests in `packages/shared/tests/content-schema.test.ts`: the three example exercises and the manifest in contracts/content-format.md pass; each validation rule 2–5 fails with a path naming file, exercise id and field
-- [ ] T015 [P] Define enums `Level` (ordered A1–C2), `Skill`, `Result`, `ExerciseType` and the `CourseId` pattern in `packages/shared/src/enums.ts` (data-model.md "Common types")
-- [ ] T016 Implement the content Zod schema in `packages/shared/src/content/schema.ts` per contracts/content-format.md, enforcing data-model.md Course.sourceLang, Course.scriptDirection, Course.levels, Course.contentVersion and Exercise._id, Exercise.courseId, Exercise.level, Exercise.skill, Exercise.type, Exercise.prompt, Exercise.choices, Exercise.answers, Exercise.transcript, Exercise.readingAid; add `tools/content/export-schema.ts` that writes `content/schema.json`
-- [ ] T017 [P] Define the shared error envelope and error codes in `packages/shared/src/api/common.ts` (contracts/local-api.md "Common rules")
+- [X] T014 [P] Write failing tests in `packages/shared/tests/content-schema.test.ts`: the three example exercises and the manifest in contracts/content-format.md pass; each validation rule 2–5 fails with a path naming file, exercise id and field
+- [X] T015 [P] Define enums `Level` (ordered A1–C2), `Skill`, `Result`, `ExerciseType` and the `CourseId` pattern in `packages/shared/src/enums.ts` (data-model.md "Common types")
+- [X] T016 Implement the content Zod schema in `packages/shared/src/content/schema.ts` per contracts/content-format.md, enforcing data-model.md Course.sourceLang, Course.scriptDirection, Course.levels, Course.contentVersion and Exercise._id, Exercise.courseId, Exercise.level, Exercise.skill, Exercise.type, Exercise.prompt, Exercise.choices, Exercise.answers, Exercise.transcript, Exercise.readingAid; add `tools/content/export-schema.ts` that writes `content/schema.json`
+- [X] T017 [P] Define the shared error envelope and error codes in `packages/shared/src/api/common.ts` (contracts/local-api.md "Common rules")
 
 ### Secure local server
 
-- [ ] T018 [P] Create the test DB helper `apps/server/tests/helpers/db.ts` (starts a real `mongod` with mongodb-memory-server, clears collections between tests)
-- [ ] T019 [P] Write failing integration tests in `apps/server/tests/integration/security.test.ts`: missing or wrong token → 401, wrong `Host` header → 403, correct token and `127.0.0.1:<port>` → 200, errors use the shared envelope
-- [ ] T020 Implement the Express app with JSON parsing, token auth, Host check and error handler in `apps/server/src/app.ts`, `apps/server/src/middleware/auth.ts`, `apps/server/src/middleware/errors.ts` (R2)
-- [ ] T021 Implement the MongoDB connection module in `apps/server/src/db.ts` (URI from env, NFC-normalising string setter plugin)
+- [X] T018 [P] Create the test DB helper `apps/server/tests/helpers/db.ts` (starts a real `mongod` with mongodb-memory-server, clears collections between tests)
+- [X] T019 [P] Write failing integration tests in `apps/server/tests/integration/security.test.ts`: missing or wrong token → 401, wrong `Host` header → 403, correct token and `127.0.0.1:<port>` → 200, errors use the shared envelope
+- [X] T020 Implement the Express app with JSON parsing, token auth, Host check and error handler in `apps/server/src/app.ts`, `apps/server/src/middleware/auth.ts`, `apps/server/src/middleware/errors.ts` (R2)
+- [X] T021 Implement the MongoDB connection module in `apps/server/src/db.ts` (URI from env, NFC-normalising string setter plugin)
 
 ### Content models and import
 
-- [ ] T022 [P] Write failing tests in `apps/server/tests/integration/content-models.test.ts` for Course and Exercise schema rules and indexes
-- [ ] T023 [P] Implement the Course model in `apps/server/src/models/course.ts` (data-model.md Course._id, Course.name, Course.sourceLang, Course.targetLang, Course.scriptDirection, Course.levels, Course.contentVersion, Course.speechLanguage)
-- [ ] T024 [P] Implement the Exercise model with indexes `{courseId, level, skill}` and `{courseId, placement, level}` in `apps/server/src/models/exercise.ts` (data-model.md Exercise._id, Exercise.courseId, Exercise.level, Exercise.skill, Exercise.type, Exercise.instruction, Exercise.prompt, Exercise.choices, Exercise.answers, Exercise.acceptAlso, Exercise.readingAid, Exercise.grammarTags, Exercise.transcript, Exercise.placement)
-- [ ] T025 [P] Write failing tests in `apps/server/tests/integration/content-import.test.ts` with fixture courses in `apps/server/tests/fixtures/content/`: valid course imports; unchanged `contentVersion` skips import; changed version re-imports; missing audio or invalid field rejects the whole course with the error format of rule 7 while another valid course still imports; strings are NFC-normalised
-- [ ] T026 Implement the content importer in `apps/server/src/services/content/import.ts` (validation rules 1–7 of contracts/content-format.md, errors exposed for `/system/status`)
+- [X] T022 [P] Write failing tests in `apps/server/tests/integration/content-models.test.ts` for Course and Exercise schema rules and indexes
+- [X] T023 [P] Implement the Course model in `apps/server/src/models/course.ts` (data-model.md Course._id, Course.name, Course.sourceLang, Course.targetLang, Course.scriptDirection, Course.levels, Course.contentVersion, Course.speechLanguage)
+- [X] T024 [P] Implement the Exercise model with indexes `{courseId, level, skill}` and `{courseId, placement, level}` in `apps/server/src/models/exercise.ts` (data-model.md Exercise._id, Exercise.courseId, Exercise.level, Exercise.skill, Exercise.type, Exercise.instruction, Exercise.prompt, Exercise.choices, Exercise.answers, Exercise.acceptAlso, Exercise.readingAid, Exercise.grammarTags, Exercise.transcript, Exercise.placement)
+- [X] T025 [P] Write failing tests in `apps/server/tests/integration/content-import.test.ts` with fixture courses in `apps/server/tests/fixtures/content/`: valid course imports; unchanged `contentVersion` skips import; changed version re-imports; missing audio or invalid field rejects the whole course with the error format of rule 7 while another valid course still imports; strings are NFC-normalised
+- [X] T026 Implement the content importer in `apps/server/src/services/content/import.ts` (validation rules 1–7 of contracts/content-format.md, errors exposed for `/system/status`)
 
 ### Learner profile and system status
 
-- [ ] T027 [P] Write failing tests in `apps/server/tests/integration/profile.test.ts` for `GET /courses` (only courses with content), `GET/PATCH /profile`, `PUT /profile/courses/:courseId/level` (rejects levels without content) and `GET /system/status`
-- [ ] T028 Implement the LearnerProfile model in `apps/server/src/models/learner-profile.ts`, created on first start (data-model.md LearnerProfile._id, LearnerProfile.uiLanguage, LearnerProfile.activeCourseId, LearnerProfile.courses, LearnerProfile.keepRecordings, LearnerProfile.features, LearnerProfile.createdAt)
-- [ ] T029 Define the profile and course API schemas in `packages/shared/src/api/profile.ts` and implement `apps/server/src/routes/courses.ts`, `apps/server/src/routes/profile.ts`, `apps/server/src/routes/system.ts`
+- [X] T027 [P] Write failing tests in `apps/server/tests/integration/profile.test.ts` for `GET /courses` (only courses with content), `GET/PATCH /profile`, `PUT /profile/courses/:courseId/level` (rejects levels without content) and `GET /system/status`
+- [X] T028 Implement the LearnerProfile model in `apps/server/src/models/learner-profile.ts`, created on first start (data-model.md LearnerProfile._id, LearnerProfile.uiLanguage, LearnerProfile.activeCourseId, LearnerProfile.courses, LearnerProfile.keepRecordings, LearnerProfile.features, LearnerProfile.createdAt)
+- [X] T029 Define the profile and course API schemas in `packages/shared/src/api/profile.ts` and implement `apps/server/src/routes/courses.ts`, `apps/server/src/routes/profile.ts`, `apps/server/src/routes/system.ts`
 
 ### Answer checker (used by US1 and US2)
 
-- [ ] T030 [P] Write failing unit tests in `apps/server/tests/unit/checker.test.ts` covering R6: normalisation (NFC, case, spaces, `¿¡.,!?;:"'`), accepted alternatives, missing-diacritic → almost, one typo in answers ≥ 4 letters → almost, shorter answers strict, diff positions, mistake categories (missing word, extra word, wrong word, word order, accent), speaking mode ignoring diacritics and punctuation
-- [ ] T031 Implement the checker as a pure function in `apps/server/src/services/checker/index.ts`, returning the values for data-model.md AnswerAttempt.result and AnswerAttempt.diff
+- [X] T030 [P] Write failing unit tests in `apps/server/tests/unit/checker.test.ts` covering R6: normalisation (NFC, case, spaces, `¿¡.,!?;:"'`), accepted alternatives, missing-diacritic → almost, one typo in answers ≥ 4 letters → almost, shorter answers strict, diff positions, mistake categories (missing word, extra word, wrong word, word order, accent), speaking mode ignoring diacritics and punctuation
+- [X] T031 Implement the checker as a pure function in `apps/server/src/services/checker/index.ts`, returning the values for data-model.md AnswerAttempt.result and AnswerAttempt.diff
 
 ### Model setup and feature availability (R4, R5, R12)
 
-- [ ] T032 [P] Write failing tests in `apps/server/tests/integration/models.test.ts`: `GET /models` states; download writes to the models folder and verifies SHA-256 (mismatch → `invalid`); import from a local path verifies checksum; the download request carries no learner data (assert the mocked fetch URL and empty body)
-- [ ] T033 Create `apps/server/src/config/models.json` (Qwen3-4B-Instruct Q4_K_M, Whisper `small`, Whisper `base` fallback: id, purpose, URL, size, SHA-256) and implement `apps/server/src/services/models/index.ts` and `apps/server/src/routes/models.ts`
-- [ ] T034 [P] Write failing unit tests in `apps/server/tests/unit/features.test.ts`: free memory below 5 GB → explanations `unavailable`; missing model → feature `unavailable`; otherwise `on`
-- [ ] T035 Implement the feature check in `apps/server/src/services/system/features.ts`, updating data-model.md LearnerProfile.features at startup
-- [ ] T036 Implement the server entry point in `apps/server/src/index.ts`: read port, token, DB URI, data and content dirs from env, connect, run content import and feature check, listen on `127.0.0.1` only
+- [X] T032 [P] Write failing tests in `apps/server/tests/integration/models.test.ts`: `GET /models` states; download writes to the models folder and verifies SHA-256 (mismatch → `invalid`); import from a local path verifies checksum; the download request carries no learner data (assert the mocked fetch URL and empty body)
+- [X] T033 Create `apps/server/src/config/models.json` (Qwen3-4B-Instruct Q4_K_M, Whisper `small`, Whisper `base` fallback: id, purpose, URL, size, SHA-256) and implement `apps/server/src/services/models/index.ts` and `apps/server/src/routes/models.ts`
+- [X] T034 [P] Write failing unit tests in `apps/server/tests/unit/features.test.ts`: free memory below 5 GB → explanations `unavailable`; missing model → feature `unavailable`; otherwise `on`
+- [X] T035 Implement the feature check in `apps/server/src/services/system/features.ts`, updating data-model.md LearnerProfile.features at startup
+- [X] T036 Implement the server entry point in `apps/server/src/index.ts`: read port, token, DB URI, data and content dirs from env, connect, run content import and feature check, listen on `127.0.0.1` only
 
 ### Desktop process supervision (R1–R3)
 
-- [ ] T037 [P] Write failing unit tests in `apps/desktop/tests/services.test.ts`: free-port selection, `mongod` args include `--bind_ip 127.0.0.1`, the random port and the per-user `dbPath`; the token is 32+ random bytes; the server receives port, token and DB URI via env
-- [ ] T038 Implement the `mongod` supervisor in `apps/desktop/src/services/mongod.ts` (start, health check, clean shutdown)
-- [ ] T039 Implement the server `utilityProcess` supervisor in `apps/desktop/src/services/server.ts` (start, restart on crash, health check)
-- [ ] T040 Implement window creation, the preload bridge exposing `{ apiBase, token }`, and an IPC file-picker for model import in `apps/desktop/src/main.ts` and `apps/desktop/src/preload.ts` (context isolation on, node integration off)
+- [X] T037 [P] Write failing unit tests in `apps/desktop/tests/services.test.ts`: free-port selection, `mongod` args include `--bind_ip 127.0.0.1`, the random port and the per-user `dbPath`; the token is 32+ random bytes; the server receives port, token and DB URI via env
+- [X] T038 Implement the `mongod` supervisor in `apps/desktop/src/services/mongod.ts` (start, health check, clean shutdown)
+- [X] T039 Implement the server `utilityProcess` supervisor in `apps/desktop/src/services/server.ts` (start, restart on crash, health check)
+- [X] T040 Implement window creation, the preload bridge exposing `{ apiBase, token }`, and an IPC file-picker for model import in `apps/desktop/src/main.ts` and `apps/desktop/src/preload.ts` (context isolation on, node integration off)
 
 ### UI shell
 
-- [ ] T041 [P] Set up react-i18next with Dutch strings in `apps/web/src/i18n/index.ts` and `apps/web/src/i18n/nl.json`; no hard-coded UI text (FR-027)
-- [ ] T042 [P] Implement the typed API client in `apps/web/src/api/client.ts` (token header from preload, shared Zod response parsing, error envelope to Dutch messages)
-- [ ] T043 [P] Write failing tests in `apps/web/tests/layout.test.tsx`: skip link, landmarks, focus moves to the heading on route change, `lang` and `dir` set, no axe violations
-- [ ] T044 Implement the app shell, router and layout in `apps/web/src/App.tsx` and `apps/web/src/components/Layout.tsx`
-- [ ] T045 [P] Write failing tests in `apps/web/tests/setup-screen.test.tsx`: the screen explains what is downloaded, from where, its size and that no learner data is sent; download needs explicit consent; progress is announced; "choose file" path works; the screen can be skipped or closed while the download continues in the background, and practice is reachable immediately (FR-028); no axe violations
-- [ ] T046 Implement the first-run Setup screen in `apps/web/src/screens/Setup.tsx` (skippable, background download per R12 "First run without waiting")
+- [X] T041 [P] Set up react-i18next with Dutch strings in `apps/web/src/i18n/index.ts` and `apps/web/src/i18n/nl.json`; no hard-coded UI text (FR-027)
+- [X] T042 [P] Implement the typed API client in `apps/web/src/api/client.ts` (token header from preload, shared Zod response parsing, error envelope to Dutch messages)
+- [X] T043 [P] Write failing tests in `apps/web/tests/layout.test.tsx`: skip link, landmarks, focus moves to the heading on route change, `lang` and `dir` set, no axe violations
+- [X] T044 Implement the app shell, router and layout in `apps/web/src/App.tsx` and `apps/web/src/components/Layout.tsx`
+- [X] T045 [P] Write failing tests in `apps/web/tests/setup-screen.test.tsx`: the screen explains what is downloaded, from where, its size and that no learner data is sent; download needs explicit consent; progress is announced; "choose file" path works; the screen can be skipped or closed while the download continues in the background, and practice is reachable immediately (FR-028); no axe violations
+- [X] T046 Implement the first-run Setup screen in `apps/web/src/screens/Setup.tsx` (skippable, background download per R12 "First run without waiting")
 
 ### Development content
 
-- [ ] T047 Write failing tests in `tools/content/validate.test.ts` and `tools/content/generate-audio.test.ts`: the valid fixture course gives 0 errors and exit code 0; a broken file gives the error format of contracts/content-format.md rule 7 and exit code 1; audio generation skips files that already exist and fails with a clear message when Piper is missing (mocked)
-- [ ] T048 Implement `tools/content/validate.ts` (`npm run content:validate`) and `tools/content/generate-audio.ts` (`npm run content:audio`, Piper TTS Spanish voice, Opus `.ogg`) per R9
-- [ ] T049 Create sample content `content/nl-es/manifest.json` and `content/nl-es/A1.json` … `content/nl-es/C2.json` with ~20 exercises per level (≥ 4 per skill, ≥ 12 with `placement: true`, covering all 4 skills), generate the audio into `content/nl-es/audio/`, and confirm `npm run content:validate` reports 0 errors
+- [X] T047 Write failing tests in `tools/content/validate.test.ts` and `tools/content/generate-audio.test.ts`: the valid fixture course gives 0 errors and exit code 0; a broken file gives the error format of contracts/content-format.md rule 7 and exit code 1; audio generation skips files that already exist and fails with a clear message when Piper is missing (mocked)
+- [X] T048 Implement `tools/content/validate.ts` (`npm run content:validate`) and `tools/content/generate-audio.ts` (`npm run content:audio`, Piper TTS Spanish voice, Opus `.ogg`) per R9
+- [X] T049 Create sample content `content/nl-es/manifest.json` and `content/nl-es/A1.json` … `content/nl-es/C2.json` with ~20 exercises per level (≥ 4 per skill, ≥ 12 with `placement: true`, covering all 4 skills), generate the audio into `content/nl-es/audio/`, and confirm `npm run content:validate` reports 0 errors
 
 **Checkpoint**: the app starts, shows the skippable Setup screen, imports content, and the API is
 reachable only with the token on 127.0.0.1

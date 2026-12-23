@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Taal App course content (formatVersion 1)",
+  "description": "See specs/001-multilingual-learning-core/contracts/content-format.md. Cross-field rules (ids, types per skill, audio and transcript) are enforced by `npm run content:validate`.",
+  "$defs": {
+    "manifest": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "formatVersion": {
+          "type": "number"
+        },
+        "courseId": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}-[a-z]{2,3}$"
+        },
+        "sourceLang": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}$"
+        },
+        "targetLang": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scriptDirection": {
+          "default": "ltr",
+          "type": "string",
+          "enum": ["ltr", "rtl"]
+        },
+        "speechLanguage": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}$"
+        },
+        "contentVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "levels": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["A1", "A2", "B1", "B2", "C1", "C2"]
+          }
+        }
+      },
+      "required": [
+        "formatVersion",
+        "courseId",
+        "sourceLang",
+        "targetLang",
+        "name",
+        "speechLanguage",
+        "contentVersion",
+        "levels"
+      ]
+    },
+    "exercise": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "skill": {
+          "type": "string",
+          "enum": ["reading", "writing", "listening", "speaking"]
+        },
+        "type": {
+          "type": "string",
+          "enum": ["multiple-choice", "text-answer", "translate", "dictation", "speak"]
+        },
+        "instruction": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prompt": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "audio": {
+              "type": "string",
+              "minLength": 1
+            },
+            "passage": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "answers": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "acceptAlso": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "readingAid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "grammarTags": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "transcript": {
+          "type": "string",
+          "minLength": 1
+        },
+        "placement": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": ["id", "skill", "type", "instruction", "prompt", "answers"]
+    },
+    "levelFile": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "formatVersion": {
+          "type": "number"
+        },
+        "courseId": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}-[a-z]{2,3}$"
+        },
+        "level": {
+          "type": "string",
+          "enum": ["A1", "A2", "B1", "B2", "C1", "C2"]
+        },
+        "exercises": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/exercise"
+          }
+        }
+      },
+      "required": ["formatVersion", "courseId", "level", "exercises"]
+    }
+  }
+}

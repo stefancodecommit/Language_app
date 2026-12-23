@@ -1,0 +1,16 @@
+appId: nl.langapp.desktop
+productName: Taal App
+directories:
+  output: release
+files:
+  - dist/**
+extraResources:
+  - from: ../web/dist
+    to: web
+  - from: ../server/dist
+    to: server
+  - from: ../../content
+    to: content
+linux:
+  target: [AppImage, deb]
+  category: Education

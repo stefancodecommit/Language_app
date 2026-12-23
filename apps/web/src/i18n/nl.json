@@ -1,0 +1,57 @@
+{
+  "app": {
+    "name": "Taal App",
+    "skipToContent": "Naar de inhoud",
+    "nav": {
+      "label": "Hoofdmenu",
+      "practice": "Oefenen",
+      "progress": "Voortgang",
+      "settings": "Instellingen"
+    },
+    "loading": "Bezig met laden…"
+  },
+  "errors": {
+    "network": "De app kan de lokale server niet bereiken. Start de app opnieuw.",
+    "unexpected": "Er ging iets mis. Probeer het opnieuw.",
+    "retry": "Opnieuw proberen"
+  },
+  "home": {
+    "title": "Oefenen"
+  },
+  "notFound": {
+    "title": "Pagina niet gevonden",
+    "back": "Terug naar oefenen"
+  },
+  "setup": {
+    "title": "Spraak en uitleg instellen",
+    "intro": "Voor spraakoefeningen en uitleg bij fouten gebruikt de app twee modellen die op je eigen computer draaien. Ze worden één keer gedownload. Je kunt meteen beginnen met oefenen; het downloaden gaat op de achtergrond door.",
+    "privacy": "Bij het downloaden wordt alleen het modelbestand opgehaald. Er worden geen gegevens over jou of je antwoorden verstuurd. Daarna werkt alles zonder internet.",
+    "source": "Bron: {{host}}",
+    "purpose": {
+      "explanations": "Uitleg bij fouten",
+      "speech": "Spraakherkenning"
+    },
+    "fallback": "Kleiner reservemodel voor langzame computers (optioneel)",
+    "state": {
+      "missing": "Nog niet geïnstalleerd",
+      "downloading": "Bezig met downloaden: {{percent}}%",
+      "ready": "Klaar",
+      "invalid": "Mislukt"
+    },
+    "totalSize": "Totaal te downloaden: {{size}}",
+    "consent": "Downloaden starten",
+    "downloadOne": "Downloaden",
+    "chooseFile": "Bestand kiezen",
+    "chooseFileHelp": "Heb je het bestand al? Kies het van je computer; dan is geen internet nodig.",
+    "skip": "Nu overslaan",
+    "continue": "Verder naar oefenen",
+    "progressLabel": "Download {{name}}",
+    "fallbackName": "{{name}} – reservemodel"
+  },
+  "progress": {
+    "title": "Voortgang"
+  },
+  "settings": {
+    "title": "Instellingen"
+  }
+}

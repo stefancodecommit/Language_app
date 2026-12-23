@@ -1,0 +1,12 @@
+node_modules/
+dist/
+out/
+build/
+coverage/
+bin/
+models/
+package-lock.json
+specs/
+.specify/
+.claude/
+content/**/*.ogg

@@ -1,0 +1,302 @@
+{
+  "formatVersion": 1,
+  "courseId": "nl-es",
+  "level": "C1",
+  "exercises": [
+    {
+      "id": "nl-es.C1.r.0001",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Pese a los avances tecnológicos, la brecha digital sigue siendo una asignatura pendiente en las zonas rurales, donde la falta de infraestructuras condiciona tanto el acceso a la educación como las oportunidades laborales.",
+        "text": "Wat is volgens de tekst nog steeds een probleem?"
+      },
+      "choices": [
+        "de digitale kloof op het platteland",
+        "te veel technologie in steden",
+        "dure opleidingen"
+      ],
+      "answers": ["de digitale kloof op het platteland"],
+      "grammarTags": ["society"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.C1.r.0002",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Pese a los avances tecnológicos, la brecha digital sigue siendo una asignatura pendiente en las zonas rurales, donde la falta de infraestructuras condiciona tanto el acceso a la educación como las oportunidades laborales.",
+        "text": "Wat wordt beïnvloed door het gebrek aan infrastructuur?"
+      },
+      "choices": ["onderwijs én werk", "alleen het toerisme", "alleen de gezondheidszorg"],
+      "answers": ["onderwijs én werk"],
+      "grammarTags": ["society"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.C1.r.0003",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Pese a los avances tecnológicos, la brecha digital sigue siendo una asignatura pendiente en las zonas rurales, donde la falta de infraestructuras condiciona tanto el acceso a la educación como las oportunidades laborales.",
+        "text": "Wat betekent “una asignatura pendiente” hier?"
+      },
+      "choices": ["iets wat nog opgelost moet worden", "een vak op school", "een afgerond project"],
+      "answers": ["iets wat nog opgelost moet worden"],
+      "grammarTags": ["idioms"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.C1.r.0004",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "No es que no quiera ayudarte, es que no tengo tiempo.",
+        "text": "Wat bedoelt de spreker?"
+      },
+      "choices": [
+        "hij of zij wil wel, maar heeft geen tijd",
+        "hij of zij wil niet helpen",
+        "hij of zij heeft al geholpen"
+      ],
+      "answers": ["hij of zij wil wel, maar heeft geen tijd"],
+      "grammarTags": ["no-es-que"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.C1.r.0005",
+      "skill": "reading",
+      "type": "text-answer",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "A raíz de la crisis, la empresa replanteó su estrategia.",
+        "text": "Welke Spaanse uitdrukking in de tekst betekent “naar aanleiding van”?"
+      },
+      "answers": ["a raíz de"],
+      "grammarTags": ["connectors"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.C1.w.0001",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Hadden we het maar eerder geweten."
+      },
+      "answers": ["Ojalá lo hubiéramos sabido antes."],
+      "acceptAlso": ["Ojalá lo hubiésemos sabido antes."],
+      "grammarTags": ["ojala", "pluperfect-subjunctive"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.C1.w.0002",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul de juiste vorm in.",
+      "prompt": {
+        "text": "Por mucho que lo ___, no lo vas a convencer. (intentar, tú)"
+      },
+      "answers": ["intentes"],
+      "grammarTags": ["subjunctive", "concessive"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.C1.w.0003",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Het valt niet te ontkennen dat de situatie is verbeterd."
+      },
+      "answers": ["No se puede negar que la situación ha mejorado."],
+      "acceptAlso": ["Es innegable que la situación ha mejorado."],
+      "grammarTags": ["impersonal-se"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.C1.w.0004",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Mocht je vragen hebben, laat het me weten."
+      },
+      "answers": ["Si tienes alguna pregunta, avísame."],
+      "acceptAlso": [
+        "En caso de que tengas alguna pregunta, avísame.",
+        "Si tienes cualquier pregunta, avísame."
+      ],
+      "grammarTags": ["conditionals"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.C1.w.0005",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul het juiste woord in (uitdrukking voor “af en toe”).",
+      "prompt": {
+        "text": "Lo dice de ___ en cuando."
+      },
+      "answers": ["vez"],
+      "grammarTags": ["idioms"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.C1.l.0001",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat is de houding van de spreker?",
+      "prompt": {
+        "audio": "audio/C1/nl-es.C1.l.0001.ogg"
+      },
+      "transcript": "Francamente, dudo que esta medida vaya a resolver el problema de fondo.",
+      "choices": ["sceptisch", "enthousiast", "onverschillig"],
+      "answers": ["sceptisch"],
+      "grammarTags": ["subjunctive", "opinions"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.C1.l.0002",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/C1/nl-es.C1.l.0002.ogg"
+      },
+      "transcript": "De haberlo sabido, no habría aceptado la oferta.",
+      "answers": ["De haberlo sabido, no habría aceptado la oferta."],
+      "grammarTags": ["infinitive-conditional"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.C1.l.0003",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat wordt er gezegd over de resultaten?",
+      "prompt": {
+        "audio": "audio/C1/nl-es.C1.l.0003.ogg"
+      },
+      "transcript": "Los resultados, si bien son alentadores, deben interpretarse con cautela.",
+      "choices": [
+        "bemoedigend, maar voorzichtig te interpreteren",
+        "teleurstellend",
+        "definitief bewezen"
+      ],
+      "answers": ["bemoedigend, maar voorzichtig te interpreteren"],
+      "grammarTags": ["connectors"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.C1.l.0004",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/C1/nl-es.C1.l.0004.ogg"
+      },
+      "transcript": "Conviene que lo consultemos con un abogado.",
+      "answers": ["Conviene que lo consultemos con un abogado."],
+      "grammarTags": ["subjunctive"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.C1.l.0005",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat vraagt de spreker?",
+      "prompt": {
+        "audio": "audio/C1/nl-es.C1.l.0005.ogg"
+      },
+      "transcript": "¿Me echas una mano con la mudanza?",
+      "choices": ["om hulp bij de verhuizing", "om een hand te geven", "om iets weg te gooien"],
+      "answers": ["om hulp bij de verhuizing"],
+      "grammarTags": ["idioms"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.C1.s.0001",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Het is niet zo dat ik het niet wil, maar ik kan het niet.",
+      "prompt": {
+        "text": "Het is niet zo dat ik het niet wil, maar ik kan het niet.",
+        "audio": "audio/C1/nl-es.C1.s.0001.ogg"
+      },
+      "transcript": "No es que no quiera, es que no puedo.",
+      "answers": ["No es que no quiera, es que no puedo."],
+      "grammarTags": ["no-es-que"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.C1.s.0002",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Achteraf gezien hadden we anders moeten handelen.",
+      "prompt": {
+        "text": "Achteraf gezien hadden we anders moeten handelen.",
+        "audio": "audio/C1/nl-es.C1.s.0002.ogg"
+      },
+      "transcript": "Visto lo visto, deberíamos haber actuado de otra manera.",
+      "answers": ["Visto lo visto, deberíamos haber actuado de otra manera."],
+      "acceptAlso": ["En retrospectiva, deberíamos haber actuado de otra manera."],
+      "grammarTags": ["conditional-perfect"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.C1.s.0003",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Daar ben ik het volkomen mee eens.",
+      "prompt": {
+        "text": "Daar ben ik het volkomen mee eens.",
+        "audio": "audio/C1/nl-es.C1.s.0003.ogg"
+      },
+      "transcript": "Estoy completamente de acuerdo con eso.",
+      "answers": ["Estoy completamente de acuerdo con eso."],
+      "acceptAlso": ["Estoy totalmente de acuerdo.", "Estoy completamente de acuerdo."],
+      "grammarTags": ["opinions"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.C1.s.0004",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Hoe dan ook, we moeten een oplossing vinden.",
+      "prompt": {
+        "text": "Hoe dan ook, we moeten een oplossing vinden.",
+        "audio": "audio/C1/nl-es.C1.s.0004.ogg"
+      },
+      "transcript": "De todas formas, tenemos que encontrar una solución.",
+      "answers": ["De todas formas, tenemos que encontrar una solución."],
+      "acceptAlso": [
+        "De todos modos, tenemos que encontrar una solución.",
+        "Sea como sea, tenemos que encontrar una solución."
+      ],
+      "grammarTags": ["connectors"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.C1.s.0005",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik zou willen benadrukken dat dit slechts een voorstel is.",
+      "prompt": {
+        "text": "Ik zou willen benadrukken dat dit slechts een voorstel is.",
+        "audio": "audio/C1/nl-es.C1.s.0005.ogg"
+      },
+      "transcript": "Quisiera subrayar que esto es solo una propuesta.",
+      "answers": ["Quisiera subrayar que esto es solo una propuesta."],
+      "acceptAlso": [
+        "Me gustaría subrayar que esto es solo una propuesta.",
+        "Quisiera destacar que esto es solo una propuesta."
+      ],
+      "grammarTags": ["formal"],
+      "placement": false
+    }
+  ]
+}

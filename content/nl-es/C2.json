@@ -1,0 +1,299 @@
+{
+  "formatVersion": 1,
+  "courseId": "nl-es",
+  "level": "C2",
+  "exercises": [
+    {
+      "id": "nl-es.C2.r.0001",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Lejos de ser un mero ejercicio de nostalgia, la novela indaga en los resquicios de la memoria colectiva para desmontar los relatos oficiales que, durante décadas, se dieron por sentados.",
+        "text": "Wat doet de roman volgens de tekst?"
+      },
+      "choices": [
+        "officiële verhalen ontmantelen",
+        "nostalgie oproepen",
+        "een liefdesverhaal vertellen"
+      ],
+      "answers": ["officiële verhalen ontmantelen"],
+      "grammarTags": ["literature"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.C2.r.0002",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Lejos de ser un mero ejercicio de nostalgia, la novela indaga en los resquicios de la memoria colectiva para desmontar los relatos oficiales que, durante décadas, se dieron por sentados.",
+        "text": "Wat betekent “se dieron por sentados”?"
+      },
+      "choices": [
+        "werden als vanzelfsprekend aangenomen",
+        "werden opgeschreven",
+        "werden vergeten"
+      ],
+      "answers": ["werden als vanzelfsprekend aangenomen"],
+      "grammarTags": ["idioms"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.C2.r.0003",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Lejos de ser un mero ejercicio de nostalgia, la novela indaga en los resquicios de la memoria colectiva para desmontar los relatos oficiales que, durante décadas, se dieron por sentados.",
+        "text": "Wat betekent “Lejos de ser…” in deze zin?"
+      },
+      "choices": ["allesbehalve", "ver weg van", "vroeger"],
+      "answers": ["allesbehalve"],
+      "grammarTags": ["connectors"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.C2.r.0004",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Por más que se empeñe, no logrará que cambie de opinión.",
+        "text": "Wat is de boodschap?"
+      },
+      "choices": [
+        "hoe hard hij of zij ook probeert, de ander verandert niet van mening",
+        "hij of zij overtuigt de ander snel",
+        "ze zijn het al eens"
+      ],
+      "answers": ["hoe hard hij of zij ook probeert, de ander verandert niet van mening"],
+      "grammarTags": ["concessive", "subjunctive"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.C2.r.0005",
+      "skill": "reading",
+      "type": "text-answer",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "El ministro salió al paso de las críticas con una rueda de prensa.",
+        "text": "Welke Spaanse uitdrukking in de tekst betekent “reageren op (kritiek)”? Schrijf de hele infinitief."
+      },
+      "answers": ["salir al paso"],
+      "acceptAlso": ["salió al paso"],
+      "grammarTags": ["idioms"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.C2.w.0001",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Wie het weet, mag het zeggen."
+      },
+      "answers": ["Quien lo sepa, que lo diga."],
+      "grammarTags": ["subjunctive", "relative"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.C2.w.0002",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul de juiste vorm in.",
+      "prompt": {
+        "text": "Fuera cual ___ el resultado, lo aceptaremos. (ser)"
+      },
+      "answers": ["fuera"],
+      "acceptAlso": ["fuese"],
+      "grammarTags": ["imperfect-subjunctive", "reduplication"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.C2.w.0003",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Het is de vraag of het ooit zal gebeuren."
+      },
+      "answers": ["Está por ver si llegará a ocurrir algún día."],
+      "acceptAlso": ["Queda por ver si algún día llegará a ocurrir."],
+      "grammarTags": ["idioms"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.C2.w.0004",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Hij deed alsof hij niets had gehoord."
+      },
+      "answers": ["Hizo como si no hubiera oído nada."],
+      "acceptAlso": ["Fingió no haber oído nada.", "Hizo como si no hubiese oído nada."],
+      "grammarTags": ["como-si"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.C2.w.0005",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul het juiste woord in (spreekwoord: ieder nadeel heeft zijn voordeel).",
+      "prompt": {
+        "text": "No hay mal que por ___ no venga."
+      },
+      "answers": ["bien"],
+      "grammarTags": ["proverbs"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.C2.l.0001",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Hoe moet je deze opmerking opvatten?",
+      "prompt": {
+        "audio": "audio/C2/nl-es.C2.l.0001.ogg"
+      },
+      "transcript": "Menudo favor me has hecho, ahora tengo que repetirlo todo.",
+      "choices": ["ironisch: het was geen hulp", "als oprechte dank", "als een vraag"],
+      "answers": ["ironisch: het was geen hulp"],
+      "grammarTags": ["irony"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.C2.l.0002",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/C2/nl-es.C2.l.0002.ogg"
+      },
+      "transcript": "Huelga decir que la propuesta fue rechazada de plano.",
+      "answers": ["Huelga decir que la propuesta fue rechazada de plano."],
+      "grammarTags": ["formal"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.C2.l.0003",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat betekent “a regañadientes”?",
+      "prompt": {
+        "audio": "audio/C2/nl-es.C2.l.0003.ogg"
+      },
+      "transcript": "Aceptó el acuerdo a regañadientes.",
+      "choices": ["met tegenzin", "met plezier", "onmiddellijk"],
+      "answers": ["met tegenzin"],
+      "grammarTags": ["idioms"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.C2.l.0004",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/C2/nl-es.C2.l.0004.ogg"
+      },
+      "transcript": "No por mucho madrugar amanece más temprano.",
+      "answers": ["No por mucho madrugar amanece más temprano."],
+      "grammarTags": ["proverbs"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.C2.l.0005",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat zegt de spreker?",
+      "prompt": {
+        "audio": "audio/C2/nl-es.C2.l.0005.ogg"
+      },
+      "transcript": "Lo que es por mí, puedes quedarte el tiempo que haga falta.",
+      "choices": [
+        "wat mij betreft mag je zo lang blijven als nodig is",
+        "je moet meteen vertrekken",
+        "de spreker blijft zelf"
+      ],
+      "answers": ["wat mij betreft mag je zo lang blijven als nodig is"],
+      "grammarTags": ["subjunctive"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.C2.s.0001",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Je moet toegeven dat hij gelijk had.",
+      "prompt": {
+        "text": "Je moet toegeven dat hij gelijk had.",
+        "audio": "audio/C2/nl-es.C2.s.0001.ogg"
+      },
+      "transcript": "Hay que reconocer que tenía razón.",
+      "answers": ["Hay que reconocer que tenía razón."],
+      "acceptAlso": ["Hay que admitir que tenía razón."],
+      "grammarTags": ["formal"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.C2.s.0002",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Daar draait het allemaal om.",
+      "prompt": {
+        "text": "Daar draait het allemaal om.",
+        "audio": "audio/C2/nl-es.C2.s.0002.ogg"
+      },
+      "transcript": "De eso se trata.",
+      "answers": ["De eso se trata."],
+      "acceptAlso": ["De eso va todo."],
+      "grammarTags": ["idioms"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.C2.s.0003",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Wat er ook gebeurt, ik sta achter je.",
+      "prompt": {
+        "text": "Wat er ook gebeurt, ik sta achter je.",
+        "audio": "audio/C2/nl-es.C2.s.0003.ogg"
+      },
+      "transcript": "Pase lo que pase, estoy contigo.",
+      "answers": ["Pase lo que pase, estoy contigo."],
+      "acceptAlso": ["Pase lo que pase, te apoyo."],
+      "grammarTags": ["reduplication", "subjunctive"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.C2.s.0004",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Dat zijn mijn zaken niet.",
+      "prompt": {
+        "text": "Dat zijn mijn zaken niet.",
+        "audio": "audio/C2/nl-es.C2.s.0004.ogg"
+      },
+      "transcript": "Eso no es asunto mío.",
+      "answers": ["Eso no es asunto mío."],
+      "acceptAlso": ["Eso no es cosa mía."],
+      "grammarTags": ["idioms"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.C2.s.0005",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Je kunt niet alles hebben.",
+      "prompt": {
+        "text": "Je kunt niet alles hebben.",
+        "audio": "audio/C2/nl-es.C2.s.0005.ogg"
+      },
+      "transcript": "No se puede tener todo.",
+      "answers": ["No se puede tener todo."],
+      "acceptAlso": ["No se puede tener todo en esta vida."],
+      "grammarTags": ["impersonal-se"],
+      "placement": false
+    }
+  ]
+}

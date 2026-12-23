@@ -1,0 +1,301 @@
+{
+  "formatVersion": 1,
+  "courseId": "nl-es",
+  "level": "B2",
+  "exercises": [
+    {
+      "id": "nl-es.B2.r.0001",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "El ayuntamiento ha decidido prohibir la circulación de coches en el centro histórico a partir de enero. Mientras que los comerciantes temen perder clientes, muchos vecinos celebran la medida porque esperan que disminuya la contaminación.",
+        "text": "Wat heeft de gemeente besloten?"
+      },
+      "choices": [
+        "auto’s weren uit het historische centrum",
+        "parkeren gratis maken",
+        "winkels eerder sluiten"
+      ],
+      "answers": ["auto’s weren uit het historische centrum"],
+      "grammarTags": ["news"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.B2.r.0002",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "El ayuntamiento ha decidido prohibir la circulación de coches en el centro histórico a partir de enero. Mientras que los comerciantes temen perder clientes, muchos vecinos celebran la medida porque esperan que disminuya la contaminación.",
+        "text": "Waar zijn de winkeliers bang voor?"
+      },
+      "choices": ["klanten verliezen", "meer verkeer", "hogere huren"],
+      "answers": ["klanten verliezen"],
+      "grammarTags": ["news"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.B2.r.0003",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "El ayuntamiento ha decidido prohibir la circulación de coches en el centro histórico a partir de enero. Mientras que los comerciantes temen perder clientes, muchos vecinos celebran la medida porque esperan que disminuya la contaminación.",
+        "text": "Waarom zijn veel bewoners blij?"
+      },
+      "choices": [
+        "ze verwachten minder vervuiling",
+        "ze krijgen een parkeerplaats",
+        "de winkels worden goedkoper"
+      ],
+      "answers": ["ze verwachten minder vervuiling"],
+      "grammarTags": ["news", "subjunctive"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.B2.r.0004",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "De no haber sido por la lluvia, el partido se habría jugado.",
+        "text": "Wat gebeurde er met de wedstrijd?"
+      },
+      "choices": ["hij werd niet gespeeld", "hij werd gewonnen", "hij begon later"],
+      "answers": ["hij werd niet gespeeld"],
+      "grammarTags": ["conditional-perfect"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.B2.r.0005",
+      "skill": "reading",
+      "type": "text-answer",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "El informe, que se publicará la semana que viene, analiza el impacto del turismo en las islas.",
+        "text": "Wanneer verschijnt het rapport? Schrijf de Spaanse woorden uit de tekst."
+      },
+      "answers": ["la semana que viene"],
+      "grammarTags": ["future"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.B2.w.0001",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Als ik meer tijd had, zou ik Portugees leren."
+      },
+      "answers": ["Si tuviera más tiempo, aprendería portugués."],
+      "acceptAlso": ["Si tuviese más tiempo, aprendería portugués."],
+      "grammarTags": ["conditionals", "imperfect-subjunctive"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.B2.w.0002",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul de juiste vorm in (subjuntivo).",
+      "prompt": {
+        "text": "Me alegro de que ___ venido. (vosotros, haber)"
+      },
+      "answers": ["hayáis"],
+      "grammarTags": ["subjunctive", "present-perfect"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.B2.w.0003",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Het is belangrijk dat iedereen meedoet."
+      },
+      "answers": ["Es importante que todos participen."],
+      "acceptAlso": ["Es importante que todo el mundo participe."],
+      "grammarTags": ["subjunctive"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.B2.w.0004",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Hoewel het duur is, ga ik het kopen."
+      },
+      "answers": ["Aunque es caro, voy a comprarlo."],
+      "acceptAlso": [
+        "Aunque sea caro, voy a comprarlo.",
+        "Aunque es caro, lo voy a comprar.",
+        "Aunque sea caro, lo voy a comprar."
+      ],
+      "grammarTags": ["concessive"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.B2.w.0005",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul het ontbrekende woord in.",
+      "prompt": {
+        "text": "Te lo explico ___ que lo entiendas. (zodat)"
+      },
+      "answers": ["para"],
+      "grammarTags": ["subjunctive", "para-que"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.B2.l.0001",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat vindt de spreker van het voorstel?",
+      "prompt": {
+        "audio": "audio/B2/nl-es.B2.l.0001.ogg"
+      },
+      "transcript": "No me parece mal la propuesta, aunque habría que estudiar mejor los costes.",
+      "choices": [
+        "niet slecht, maar de kosten moeten beter bekeken worden",
+        "uitstekend, zonder twijfel",
+        "volledig onaanvaardbaar"
+      ],
+      "answers": ["niet slecht, maar de kosten moeten beter bekeken worden"],
+      "grammarTags": ["opinions"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.B2.l.0002",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/B2/nl-es.B2.l.0002.ogg"
+      },
+      "transcript": "Si lo hubiera sabido antes, te habría avisado.",
+      "answers": ["Si lo hubiera sabido antes, te habría avisado."],
+      "grammarTags": ["conditionals", "pluperfect-subjunctive"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.B2.l.0003",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Waarom is de vergadering verplaatst?",
+      "prompt": {
+        "audio": "audio/B2/nl-es.B2.l.0003.ogg"
+      },
+      "transcript": "Hemos aplazado la reunión hasta el jueves porque falta la mitad del equipo.",
+      "choices": ["de helft van het team is er niet", "de zaal is bezet", "de directeur is ziek"],
+      "answers": ["de helft van het team is er niet"],
+      "grammarTags": ["work"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.B2.l.0004",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/B2/nl-es.B2.l.0004.ogg"
+      },
+      "transcript": "Es probable que el vuelo salga con retraso.",
+      "answers": ["Es probable que el vuelo salga con retraso."],
+      "grammarTags": ["subjunctive"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.B2.l.0005",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat moet de luisteraar doen?",
+      "prompt": {
+        "audio": "audio/B2/nl-es.B2.l.0005.ogg"
+      },
+      "transcript": "Antes de firmar el contrato, lea con atención todas las condiciones.",
+      "choices": ["alle voorwaarden goed lezen", "meteen tekenen", "de verkoper bellen"],
+      "answers": ["alle voorwaarden goed lezen"],
+      "grammarTags": ["imperative"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.B2.s.0001",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik had niet gedacht dat het zo moeilijk zou zijn.",
+      "prompt": {
+        "text": "Ik had niet gedacht dat het zo moeilijk zou zijn.",
+        "audio": "audio/B2/nl-es.B2.s.0001.ogg"
+      },
+      "transcript": "No pensaba que fuera a ser tan difícil.",
+      "answers": ["No pensaba que fuera a ser tan difícil."],
+      "acceptAlso": [
+        "No pensé que sería tan difícil.",
+        "No creía que fuera tan difícil.",
+        "No pensaba que sería tan difícil."
+      ],
+      "grammarTags": ["imperfect-subjunctive"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.B2.s.0002",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Zodra je aankomt, bel me.",
+      "prompt": {
+        "text": "Zodra je aankomt, bel me.",
+        "audio": "audio/B2/nl-es.B2.s.0002.ogg"
+      },
+      "transcript": "En cuanto llegues, llámame.",
+      "answers": ["En cuanto llegues, llámame."],
+      "acceptAlso": ["Cuando llegues, llámame.", "Llámame en cuanto llegues."],
+      "grammarTags": ["subjunctive-cuando", "imperative"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.B2.s.0003",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Het zou beter zijn om te wachten.",
+      "prompt": {
+        "text": "Het zou beter zijn om te wachten.",
+        "audio": "audio/B2/nl-es.B2.s.0003.ogg"
+      },
+      "transcript": "Sería mejor esperar.",
+      "answers": ["Sería mejor esperar."],
+      "grammarTags": ["conditional"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.B2.s.0004",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik ben het niet helemaal met je eens.",
+      "prompt": {
+        "text": "Ik ben het niet helemaal met je eens.",
+        "audio": "audio/B2/nl-es.B2.s.0004.ogg"
+      },
+      "transcript": "No estoy del todo de acuerdo contigo.",
+      "answers": ["No estoy del todo de acuerdo contigo."],
+      "acceptAlso": ["No estoy totalmente de acuerdo contigo."],
+      "grammarTags": ["opinions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.B2.s.0005",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Het hangt ervan af hoeveel het kost.",
+      "prompt": {
+        "text": "Het hangt ervan af hoeveel het kost.",
+        "audio": "audio/B2/nl-es.B2.s.0005.ogg"
+      },
+      "transcript": "Depende de cuánto cueste.",
+      "answers": ["Depende de cuánto cueste."],
+      "acceptAlso": ["Depende de lo que cueste."],
+      "grammarTags": ["subjunctive"],
+      "placement": false
+    }
+  ]
+}

@@ -24,6 +24,10 @@ Each entry records the decision, why it was chosen, and what else was considered
   the server and the window (via the preload script). Every API request must carry the token in
   an `Authorization` header, and the server rejects requests whose `Host` is not
   `127.0.0.1:<port>`.
+- **Same origin (added during implementation)**: the Express server also serves the built UI, and
+  the window loads `http://127.0.0.1:<port>/`. UI and API then share one origin, so no CORS rules
+  are needed. The Host check covers the UI files too; only `/api/v1` needs the token, because the
+  UI files contain no learner data.
 - **Rationale**: Constitution I requires loopback-only. The token plus Host check also blocks
   other programs and web pages in the learner's browser (CSRF / DNS-rebinding) from reading or
   changing learner data.

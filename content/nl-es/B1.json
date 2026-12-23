@@ -1,0 +1,298 @@
+{
+  "formatVersion": 1,
+  "courseId": "nl-es",
+  "level": "B1",
+  "exercises": [
+    {
+      "id": "nl-es.B1.r.0001",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Aunque trabajo desde casa tres días a la semana, prefiero ir a la oficina porque allí puedo hablar con mis compañeros. Lo malo es que tardo casi una hora en llegar.",
+        "text": "Hoeveel dagen per week werkt de schrijver thuis?"
+      },
+      "choices": ["drie", "vijf", "één"],
+      "answers": ["drie"],
+      "grammarTags": ["work"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.B1.r.0002",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Aunque trabajo desde casa tres días a la semana, prefiero ir a la oficina porque allí puedo hablar con mis compañeros. Lo malo es que tardo casi una hora en llegar.",
+        "text": "Waarom gaat de schrijver liever naar kantoor?"
+      },
+      "choices": [
+        "om met collega’s te praten",
+        "omdat thuiswerken niet mag",
+        "omdat het kantoor dichtbij is"
+      ],
+      "answers": ["om met collega’s te praten"],
+      "grammarTags": ["work"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.B1.r.0003",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Aunque trabajo desde casa tres días a la semana, prefiero ir a la oficina porque allí puedo hablar con mis compañeros. Lo malo es que tardo casi una hora en llegar.",
+        "text": "Wat is het nadeel?"
+      },
+      "choices": [
+        "de reis duurt bijna een uur",
+        "het kantoor is klein",
+        "de collega’s zijn onvriendelijk"
+      ],
+      "answers": ["de reis duurt bijna een uur"],
+      "grammarTags": ["work"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.B1.r.0004",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Te llamaré cuando llegue a casa.",
+        "text": "Wanneer belt de spreker?"
+      },
+      "choices": ["als hij of zij thuiskomt", "nu meteen", "morgenochtend"],
+      "answers": ["als hij of zij thuiskomt"],
+      "grammarTags": ["subjunctive-cuando"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.B1.r.0005",
+      "skill": "reading",
+      "type": "text-answer",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Busco un piso de dos habitaciones, con terraza y cerca del metro.",
+        "text": "Hoeveel slaapkamers zoekt de persoon? Schrijf het getal."
+      },
+      "answers": ["2"],
+      "acceptAlso": ["dos", "twee"],
+      "grammarTags": ["housing"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.B1.w.0001",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik hoop dat je snel beter wordt."
+      },
+      "answers": ["Espero que te mejores pronto."],
+      "grammarTags": ["subjunctive"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.B1.w.0002",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul de juiste vorm in (imperfecto).",
+      "prompt": {
+        "text": "Cuando era niño, ___ al fútbol todos los días. (jugar)"
+      },
+      "answers": ["jugaba"],
+      "grammarTags": ["imperfect"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.B1.w.0003",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik woon hier sinds 2020."
+      },
+      "answers": ["Vivo aquí desde 2020."],
+      "acceptAlso": ["Vivo aquí desde el 2020.", "Vivo aquí desde el año 2020."],
+      "grammarTags": ["desde"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.B1.w.0004",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Als het morgen regent, blijven we thuis."
+      },
+      "answers": ["Si mañana llueve, nos quedamos en casa."],
+      "acceptAlso": [
+        "Si llueve mañana, nos quedamos en casa.",
+        "Si mañana llueve, nos quedaremos en casa.",
+        "Si llueve mañana, nos quedaremos en casa."
+      ],
+      "grammarTags": ["conditionals"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.B1.w.0005",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Por of para? Vul in.",
+      "prompt": {
+        "text": "Este regalo es ___ ti."
+      },
+      "answers": ["para"],
+      "grammarTags": ["por-para"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.B1.l.0001",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat is het probleem?",
+      "prompt": {
+        "audio": "audio/B1/nl-es.B1.l.0001.ogg"
+      },
+      "transcript": "Perdone, he perdido mi maleta y no sé dónde está la oficina de objetos perdidos.",
+      "choices": ["de koffer is kwijt", "de trein is te laat", "het hotel is vol"],
+      "answers": ["de koffer is kwijt"],
+      "grammarTags": ["travel", "present-perfect"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.B1.l.0002",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/B1/nl-es.B1.l.0002.ogg"
+      },
+      "transcript": "Me gustaría reservar una mesa para cuatro personas.",
+      "answers": ["Me gustaría reservar una mesa para cuatro personas."],
+      "grammarTags": ["conditional", "restaurant"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.B1.l.0003",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat raadt de dokter aan?",
+      "prompt": {
+        "audio": "audio/B1/nl-es.B1.l.0003.ogg"
+      },
+      "transcript": "Le recomiendo que descanse y que beba mucha agua.",
+      "choices": ["rusten en veel water drinken", "meer sporten", "medicijnen halen"],
+      "answers": ["rusten en veel water drinken"],
+      "grammarTags": ["subjunctive", "health"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.B1.l.0004",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/B1/nl-es.B1.l.0004.ogg"
+      },
+      "transcript": "Hace dos semanas que no veo a mi hermano.",
+      "answers": ["Hace dos semanas que no veo a mi hermano."],
+      "grammarTags": ["hace-que"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.B1.l.0005",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Hoe laat begint de film?",
+      "prompt": {
+        "audio": "audio/B1/nl-es.B1.l.0005.ogg"
+      },
+      "transcript": "La película empieza a las nueve menos cuarto.",
+      "choices": ["20:45", "21:15", "21:45"],
+      "answers": ["20:45"],
+      "grammarTags": ["time"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.B1.s.0001",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik denk dat het een goed idee is.",
+      "prompt": {
+        "text": "Ik denk dat het een goed idee is.",
+        "audio": "audio/B1/nl-es.B1.s.0001.ogg"
+      },
+      "transcript": "Creo que es una buena idea.",
+      "answers": ["Creo que es una buena idea."],
+      "acceptAlso": ["Pienso que es una buena idea."],
+      "grammarTags": ["opinions"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.B1.s.0002",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Toen ik klein was, woonde ik in Gent.",
+      "prompt": {
+        "text": "Toen ik klein was, woonde ik in Gent.",
+        "audio": "audio/B1/nl-es.B1.s.0002.ogg"
+      },
+      "transcript": "Cuando era pequeño, vivía en Gante.",
+      "answers": ["Cuando era pequeño, vivía en Gante."],
+      "acceptAlso": [
+        "Cuando era pequeña, vivía en Gante.",
+        "Cuando era niño, vivía en Gante.",
+        "Cuando era niña, vivía en Gante."
+      ],
+      "grammarTags": ["imperfect"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.B1.s.0003",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Kunt u dat herhalen, alstublieft?",
+      "prompt": {
+        "text": "Kunt u dat herhalen, alstublieft?",
+        "audio": "audio/B1/nl-es.B1.s.0003.ogg"
+      },
+      "transcript": "¿Puede repetirlo, por favor?",
+      "answers": ["¿Puede repetirlo, por favor?"],
+      "acceptAlso": ["¿Podría repetirlo, por favor?", "¿Puede repetir, por favor?"],
+      "grammarTags": ["questions", "politeness"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.B1.s.0004",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik ben nog nooit in Argentinië geweest.",
+      "prompt": {
+        "text": "Ik ben nog nooit in Argentinië geweest.",
+        "audio": "audio/B1/nl-es.B1.s.0004.ogg"
+      },
+      "transcript": "Nunca he estado en Argentina.",
+      "answers": ["Nunca he estado en Argentina."],
+      "acceptAlso": ["No he estado nunca en Argentina."],
+      "grammarTags": ["present-perfect"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.B1.s.0005",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Het spijt me dat ik te laat ben.",
+      "prompt": {
+        "text": "Het spijt me dat ik te laat ben.",
+        "audio": "audio/B1/nl-es.B1.s.0005.ogg"
+      },
+      "transcript": "Siento llegar tarde.",
+      "answers": ["Siento llegar tarde."],
+      "acceptAlso": ["Perdón por llegar tarde.", "Siento haber llegado tarde."],
+      "grammarTags": ["apologies"],
+      "placement": false
+    }
+  ]
+}

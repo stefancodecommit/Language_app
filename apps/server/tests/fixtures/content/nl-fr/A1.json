@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "courseId": "nl-fr",
+  "level": "A1",
+  "exercises": [
+    {
+      "id": "nl-fr.A1.w.0001",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Frans.",
+      "prompt": { "text": "Ik ben student." },
+      "answers": ["Je suis étudiant."]
+    }
+  ]
+}

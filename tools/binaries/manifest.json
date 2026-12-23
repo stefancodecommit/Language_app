@@ -1,0 +1,21 @@
+{
+  "binaries": {
+    "mongod": {
+      "linux-x64": {
+        "url": "https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-ubuntu2404-9.0.9.tgz",
+        "sha256": "4014a778b3d8a9cbfa10d442309e81fc595abd924ddeb65e55a7e7b0db4ede59",
+        "kind": "archive",
+        "binary": "bin/mongod"
+      }
+    },
+    "whisper-cli": {
+      "linux-x64": {
+        "url": "https://github.com/ggml-org/whisper.cpp/archive/refs/tags/v1.9.6.tar.gz",
+        "sha256": "7ab15dc88022d2425ad94dcffd8abbf1b6d7018089b4e48d6b40780738e0b445",
+        "kind": "source",
+        "target": "whisper-cli",
+        "binary": "bin/whisper-cli"
+      }
+    }
+  }
+}

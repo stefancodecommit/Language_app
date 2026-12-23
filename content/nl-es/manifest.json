@@ -1,0 +1,11 @@
+{
+  "formatVersion": 1,
+  "courseId": "nl-es",
+  "sourceLang": "nl",
+  "targetLang": "es",
+  "name": "Spaans",
+  "scriptDirection": "ltr",
+  "speechLanguage": "es",
+  "contentVersion": "2026.12.0-sample",
+  "levels": ["A1", "A2", "B1", "B2", "C1", "C2"]
+}

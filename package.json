@@ -1,0 +1,52 @@
+{
+  "name": "language-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first desktop app for Dutch speakers learning other languages",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "npm run build && npm run start --workspace @langapp/desktop",
+    "build": "npm run build --workspaces --if-present",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "npm run build && playwright test",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "content:validate": "tsx tools/content/validate.ts",
+    "content:audio": "tsx tools/content/generate-audio.ts",
+    "content:schema": "tsx tools/content/export-schema.ts",
+    "fetch:binaries": "tsx tools/binaries/fetch.ts",
+    "eval:explanations": "tsx tools/eval/explanations.ts",
+    "eval:speech": "tsx tools/eval/speech.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@vitejs/plugin-react": "^6.4.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "mongodb-memory-server@12.1.0": true,
+    "electron-winstaller": false
+  }
+}
