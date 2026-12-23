@@ -7,23 +7,13 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Button, Label, ProgressBar } from 'react-aria-components';
 import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { ModelStatus } from '@langapp/shared';
+import { LearnerProfileView, ModelStatus } from '@langapp/shared';
 import { z } from 'zod';
 import { useApi } from '../api/context.js';
 import { PageTitle } from '../components/PageTitle.js';
 import { formatBytes, percent } from '../lib/format.js';
 
 const ModelList = z.array(ModelStatus);
-export const SETUP_SEEN_KEY = 'langapp.setupSeen';
-
-function markSeen() {
-  try {
-    localStorage.setItem(SETUP_SEEN_KEY, '1');
-  } catch {
-    // Storage may be unavailable; the screen simply shows again next time.
-  }
-}
-
 export function Setup() {
   const { t } = useTranslation();
   const api = useApi();
@@ -59,7 +49,11 @@ export function Setup() {
   const downloading = list.filter((m) => m.state === 'downloading');
 
   const leave = () => {
-    markSeen();
+    // Shown once (R12); if saving fails it simply shows again next start.
+    void api
+      .patch('/profile', LearnerProfileView, { setupSeen: true })
+      .then((p) => queryClient.setQueryData(['profile'], p))
+      .catch(() => undefined);
     void navigate('/');
   };
 

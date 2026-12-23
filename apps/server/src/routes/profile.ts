@@ -32,6 +32,7 @@ export function toProfileView(p: NonNullable<ProfileDoc>): LearnerProfileView {
       startedAt: c.startedAt.toISOString(),
     })),
     keepRecordings: p.keepRecordings,
+    setupSeen: p.setupSeen ?? false,
     features: featuresOf(p),
     createdAt: p.createdAt.toISOString(),
   };
@@ -54,6 +55,7 @@ export function profileRouter(): Router {
     }
     if (patch.activeCourseId !== undefined) profile.activeCourseId = patch.activeCourseId;
     if (patch.keepRecordings !== undefined) profile.keepRecordings = patch.keepRecordings;
+    if (patch.setupSeen) profile.setupSeen = true;
     await profile.save();
     res.json(toProfileView(profile));
   });

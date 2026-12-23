@@ -66,6 +66,8 @@ export async function seedCourse(
   opts: {
     courseId?: string;
     levels?: Partial<Record<Level, Partial<Record<Skill, number>>>>;
+    /** Mark every exercise as usable in placement tests. */
+    placement?: boolean;
   } = {},
 ) {
   const courseId = opts.courseId ?? 'nl-es';
@@ -84,7 +86,7 @@ export async function seedCourse(
       Array.from({ length: n }, (_, i) => make(courseId, level as Level, skill as Skill, i + 1)),
     ),
   );
-  await Exercise.insertMany(docs);
+  await Exercise.insertMany(docs.map((d) => ({ ...d, placement: opts.placement ?? false })));
   return { courseId, exercises: docs };
 }
 

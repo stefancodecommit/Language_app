@@ -61,6 +61,7 @@ Index: `{ courseId, level, skill }`, `{ courseId, placement, level }`.
 | `activeCourseId` | CourseId \| null | |
 | `courses` | `{ courseId, currentLevel: Level \| null, startedAt }[]` | one entry per started course (FR-004) |
 | `keepRecordings` | boolean | default `false` (FR-010) |
+| `setupSeen` | boolean | default `false`; set once the first-run setup screen was left, so it is shown only once (research R12) |
 | `features` | `{ explanations: on \| off \| unavailable, speech: on \| off \| unavailable }` | set from hardware/model checks |
 | `createdAt` | date | |
 

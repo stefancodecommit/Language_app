@@ -175,22 +175,22 @@ above recommends B1, and the course then opens at B1 (quickstart V5–V6)
 
 ### Tests for User Story 2 ⚠️ (write first, must fail)
 
-- [ ] T073 [P] [US2] Write unit tests in `apps/server/tests/unit/placement-engine.test.ts` for R8: start at A2; ≥ 75% up, ≤ 33% down, otherwise one more block then stop; settles at passed N / failed N+1; max 8 blocks; no time limit is ever enforced (elapsed time is recorded only); all wrong → A1; all right → C2; correct-up-to-B1 pattern → B1; every two blocks contain all 4 skills; per-skill %
-- [ ] T074 [P] [US2] Write integration tests in `apps/server/tests/integration/placement.test.ts`: start/resume after restart at the same item; answer feedback contains only `result` (no expected answer); speaking answers via multipart; abandon and restart; retake stores a new result and keeps the old one in `GET /courses/:courseId/placement`; accepting sets the course level
-- [ ] T075 [P] [US2] Write contract tests in `apps/server/tests/contract/placement.contract.test.ts` for all placement endpoints against the shared schemas
-- [ ] T076 [P] [US2] Write component tests in `apps/web/tests/placement.test.tsx`: start offer vs. "start at A1" for a new course; progress and elapsed time shown and announced, no countdown, pause and resume available (WCAG 2.2.1); result screen with recommended level, per-skill indication, accept and "choose another level"; no axe violations
-- [ ] T077 [P] [US2] Write the end-to-end test `e2e/us2-placement.spec.ts` covering US2 acceptance scenarios 1–4 and quickstart V5–V6
+- [X] T073 [P] [US2] Write unit tests in `apps/server/tests/unit/placement-engine.test.ts` for R8: start at A2; ≥ 75% up, ≤ 33% down, otherwise one more block then stop; settles at passed N / failed N+1; max 8 blocks; no time limit is ever enforced (elapsed time is recorded only); all wrong → A1; all right → C2; correct-up-to-B1 pattern → B1; every two blocks contain all 4 skills; per-skill %
+- [X] T074 [P] [US2] Write integration tests in `apps/server/tests/integration/placement.test.ts`: start/resume after restart at the same item; answer feedback contains only `result` (no expected answer); speaking answers via multipart; abandon and restart; retake stores a new result and keeps the old one in `GET /courses/:courseId/placement`; accepting sets the course level
+- [X] T075 [P] [US2] Write contract tests in `apps/server/tests/contract/placement.contract.test.ts` for all placement endpoints against the shared schemas
+- [X] T076 [P] [US2] Write component tests in `apps/web/tests/placement.test.tsx`: start offer vs. "start at A1" for a new course; progress and elapsed time shown and announced, no countdown, pause and resume available (WCAG 2.2.1); result screen with recommended level, per-skill indication, accept and "choose another level"; no axe violations
+- [X] T077 [P] [US2] Write the end-to-end test `e2e/us2-placement.spec.ts` covering US2 acceptance scenarios 1–4 and quickstart V5–V6
 
 ### Implementation for User Story 2
 
-- [ ] T078 [P] [US2] Define the placement API schemas (`PlacementResult`, block and answer shapes) in `packages/shared/src/api/placement.ts`
-- [ ] T079 [P] [US2] Implement the PlacementTest model in `apps/server/src/models/placement-test.ts` with its state transitions (data-model.md PlacementTest.courseId, PlacementTest.status, PlacementTest.blocks, PlacementTest.currentLevel, PlacementTest.recommendedLevel, PlacementTest.perSkill, PlacementTest.chosenLevel, PlacementTest.startedAt, PlacementTest.completedAt, PlacementTest.elapsedMs)
-- [ ] T080 [P] [US2] Implement the pure staircase engine in `apps/server/src/services/placement/engine.ts` (R8)
-- [ ] T081 [US2] Implement the placement service in `apps/server/src/services/placement/index.ts` (item selection from `placement: true` exercises, save after every answer, reuse checker and speech services)
-- [ ] T082 [US2] Implement the placement routes in `apps/server/src/routes/placement.ts` per contracts/local-api.md "Placement tests"
-- [ ] T083 [US2] Implement the Placement and PlacementResult screens in `apps/web/src/screens/Placement.tsx` and `apps/web/src/screens/PlacementResult.tsx`, reusing the US1 exercise components in placement mode (no expected answer shown)
-- [ ] T084 [US2] Update `apps/web/src/screens/CourseSelect.tsx` to offer the placement test or a start at A1 for a course that has not been started
-- [ ] T085 [US2] Add US2 strings to `apps/web/src/i18n/nl.json` and run `npm test` and `e2e/us2-placement.spec.ts` until they pass
+- [X] T078 [P] [US2] Define the placement API schemas (`PlacementResult`, block and answer shapes) in `packages/shared/src/api/placement.ts`
+- [X] T079 [P] [US2] Implement the PlacementTest model in `apps/server/src/models/placement-test.ts` with its state transitions (data-model.md PlacementTest.courseId, PlacementTest.status, PlacementTest.blocks, PlacementTest.currentLevel, PlacementTest.recommendedLevel, PlacementTest.perSkill, PlacementTest.chosenLevel, PlacementTest.startedAt, PlacementTest.completedAt, PlacementTest.elapsedMs)
+- [X] T080 [P] [US2] Implement the pure staircase engine in `apps/server/src/services/placement/engine.ts` (R8)
+- [X] T081 [US2] Implement the placement service in `apps/server/src/services/placement/index.ts` (item selection from `placement: true` exercises, save after every answer, reuse checker and speech services)
+- [X] T082 [US2] Implement the placement routes in `apps/server/src/routes/placement.ts` per contracts/local-api.md "Placement tests"
+- [X] T083 [US2] Implement the Placement and PlacementResult screens in `apps/web/src/screens/Placement.tsx` and `apps/web/src/screens/PlacementResult.tsx`, reusing the US1 exercise components in placement mode (no expected answer shown)
+- [X] T084 [US2] Update `apps/web/src/screens/CourseSelect.tsx` to offer the placement test or a start at A1 for a course that has not been started
+- [X] T085 [US2] Add US2 strings to `apps/web/src/i18n/nl.json` and run `npm test` and `e2e/us2-placement.spec.ts` until they pass
 
 **Checkpoint**: US1 and US2 both work independently
 

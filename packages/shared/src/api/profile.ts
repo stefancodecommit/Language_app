@@ -24,6 +24,8 @@ export const LearnerProfileView = z.object({
     z.object({ courseId: CourseId, currentLevel: Level.nullable(), startedAt: z.string() }),
   ),
   keepRecordings: z.boolean(),
+  /** The first-run setup screen was shown and left (research R12: shown once). */
+  setupSeen: z.boolean(),
   features: Features,
   createdAt: z.string(),
 });
@@ -33,6 +35,8 @@ export const ProfilePatch = z
   .object({
     activeCourseId: CourseId.nullable().optional(),
     keepRecordings: z.boolean().optional(),
+    /** Can only be set, not undone. */
+    setupSeen: z.literal(true).optional(),
   })
   .strict();
 export type ProfilePatch = z.infer<typeof ProfilePatch>;

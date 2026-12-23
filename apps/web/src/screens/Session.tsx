@@ -19,11 +19,7 @@ import { ApiError } from '../api/client.js';
 import { useApi } from '../api/context.js';
 import { Feedback } from '../components/Feedback.js';
 import { PageTitle } from '../components/PageTitle.js';
-import { Dictation } from '../components/exercises/Dictation.js';
-import { MultipleChoice } from '../components/exercises/MultipleChoice.js';
-import { Speak } from '../components/exercises/Speak.js';
-import { TextAnswer } from '../components/exercises/TextAnswer.js';
-import { Translate } from '../components/exercises/Translate.js';
+import { Exercise } from '../components/exercises/Exercise.js';
 import type { ExerciseProps } from '../components/exercises/types.js';
 import { contentUrl, targetLangOf } from '../lib/course.js';
 
@@ -188,23 +184,17 @@ export function Session() {
       {resumed && <p className="note">{t('session.resumed')}</p>}
 
       {current && (
-        <article className="exercise-card" key={current.id}>
+        <article className="exercise-card" key={current.id} data-exercise-id={current.id}>
           <h2 ref={headingRef} tabIndex={-1} className="exercise-skill">
             {t(`skills.${current.skill}`)}
           </h2>
-          {current.type === 'multiple-choice' && <MultipleChoice {...exerciseProps(current)} />}
-          {current.type === 'text-answer' && <TextAnswer {...exerciseProps(current)} />}
-          {current.type === 'translate' && <Translate {...exerciseProps(current)} />}
-          {current.type === 'dictation' && <Dictation {...exerciseProps(current)} />}
-          {current.type === 'speak' && (
-            <Speak
-              {...exerciseProps(current)}
-              speechAvailable={speechAvailable}
-              triesLeft={triesLeft}
-              busy={submit.isPending}
-              onSpeech={(wav) => submit.mutate({ kind: 'speech', exerciseId: current.id, wav })}
-            />
-          )}
+          <Exercise
+            {...exerciseProps(current)}
+            speechAvailable={speechAvailable}
+            triesLeft={triesLeft}
+            busy={submit.isPending}
+            onSpeech={(wav) => submit.mutate({ kind: 'speech', exerciseId: current.id, wav })}
+          />
         </article>
       )}
 

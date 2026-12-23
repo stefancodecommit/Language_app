@@ -5,12 +5,15 @@ import { coursesRouter } from './courses.js';
 import { profileRouter } from './profile.js';
 import { systemRouter } from './system.js';
 import { sessionsRouter } from './sessions.js';
+import { placementRouter } from './placement.js';
+import { createPlacementService, type PlacementService } from '../services/placement/index.js';
 import { createSessionService, type SessionService } from '../services/sessions/index.js';
 import { unavailableRecogniser } from '../services/speech/index.js';
 
 export type ApiDeps = {
   getModels: () => Promise<ModelStatus[]>;
   sessions: SessionService;
+  placement: PlacementService;
   extraRouters: Router[];
 };
 
@@ -21,6 +24,9 @@ export function apiRouters(deps: Partial<ApiDeps> = {}): Router[] {
     profileRouter(),
     systemRouter({ getModels }),
     sessionsRouter(deps.sessions ?? createSessionService({ recogniser: unavailableRecogniser })),
+    placementRouter(
+      deps.placement ?? createPlacementService({ recogniser: unavailableRecogniser }),
+    ),
     ...(deps.extraRouters ?? []),
   ];
 }

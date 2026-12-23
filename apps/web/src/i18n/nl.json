@@ -31,7 +31,15 @@
     "currentLevel": "Je huidige niveau: {{level}}",
     "start": "Start oefensessie",
     "starting": "Sessie wordt voorbereid…",
-    "noCourses": "Er is nog geen lesmateriaal geïnstalleerd."
+    "noCourses": "Er is nog geen lesmateriaal geïnstalleerd.",
+    "newCourseIntro": "Je bent nog niet begonnen met {{course}}. Ken je de taal al een beetje? Doe dan eerst de niveautest, dan hoef je niet bij nul te beginnen.",
+    "takePlacement": "Niveautest doen (± 25 minuten)",
+    "startAtA1": "Begin bij A1",
+    "chooseOwnLevel": "Zelf een niveau kiezen",
+    "placementOpen": "Je niveautest is nog niet af (blok {{block}}). Je antwoorden zijn bewaard.",
+    "resumePlacement": "Verder met de niveautest",
+    "restartPlacement": "Niveautest opnieuw beginnen",
+    "retakePlacement": "Niveautest opnieuw doen"
   },
   "notFound": {
     "title": "Pagina niet gevonden",
@@ -144,5 +152,45 @@
     "review": "Herhaalde oefeningen goed: {{percent}}%",
     "again": "Nieuwe sessie",
     "home": "Terug naar oefenen"
+  },
+  "placement": {
+    "title": "Niveautest",
+    "intro": "De vragen passen zich aan je antwoorden aan. Er is geen tijdslimiet: je kunt altijd pauzeren of later verdergaan.",
+    "position": "Blok {{block}} (maximaal {{max}}) · vraag {{question}} van {{total}}",
+    "blockStarted": "Blok {{block}} begint.",
+    "elapsed": "Verstreken tijd: {{time}}",
+    "pause": "Pauzeren",
+    "paused": "De niveautest is gepauzeerd. Je antwoorden zijn bewaard; de tijd loopt niet door.",
+    "resume": "Verder gaan",
+    "later": "Stoppen en later verdergaan",
+    "next": "Volgende vraag",
+    "result": {
+      "correct": "Goed",
+      "almost": "Bijna goed",
+      "incorrect": "Niet goed",
+      "skipped": "Overgeslagen"
+    },
+    "resumed": "Je gaat verder waar je gebleven was.",
+    "notFound": "Deze niveautest bestaat niet (meer)."
+  },
+  "placementResult": {
+    "title": "Uitslag niveautest",
+    "recommended": "Aanbevolen niveau: {{level}}",
+    "perSkill": "Per vaardigheid",
+    "notTested": "niet getest",
+    "duration": "Duur: {{time}}",
+    "accept": "Begin op {{level}}",
+    "other": "Kies een ander niveau",
+    "chooseLabel": "Niveau",
+    "confirmChoice": "Dit niveau kiezen",
+    "chosen": "Je hebt gekozen voor {{level}}.",
+    "toPractice": "Naar oefenen",
+    "history": "Eerdere uitslagen",
+    "historyItem": "{{date}}: aanbevolen {{level}}"
+  },
+  "time": {
+    "minutes_one": "{{count}} minuut",
+    "minutes_other": "{{count}} minuten",
+    "lessThanMinute": "minder dan een minuut"
   }
 }

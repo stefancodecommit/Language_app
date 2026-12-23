@@ -72,6 +72,7 @@ test('US1: choose Spanish and a level, practise a mixed session, see the score',
 
   // Scenario 1: the installed course with all six levels.
   await expect(page.getByRole('radio', { name: 'Spaans' })).toBeChecked();
+  await page.getByRole('button', { name: 'Zelf een niveau kiezen' }).click();
   const levels = page.getByRole('radiogroup', { name: 'Niveau' }).getByRole('radio');
   await expect(levels).toHaveCount(6);
   await expect(page.getByRole('radio', { name: 'A1 – Beginner' })).toBeChecked();
@@ -104,7 +105,7 @@ test('US1: choose Spanish and a level, practise a mixed session, see the score',
 
 test('US1: an unfinished session is resumed where the learner left off', async ({ page }) => {
   await skipSetup(page);
-  await page.getByRole('button', { name: 'Start oefensessie' }).click();
+  await page.getByRole('button', { name: 'Begin bij A1' }).click();
   const progress = page.getByRole('progressbar', { name: 'Voortgang sessie' });
   await expect(progress).toHaveAttribute('aria-valuetext', /^Oefening 1 van/);
 

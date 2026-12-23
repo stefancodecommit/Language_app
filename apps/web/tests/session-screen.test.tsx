@@ -16,6 +16,7 @@ const profile = (over: Partial<LearnerProfileView> = {}): LearnerProfileView => 
   activeCourseId: null,
   courses: [],
   keepRecordings: false,
+  setupSeen: true,
   features: { explanations: 'unavailable', speech: 'unavailable' },
   createdAt: '2026-12-01T00:00:00.000Z',
   ...over,
@@ -67,12 +68,14 @@ describe('practice screens', () => {
     const { client, calls } = fakeApi({
       'GET /courses': () => courses,
       'GET /profile': () => profile(),
+      'GET /courses/nl-es/placement': () => ({ results: [], inProgress: null }),
       'PUT /profile/courses/nl-es/level': () => profile(),
       'PATCH /profile': () => profile({ activeCourseId: 'nl-es' }),
       'POST /courses/nl-es/sessions': () => session,
       'GET /sessions/s1': () => session,
     });
     const { container } = renderRoute('/', client);
+    await user.click(await screen.findByRole('button', { name: 'Zelf een niveau kiezen' }));
     const levels = await screen.findByRole('radiogroup', { name: 'Niveau' });
     expect(within(levels).getAllByRole('radio')).toHaveLength(3);
     expect(within(levels).getByRole('radio', { name: 'A1 – Beginner' })).toBeChecked();

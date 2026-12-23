@@ -71,15 +71,25 @@ A stored explanation is returned from the database instead of generated again.
 
 | Method & path | Purpose | Response |
 |---|---|---|
-| `POST /courses/:courseId/placement` | Start, or resume the in-progress test | `{ testId, block: { level, exercises: ExerciseView[] }, answeredInBlock }` |
-| `POST /placement/:id/answers` | Submit an answer (text/choice) | `{ feedback: { result }, next: { block } \| { completed: PlacementResult } }` |
-| `POST /placement/:id/answers/speech` | Speaking answer (multipart, as above) | same |
+| `POST /courses/:courseId/placement` | Start, or resume the in-progress test | `PlacementView` |
+| `GET /placement/:id` | Current state (reload, resume) | `PlacementView` |
+| `POST /placement/:id/answers` | Submit `{ exerciseId, response, activeMs? }` (text/choice) | `{ feedback: { result }, next }` |
+| `POST /placement/:id/answers/speech` | Speaking answer (multipart: `exerciseId`, `audio`, `activeMs?`) | same, or `422 speech_uncertain` with `{ triesLeft }` |
+| `POST /placement/:id/skip` | Skip `{ exerciseId, reason, activeMs? }` (as in sessions) | same |
+| `POST /placement/:id/choice` | Accept the recommendation or pick another level `{ level }`; sets the course level and makes the course active (FR-014) | `PlacementResult` |
 | `DELETE /placement/:id` | Abandon, to restart | `204` |
-| `GET /courses/:courseId/placement` | Placement history | `PlacementResult[]` |
+| `GET /courses/:courseId/placement` | Placement history | `{ results: PlacementResult[] (newest first), inProgress: { testId, blockNumber, answeredInBlock } \| null }` |
+
+`PlacementView`: `{ testId, courseId, status: in-progress | completed, block: { number, level,
+exercises: ExerciseView[] } | null, answeredInBlock, maxBlocks: 8, elapsedMs, resumed, result:
+PlacementResult | null }`. `next` is `{ kind: "same-block" }`, `{ kind: "block", block }` or
+`{ kind: "completed", result }`.
 
 During placement, feedback only says right/wrong; no expected answer is shown, so the test is
 not taught by itself. `PlacementResult`: `{ testId, recommendedLevel, perSkill, completedAt,
-chosenLevel }`.
+chosenLevel, elapsedMs }`. `activeMs` is the time spent on the item without pauses; it only feeds
+the informational `elapsedMs` (no time limit, FR-013). Skipped items do not count. Choosing a
+level before the test is completed → `409 conflict`.
 
 ## Progress and review (US4)
 

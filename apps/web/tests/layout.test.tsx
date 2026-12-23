@@ -12,6 +12,7 @@ const api = () =>
       activeCourseId: null,
       courses: [],
       keepRecordings: false,
+      setupSeen: true,
       features: { explanations: 'unavailable', speech: 'unavailable' },
       createdAt: '2026-12-23T00:00:00.000Z',
     }),

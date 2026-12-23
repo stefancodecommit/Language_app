@@ -23,7 +23,7 @@ import { pointsFor, reviewAccuracy, scoreSession } from '../scoring/index.js';
 import { assessRecognition, type SpeechRecogniser } from '../speech/index.js';
 import { noReviews, selectExercises, type ReviewProvider } from './select.js';
 
-type Ex = ExerciseDoc & { _id: string };
+export type Ex = ExerciseDoc & { _id: string };
 
 export type SessionServiceDeps = {
   recogniser: SpeechRecogniser;
@@ -76,7 +76,8 @@ function feedbackFor(a: StoredAttempt, e: Ex, explanationsOn: boolean): AttemptF
   };
 }
 
-async function features() {
+/** The learner's feature switches and recording choice. */
+export async function learnerFeatures() {
   const p = (await getOrCreateProfile())!;
   return {
     speech: p.features?.speech === 'on',
@@ -85,7 +86,7 @@ async function features() {
   };
 }
 
-async function loadExercises(ids: string[]): Promise<Map<string, Ex>> {
+export async function loadExercises(ids: string[]): Promise<Map<string, Ex>> {
   const docs = (await Exercise.find({ _id: { $in: ids } }).lean()) as unknown as Ex[];
   return new Map(docs.map((d) => [d._id, d]));
 }
@@ -115,7 +116,7 @@ export function createSessionService(deps: SessionServiceDeps) {
 
   async function view(s: SessionDocument, resumed: boolean): Promise<SessionView> {
     const exercises = await loadExercises(s.exerciseIds);
-    const { explanations } = await features();
+    const { explanations } = await learnerFeatures();
     const review = new Set(s.reviewExerciseIds);
     return {
       sessionId: s.id as string,
@@ -162,7 +163,7 @@ export function createSessionService(deps: SessionServiceDeps) {
       s.speechTries.filter((t) => t.exerciseId !== e._id),
     );
     await s.save();
-    const { explanations } = await features();
+    const { explanations } = await learnerFeatures();
     return feedbackFor(s.attempts[s.attempts.length - 1]!, e, explanations);
   }
 
@@ -246,7 +247,7 @@ export function createSessionService(deps: SessionServiceDeps) {
       const s = await findSession(id);
       const e = await exerciseIn(s, exerciseId);
       if (e.type !== 'speak') throw invalid('Deze oefening is geen spreekoefening.');
-      const f = await features();
+      const f = await learnerFeatures();
       if (!f.speech) {
         throw new AppError(
           'feature_unavailable',

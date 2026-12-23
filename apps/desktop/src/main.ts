@@ -20,6 +20,15 @@ let window: BrowserWindow | undefined;
 let apiBase = '';
 const token = createToken();
 
+// Test runs: keep Chromium's own storage (local storage, caches) in the given data folder, so
+// they never touch the learner's real profile.
+if (process.env.LANGAPP_DATA_DIR) {
+  app.setPath('userData', join(process.env.LANGAPP_DATA_DIR, 'chromium'));
+}
+// End-to-end runs: the window ignores real mouse and keyboard input, so clicks on the desktop
+// cannot interfere with a test (Playwright drives the page directly).
+const testWindow = process.env.LANGAPP_TEST_WINDOW === '1';
+
 // End-to-end runs (LANGAPP_FAKE_SPEECH=1): a synthetic microphone instead of a real one.
 if (process.env.LANGAPP_FAKE_SPEECH === '1') {
   app.commandLine.appendSwitch('use-fake-device-for-media-stream');
@@ -70,15 +79,25 @@ function createWindow(origin: string): BrowserWindow {
     minWidth: 360,
     title: 'Taal App',
     show: false,
+    focusable: !testWindow,
     webPreferences: {
       preload: join(here, 'preload.cjs'),
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,
       spellcheck: false,
+      // A test window in the background must not be throttled.
+      backgroundThrottling: !testWindow,
     },
   });
-  win.once('ready-to-show', () => win.show());
+  win.once('ready-to-show', () => {
+    if (testWindow) {
+      win.setIgnoreMouseEvents(true);
+      win.showInactive();
+    } else {
+      win.show();
+    }
+  });
 
   // Stay on our own local server; open nothing else inside the app.
   win.webContents.on('will-navigate', (e, url) => {

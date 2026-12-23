@@ -12,6 +12,7 @@ import { importContent } from './services/content/import.js';
 import { createModelService, loadModelConfig } from './services/models/index.js';
 import { refreshFeatures } from './services/system/features.js';
 import { createSessionService } from './services/sessions/index.js';
+import { createPlacementService } from './services/placement/index.js';
 import { createFakeRecogniser } from './services/speech/fake.js';
 import { createWhisperRecogniser } from './services/speech/whisper.js';
 
@@ -79,6 +80,7 @@ export async function main(): Promise<void> {
     routers: apiRouters({
       getModels: async () => models.list(),
       sessions: createSessionService({ recogniser }),
+      placement: createPlacementService({ recogniser }),
       extraRouters: [modelsRouter(models)],
     }),
   });

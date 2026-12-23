@@ -44,6 +44,7 @@ describe('courses, profile and system status (contracts/local-api.md)', () => {
       activeCourseId: null,
       courses: [],
       keepRecordings: false,
+      setupSeen: false,
     });
     const again = await client.get('/profile');
     expect(again.body.createdAt).toBe(profile.createdAt);
@@ -55,6 +56,14 @@ describe('courses, profile and system status (contracts/local-api.md)', () => {
       .send({ activeCourseId: 'nl-es', keepRecordings: true });
     expect(res.status).toBe(200);
     expect(res.body).toMatchObject({ activeCourseId: 'nl-es', keepRecordings: true });
+  });
+
+  it('PATCH /profile remembers that the setup screen was seen (R12: shown once)', async () => {
+    const res = await client.patch('/profile').send({ setupSeen: true });
+    expect(res.status).toBe(200);
+    expect(res.body.setupSeen).toBe(true);
+    expect((await client.get('/profile')).body.setupSeen).toBe(true);
+    expect((await client.patch('/profile').send({ setupSeen: false })).status).toBe(400);
   });
 
   it('PATCH /profile rejects an unknown course and unknown fields', async () => {
