@@ -1,0 +1,95 @@
+# Contract: Local HTTP API (React UI ↔ Express server)
+
+**Feature**: [../spec.md](../spec.md) | **Data model**: [../data-model.md](../data-model.md)
+
+The API is only reachable on `http://127.0.0.1:<random port>/api/v1` (research R2). Request and
+response bodies are JSON (UTF-8) unless stated. Shapes are defined as Zod schemas in
+`packages/shared/src/api/` and used by both server and UI; contract tests check each endpoint
+against them.
+
+## Common rules
+
+- Every request MUST send `Authorization: Bearer <session token>`; otherwise `401`.
+- Requests with a `Host` other than `127.0.0.1:<port>` get `403`.
+- Errors: `{ "error": { "code": string, "message": string (Dutch, shown to the learner) } }`.
+  Codes: `unauthorized`, `forbidden`, `not_found`, `validation_failed`, `conflict`,
+  `feature_unavailable`, `speech_uncertain`, `internal`.
+- The client never sends correct answers; the server never sends `answers` / `acceptAlso` for an
+  exercise before it has been answered.
+
+## Courses and profile
+
+| Method & path | Purpose | Response |
+|---|---|---|
+| `GET /courses` | Courses with installed content (FR-001) | `[{ id, name, levels[], scriptDirection }]` |
+| `GET /profile` | Learner profile | `LearnerProfile` |
+| `PATCH /profile` | Change `activeCourseId`, `keepRecordings` | `LearnerProfile` |
+| `PUT /profile/courses/:courseId/level` | Set current level `{ level }` (start at A1, accept placement or level-up, or choose freely) | `LearnerProfile` |
+| `GET /system/status` | Content import errors, feature availability (explanations, speech), model setup state | `{ contentErrors[], features, models }` |
+
+## Practice sessions (US1)
+
+| Method & path | Purpose | Response |
+|---|---|---|
+| `POST /courses/:courseId/sessions` | Start a session `{ level }`; returns the in-progress one if it exists | `{ sessionId, exercises: ExerciseView[], resumedAt?: number }` |
+| `GET /sessions/:id` | Resume a session | same as above plus `attempts[]` |
+| `POST /sessions/:id/answers` | Submit `{ exerciseId, response }` (text or choice) | `AttemptFeedback` |
+| `POST /sessions/:id/answers/speech` | `multipart/form-data`: `exerciseId`, `audio` (16 kHz mono WAV) | `AttemptFeedback`, or `422 speech_uncertain` with `{ triesLeft }` |
+| `POST /sessions/:id/skip` | Skip `{ exerciseId, reason: "no-microphone" \| "no-audio" }` | `AttemptFeedback` (`result: skipped`) |
+| `POST /sessions/:id/complete` | Finish the session | `SessionSummary` |
+| `DELETE /sessions/:id` | Abandon an in-progress session | `204` |
+
+`ExerciseView`: `{ id, skill, type, instruction, prompt, choices?, readingAid?, isReview }`
+(no answers, no transcript).
+
+`AttemptFeedback`: `{ result, points, expected, alsoAcceptable[], recognisedText?, diff,
+transcript?, explanationAvailable }`. Returned within 2 s (SC-003).
+
+`SessionSummary`: `{ score: { overall, perSkill }, reviewAccuracy, levelUpSuggested,
+nextLevel? }`.
+
+## Explanations (US3)
+
+| Method & path | Purpose | Response |
+|---|---|---|
+| `POST /sessions/:id/attempts/:index/explanation` | Ask for an explanation of an incorrect or almost-correct attempt | `text/event-stream`: `data: {"delta": "..."}` events, then `data: {"done": true}`; or `503 feature_unavailable` (FR-018) |
+
+A stored explanation is returned from the database instead of generated again.
+
+## Placement tests (US2)
+
+| Method & path | Purpose | Response |
+|---|---|---|
+| `POST /courses/:courseId/placement` | Start, or resume the in-progress test | `{ testId, block: { level, exercises: ExerciseView[] }, answeredInBlock }` |
+| `POST /placement/:id/answers` | Submit an answer (text/choice) | `{ feedback: { result }, next: { block } \| { completed: PlacementResult } }` |
+| `POST /placement/:id/answers/speech` | Speaking answer (multipart, as above) | same |
+| `DELETE /placement/:id` | Abandon, to restart | `204` |
+| `GET /courses/:courseId/placement` | Placement history | `PlacementResult[]` |
+
+During placement, feedback only says right/wrong; no expected answer is shown, so the test is
+not taught by itself. `PlacementResult`: `{ testId, recommendedLevel, perSkill, completedAt,
+chosenLevel }`.
+
+## Progress and review (US4)
+
+| Method & path | Purpose | Response |
+|---|---|---|
+| `GET /courses/:courseId/progress` | Progress overview (FR-021) | `{ currentLevel, sessions: [{ completedAt, level, overall }], perSkill, weakTags[], dueReviews }` |
+| `GET /courses/:courseId/sessions?limit&before` | Session history (FR-020) | `SessionSummary & { id, level, completedAt }[]` |
+
+## Data control (FR-024)
+
+| Method & path | Purpose | Response |
+|---|---|---|
+| `GET /data/export` | Download all learner data | `application/json` attachment |
+| `DELETE /data` | Delete all learner data; requires `{ "confirm": "VERWIJDER" }` | `204` |
+
+## Model setup (research R12)
+
+| Method & path | Purpose | Response |
+|---|---|---|
+| `GET /models` | Model status `{ id, purpose, sizeBytes, state: missing \| downloading \| ready \| invalid }[]` | list |
+| `POST /models/:id/download` | Start the one-time download (opt-in) | `202` |
+| `POST /models/:id/import` | Use a local file `{ path }` (chosen via the desktop file dialog) | `200` after checksum check |
+
+These are the only endpoints that cause network traffic. They never send learner data.
