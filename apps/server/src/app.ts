@@ -6,6 +6,7 @@
 import express, { Router } from 'express';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { COURSE_ID_PATTERN } from '@langapp/shared';
 import { hostCheck, tokenAuth } from './middleware/auth.js';
 import { apiNotFound, errorHandler } from './middleware/errors.js';
 
@@ -14,6 +15,8 @@ export type AppOptions = {
   port: number;
   /** Folder with the built web UI (apps/web/dist); optional in tests. */
   webDir?: string;
+  /** Content folder; course audio is served from <contentDir>/<courseId>/audio. */
+  contentDir?: string;
   /** Feature routers mounted under /api/v1, added by later tasks. */
   routers?: Router[];
 };
@@ -32,6 +35,25 @@ export function createApp(opts: AppOptions): express.Express {
   for (const r of opts.routers ?? []) api.use(r);
   api.use(apiNotFound);
   app.use('/api/v1', api);
+
+  // Course audio for the UI's <audio> element, which cannot send the API token. Public course
+  // content only: nothing outside a course's audio folder is reachable.
+  if (opts.contentDir) {
+    const contentDir = opts.contentDir;
+    app.use('/content/:courseId/audio', (req, res, next) => {
+      const courseId = String(req.params.courseId);
+      if (!COURSE_ID_PATTERN.test(courseId)) return next();
+      return express.static(join(contentDir, courseId, 'audio'), {
+        index: false,
+        dotfiles: 'deny',
+        fallthrough: true,
+        maxAge: '1h',
+      })(req, res, next);
+    });
+  }
+  app.use('/content', (_req, res) => {
+    res.status(404).end();
+  });
 
   if (opts.webDir && existsSync(opts.webDir)) {
     app.use(express.static(opts.webDir, { index: 'index.html' }));

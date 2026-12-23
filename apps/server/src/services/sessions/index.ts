@@ -1,0 +1,344 @@
+/**
+ * Practice sessions (T064; US1, contracts/local-api.md "Practice sessions").
+ * Start/resume, answer, speech answer, skip, complete and abandon.
+ */
+import {
+  levelIndex,
+  type AttemptFeedback,
+  type ExerciseView,
+  type Level,
+  type SessionSummary,
+  type SessionView,
+  type Skill,
+  type SkipReason,
+} from '@langapp/shared';
+import { AppError, invalid, notFound } from '../../errors.js';
+import { mongoose } from '../../db.js';
+import { Course } from '../../models/course.js';
+import { Exercise, type ExerciseDoc } from '../../models/exercise.js';
+import { getOrCreateProfile } from '../../models/learner-profile.js';
+import { Session, type SessionDocument } from '../../models/session.js';
+import { checkAnswer, type CheckResult } from '../checker/index.js';
+import { pointsFor, reviewAccuracy, scoreSession } from '../scoring/index.js';
+import { assessRecognition, type SpeechRecogniser } from '../speech/index.js';
+import { noReviews, selectExercises, type ReviewProvider } from './select.js';
+
+type Ex = ExerciseDoc & { _id: string };
+
+export type SessionServiceDeps = {
+  recogniser: SpeechRecogniser;
+  reviewProvider?: ReviewProvider;
+  random?: () => number;
+  size?: number;
+};
+
+const sessionNotFound = () => notFound('Deze oefensessie bestaat niet.');
+const notInProgress = () => new AppError('conflict', 'Deze oefensessie is al afgerond of gestopt.');
+
+export function toExerciseView(e: Ex, isReview: boolean): ExerciseView {
+  const prompt: ExerciseView['prompt'] = {};
+  if (e.prompt?.text) prompt.text = e.prompt.text;
+  if (e.prompt?.audio) prompt.audio = e.prompt.audio;
+  if (e.prompt?.passage) prompt.passage = e.prompt.passage;
+  return {
+    id: e._id,
+    skill: e.skill as Skill,
+    type: e.type as ExerciseView['type'],
+    instruction: e.instruction,
+    prompt,
+    ...(e.choices?.length ? { choices: [...e.choices] } : {}),
+    ...(e.readingAid ? { readingAid: e.readingAid } : {}),
+    isReview,
+  };
+}
+
+type StoredAttempt = SessionDocument['attempts'][number];
+
+function feedbackFor(a: StoredAttempt, e: Ex, explanationsOn: boolean): AttemptFeedback {
+  const answers = [...e.answers];
+  return {
+    exerciseId: a.exerciseId,
+    result: a.result as AttemptFeedback['result'],
+    points: a.points as AttemptFeedback['points'],
+    response: a.response ?? '',
+    expected: answers[0] ?? '',
+    alsoAcceptable: [...answers.slice(1), ...(e.acceptAlso ?? [])],
+    closest: a.closest || answers[0] || '',
+    ...(e.skill === 'speaking' && a.result !== 'skipped'
+      ? { recognisedText: a.response ?? '' }
+      : {}),
+    diff: {
+      category: (a.diff?.category ?? 'none') as AttemptFeedback['diff']['category'],
+      positions: [...(a.diff?.positions ?? [])],
+    },
+    ...(e.transcript ? { transcript: e.transcript } : {}),
+    explanationAvailable: explanationsOn && (a.result === 'incorrect' || a.result === 'almost'),
+  };
+}
+
+async function features() {
+  const p = (await getOrCreateProfile())!;
+  return {
+    speech: p.features?.speech === 'on',
+    explanations: p.features?.explanations === 'on',
+    keepRecordings: p.keepRecordings,
+  };
+}
+
+async function loadExercises(ids: string[]): Promise<Map<string, Ex>> {
+  const docs = (await Exercise.find({ _id: { $in: ids } }).lean()) as unknown as Ex[];
+  return new Map(docs.map((d) => [d._id, d]));
+}
+
+async function findSession(id: string): Promise<SessionDocument> {
+  if (!mongoose.isValidObjectId(id)) throw sessionNotFound();
+  const s = await Session.findById(id);
+  if (!s) throw sessionNotFound();
+  return s;
+}
+
+function requireInProgress(s: SessionDocument) {
+  if (s.status !== 'in-progress') throw notInProgress();
+}
+
+function requireUnanswered(s: SessionDocument, exerciseId: string) {
+  if (!s.exerciseIds.includes(exerciseId)) {
+    throw invalid('Deze oefening hoort niet bij deze sessie.');
+  }
+  if (s.attempts.some((a) => a.exerciseId === exerciseId)) {
+    throw new AppError('conflict', 'Deze oefening is al beantwoord.');
+  }
+}
+
+export function createSessionService(deps: SessionServiceDeps) {
+  const reviewProvider = deps.reviewProvider ?? noReviews;
+
+  async function view(s: SessionDocument, resumed: boolean): Promise<SessionView> {
+    const exercises = await loadExercises(s.exerciseIds);
+    const { explanations } = await features();
+    const review = new Set(s.reviewExerciseIds);
+    return {
+      sessionId: s.id as string,
+      courseId: s.courseId,
+      level: s.level as Level,
+      exercises: s.exerciseIds
+        .filter((id) => exercises.has(id))
+        .map((id) => toExerciseView(exercises.get(id)!, review.has(id))),
+      attempts: s.attempts
+        .filter((a) => exercises.has(a.exerciseId))
+        .map((a) => feedbackFor(a, exercises.get(a.exerciseId)!, explanations)),
+      ...(resumed ? { resumedAt: s.attempts.length } : {}),
+    };
+  }
+
+  async function record(
+    s: SessionDocument,
+    e: Ex,
+    attempt: {
+      response: string;
+      check?: CheckResult;
+      skipped?: boolean;
+      tries?: number;
+      speechConfidence?: number;
+    },
+  ): Promise<AttemptFeedback> {
+    const result = attempt.skipped ? 'skipped' : attempt.check!.result;
+    s.attempts.push({
+      exerciseId: e._id,
+      skill: e.skill,
+      response: attempt.response,
+      result,
+      points: pointsFor(result),
+      tries: attempt.tries ?? 1,
+      diff: attempt.check?.diff ?? { category: 'none', positions: [] },
+      closest: attempt.check?.closest ?? e.answers[0] ?? '',
+      ...(attempt.speechConfidence !== undefined
+        ? { speechConfidence: attempt.speechConfidence }
+        : {}),
+      answeredAt: new Date(),
+    });
+    s.set(
+      'speechTries',
+      s.speechTries.filter((t) => t.exerciseId !== e._id),
+    );
+    await s.save();
+    const { explanations } = await features();
+    return feedbackFor(s.attempts[s.attempts.length - 1]!, e, explanations);
+  }
+
+  async function exerciseIn(s: SessionDocument, exerciseId: string): Promise<Ex> {
+    requireInProgress(s);
+    requireUnanswered(s, exerciseId);
+    const e = (await Exercise.findById(exerciseId).lean()) as unknown as Ex | null;
+    if (!e) throw invalid('Deze oefening bestaat niet meer.');
+    return e;
+  }
+
+  return {
+    async start(courseId: string, level: Level): Promise<SessionView> {
+      const course = await Course.findById(courseId).lean();
+      if (!course) throw notFound('Deze cursus is niet geïnstalleerd.');
+      const existing = await Session.findOne({ courseId, status: 'in-progress' });
+      if (existing) return view(existing, true);
+      if (!(course.levels as string[]).includes(level)) {
+        throw invalid(`Voor niveau ${level} is nog geen lesmateriaal.`);
+      }
+
+      const size = deps.size;
+      const pool = await Exercise.find({ courseId, level }, { _id: 1, skill: 1 }).lean();
+      const reviewIds = await reviewProvider({
+        courseId,
+        level,
+        limit: Math.floor((size ?? 12) * 0.3),
+      });
+      const reviewPool = reviewIds.length
+        ? await Exercise.find(
+            { _id: { $in: reviewIds }, courseId },
+            { _id: 1, skill: 1, level: 1 },
+          ).lean()
+        : [];
+      // Review items come from the chosen level or below.
+      const allowedReview = reviewPool.filter(
+        (r) => levelIndex(r.level as Level) <= levelIndex(level),
+      );
+      const items = [...pool, ...allowedReview].map((p) => ({
+        id: p._id as string,
+        skill: p.skill as Skill,
+      }));
+      const picked = selectExercises({
+        pool: items,
+        reviewIds,
+        ...(size ? { size } : {}),
+        ...(deps.random ? { random: deps.random } : {}),
+      });
+      if (!picked.exerciseIds.length)
+        throw invalid(`Voor niveau ${level} is nog geen lesmateriaal.`);
+      try {
+        const s = await Session.create({ courseId, level, ...picked });
+        return view(s, false);
+      } catch (err) {
+        // Another start won the race for the one in-progress session.
+        if ((err as { code?: number }).code === 11000) {
+          const s = await Session.findOne({ courseId, status: 'in-progress' });
+          if (s) return view(s, true);
+        }
+        throw err;
+      }
+    },
+
+    async get(id: string): Promise<SessionView> {
+      const s = await findSession(id);
+      return view(s, s.status === 'in-progress');
+    },
+
+    async answer(id: string, exerciseId: string, response: string): Promise<AttemptFeedback> {
+      const s = await findSession(id);
+      const e = await exerciseIn(s, exerciseId);
+      if (e.type === 'speak') throw invalid('Beantwoord deze oefening door te spreken.');
+      const check = checkAnswer(response, [...e.answers], {
+        acceptAlso: [...(e.acceptAlso ?? [])],
+        mode: e.type === 'multiple-choice' ? 'choice' : 'text',
+      });
+      return record(s, e, { response, check });
+    },
+
+    async answerSpeech(id: string, exerciseId: string, wav: Buffer): Promise<AttemptFeedback> {
+      const s = await findSession(id);
+      const e = await exerciseIn(s, exerciseId);
+      if (e.type !== 'speak') throw invalid('Deze oefening is geen spreekoefening.');
+      const f = await features();
+      if (!f.speech) {
+        throw new AppError(
+          'feature_unavailable',
+          'Spraakherkenning is niet beschikbaar. Je kunt deze oefening overslaan.',
+        );
+      }
+      const course = await Course.findById(s.courseId).lean();
+      const rec = await deps.recogniser.transcribe({
+        wav,
+        language: (course?.speechLanguage as string | undefined) ?? 'es',
+        keep: f.keepRecordings,
+        hint: e.answers[0],
+      });
+      const previous = s.speechTries.find((t) => t.exerciseId === exerciseId)?.tries ?? 0;
+      const outcome = assessRecognition(
+        rec,
+        { answers: [...e.answers], acceptAlso: [...(e.acceptAlso ?? [])] },
+        previous,
+      );
+      if (outcome.kind === 'uncertain') {
+        s.set('speechTries', [
+          ...s.speechTries.filter((t) => t.exerciseId !== exerciseId),
+          { exerciseId, tries: outcome.tries },
+        ]);
+        await s.save();
+        throw new AppError(
+          'speech_uncertain',
+          'Ik kon je niet goed verstaan. Probeer het nog eens.',
+          { triesLeft: outcome.triesLeft },
+        );
+      }
+      return record(s, e, {
+        response: outcome.text,
+        check: outcome.check,
+        tries: outcome.tries,
+        speechConfidence: Math.min(1, Math.max(0, outcome.confidence)),
+      });
+    },
+
+    async skip(id: string, exerciseId: string, reason: SkipReason): Promise<AttemptFeedback> {
+      const s = await findSession(id);
+      const e = await exerciseIn(s, exerciseId);
+      const fits = reason === 'no-audio' ? Boolean(e.prompt?.audio) : e.skill === 'speaking'; // no-microphone, speech-unavailable
+      if (!fits) throw invalid('Deze oefening kan om deze reden niet worden overgeslagen.');
+      return record(s, e, { response: '', skipped: true });
+    },
+
+    async complete(id: string): Promise<SessionSummary> {
+      const s = await findSession(id);
+      if (s.status === 'abandoned') throw notInProgress();
+      if (s.status === 'in-progress') {
+        const answered = new Set(s.attempts.map((a) => a.exerciseId));
+        if (s.exerciseIds.some((x) => !answered.has(x))) {
+          throw new AppError('conflict', 'Nog niet alle oefeningen zijn beantwoord.');
+        }
+        const attempts = s.attempts.map((a) => ({
+          exerciseId: a.exerciseId,
+          skill: a.skill as Skill,
+          result: a.result as AttemptFeedback['result'],
+          points: a.points,
+        }));
+        s.score = scoreSession(attempts);
+        s.reviewAccuracy = reviewAccuracy(attempts, s.reviewExerciseIds);
+        s.levelUpSuggested = false; // US4 (level suggestion) sets this.
+        s.status = 'completed';
+        s.completedAt = new Date();
+        await s.save();
+      }
+      const score = s.score!;
+      return {
+        sessionId: s.id as string,
+        score: {
+          overall: score.overall!,
+          perSkill: {
+            reading: score.perSkill?.reading ?? null,
+            writing: score.perSkill?.writing ?? null,
+            listening: score.perSkill?.listening ?? null,
+            speaking: score.perSkill?.speaking ?? null,
+          },
+        },
+        reviewAccuracy: s.reviewAccuracy ?? null,
+        levelUpSuggested: s.levelUpSuggested,
+      };
+    },
+
+    async abandon(id: string): Promise<void> {
+      const s = await findSession(id);
+      requireInProgress(s);
+      s.status = 'abandoned';
+      await s.save();
+    },
+  };
+}
+
+export type SessionService = ReturnType<typeof createSessionService>;

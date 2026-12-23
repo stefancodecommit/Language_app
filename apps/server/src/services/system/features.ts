@@ -41,13 +41,15 @@ export function availableMemory(): number {
 export async function refreshFeatures(
   models: ModelService,
   memory = availableMemory(),
+  /** Test runs (LANGAPP_FAKE_*) treat a feature as ready without its model. */
+  forceReady: { explanations?: boolean; speech?: boolean } = {},
 ): Promise<Features> {
   const profile = (await getOrCreateProfile())!;
   const features = computeFeatures({
     availableMemory: memory,
     modelsReady: {
-      explanations: models.readyFor('explanations') !== undefined,
-      speech: models.readyFor('speech') !== undefined,
+      explanations: forceReady.explanations || models.readyFor('explanations') !== undefined,
+      speech: forceReady.speech || models.readyFor('speech') !== undefined,
     },
     current: {
       explanations: (profile.features?.explanations ?? 'unavailable') as FeatureState,

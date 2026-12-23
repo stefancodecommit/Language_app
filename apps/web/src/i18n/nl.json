@@ -16,7 +16,22 @@
     "retry": "Opnieuw proberen"
   },
   "home": {
-    "title": "Oefenen"
+    "title": "Oefenen",
+    "course": "Cursus",
+    "level": "Niveau",
+    "levelNames": {
+      "A1": "A1 – Beginner",
+      "A2": "A2 – Basis",
+      "B1": "B1 – Gemiddeld",
+      "B2": "B2 – Gevorderd",
+      "C1": "C1 – Vergevorderd",
+      "C2": "C2 – Bijna moedertaal"
+    },
+    "newCourse": "Nieuw in deze cursus? Begin bij A1, of kies zelf een niveau.",
+    "currentLevel": "Je huidige niveau: {{level}}",
+    "start": "Start oefensessie",
+    "starting": "Sessie wordt voorbereid…",
+    "noCourses": "Er is nog geen lesmateriaal geïnstalleerd."
   },
   "notFound": {
     "title": "Pagina niet gevonden",
@@ -53,5 +68,81 @@
   },
   "settings": {
     "title": "Instellingen"
+  },
+  "skills": {
+    "reading": "Lezen",
+    "writing": "Schrijven",
+    "listening": "Luisteren",
+    "speaking": "Spreken"
+  },
+  "session": {
+    "title": "Oefensessie",
+    "progressLabel": "Voortgang sessie",
+    "progressValue": "Oefening {{current}} van {{total}}",
+    "resumed": "Je gaat verder waar je gebleven was.",
+    "next": "Volgende oefening",
+    "finish": "Bekijk je resultaat",
+    "notFound": "Deze oefensessie bestaat niet (meer).",
+    "backHome": "Terug naar oefenen"
+  },
+  "exercise": {
+    "check": "Controleren",
+    "yourAnswer": "Jouw antwoord",
+    "yourTranslation": "Jouw vertaling in het Spaans",
+    "whatYouHear": "Wat je hoort",
+    "choices": "Kies het juiste antwoord",
+    "readingAid": "Leeshulp",
+    "play": "Audio afspelen",
+    "replay": "Opnieuw afspelen",
+    "audioFailed": "De audio kan niet worden afgespeeld.",
+    "skipNoAudio": "Oefening overslaan (geen audio)",
+    "record": "Opname starten",
+    "stop": "Opname stoppen",
+    "recording": "Bezig met opnemen… Zeg je antwoord en druk dan op \"Opname stoppen\".",
+    "processing": "Je antwoord wordt beluisterd…",
+    "micDenied": "De app kan je microfoon niet gebruiken. Geef toestemming in je systeeminstellingen, of sla deze oefening over.",
+    "skipNoMic": "Oefening overslaan (geen microfoon)",
+    "speechUnavailable": "Spraakherkenning is nog niet geïnstalleerd. Je kunt deze oefening overslaan; hij telt dan niet mee voor je score.",
+    "skipSpeech": "Oefening overslaan",
+    "retry_one": "Ik kon je niet goed verstaan. Probeer het nog eens (nog {{count}} poging).",
+    "retry_other": "Ik kon je niet goed verstaan. Probeer het nog eens (nog {{count}} pogingen).",
+    "sayIt": "Zeg het in het Spaans"
+  },
+  "feedback": {
+    "result": {
+      "correct": "Goed!",
+      "almost": "Bijna goed",
+      "incorrect": "Niet goed",
+      "skipped": "Overgeslagen"
+    },
+    "points_one": "{{count}} punt",
+    "points_other": "{{count}} punten",
+    "skippedNote": "Telt niet mee voor je score.",
+    "yourAnswer": "Jouw antwoord:",
+    "recognised": "De app verstond:",
+    "expected": "Juiste antwoord:",
+    "comparedWith": "Vergeleken met:",
+    "alsoAcceptable": "Ook goed:",
+    "transcript": "Tekst van de audio:",
+    "listen": "Luister naar het voorbeeld",
+    "empty": "(leeg)",
+    "diffHint": {
+      "accent": "Let op de accenten.",
+      "typo": "Er zit een tikfout in.",
+      "missing-word": "Er ontbreekt een woord.",
+      "extra-word": "Er staat een woord te veel.",
+      "wrong-word": "Een of meer woorden kloppen niet.",
+      "word-order": "De woordvolgorde klopt niet."
+    },
+    "differs": "verschilt"
+  },
+  "summary": {
+    "title": "Resultaat",
+    "overall": "Totaalscore: {{percent}}%",
+    "perSkill": "Score per vaardigheid",
+    "notPractised": "niet geoefend",
+    "review": "Herhaalde oefeningen goed: {{percent}}%",
+    "again": "Nieuwe sessie",
+    "home": "Terug naar oefenen"
   }
 }

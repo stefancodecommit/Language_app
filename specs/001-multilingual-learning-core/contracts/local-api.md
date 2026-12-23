@@ -31,8 +31,8 @@ against them.
 
 | Method & path | Purpose | Response |
 |---|---|---|
-| `POST /courses/:courseId/sessions` | Start a session `{ level }`; returns the in-progress one if it exists | `{ sessionId, exercises: ExerciseView[], resumedAt?: number }` |
-| `GET /sessions/:id` | Resume a session | same as above plus `attempts[]` |
+| `POST /courses/:courseId/sessions` | Start a session `{ level }`; returns the in-progress one if it exists | `SessionView`: `{ sessionId, courseId, level, exercises: ExerciseView[], attempts: AttemptFeedback[], resumedAt?: number }` (`resumedAt` = index of the next unanswered exercise, only when an existing session is returned) |
+| `GET /sessions/:id` | Resume a session | `SessionView` |
 | `POST /sessions/:id/answers` | Submit `{ exerciseId, response }` (text or choice) | `AttemptFeedback` |
 | `POST /sessions/:id/answers/speech` | `multipart/form-data`: `exerciseId`, `audio` (16 kHz mono WAV) | `AttemptFeedback`, or `422 speech_uncertain` with `{ triesLeft }` |
 | `POST /sessions/:id/skip` | Skip `{ exerciseId, reason: "no-microphone" \| "no-audio" \| "speech-unavailable" }` | `AttemptFeedback` (`result: skipped`) |
@@ -42,8 +42,19 @@ against them.
 `ExerciseView`: `{ id, skill, type, instruction, prompt, choices?, readingAid?, isReview }`
 (no answers, no transcript).
 
-`AttemptFeedback`: `{ result, points, expected, alsoAcceptable[], recognisedText?, diff,
-transcript?, explanationAvailable }`. Returned within 2 s (SC-003).
+`AttemptFeedback`: `{ exerciseId, result, points, response, expected, alsoAcceptable[], closest,
+recognisedText?, diff, transcript?, explanationAvailable }` (`diff.positions` are word indices in
+`closest`). Returned within 2 s (SC-003).
+
+Errors: answering an exercise twice, or answering/abandoning a session that is no longer in
+progress → `409 conflict`; completing with unanswered exercises → `409 conflict`; a spoken answer
+while speech recognition is unavailable → `503 feature_unavailable`; an upload that is not WAV or
+is over 2 MB → `400 validation_failed`.
+
+**Course audio**: `GET /content/:courseId/audio/<level>/<file>.ogg` (outside `/api/v1`, no token,
+Host check applies) serves the model audio read-only so the UI's `<audio>` element can play it.
+`ExerciseView.prompt.audio` is relative to the course folder (`audio/A1/….ogg`). Nothing outside a
+course's `audio` folder is served.
 
 `SessionSummary`: `{ score: { overall, perSkill }, reviewAccuracy, levelUpSuggested,
 nextLevel? }`.

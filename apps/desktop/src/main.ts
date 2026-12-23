@@ -20,6 +20,12 @@ let window: BrowserWindow | undefined;
 let apiBase = '';
 const token = createToken();
 
+// End-to-end runs (LANGAPP_FAKE_SPEECH=1): a synthetic microphone instead of a real one.
+if (process.env.LANGAPP_FAKE_SPEECH === '1') {
+  app.commandLine.appendSwitch('use-fake-device-for-media-stream');
+  app.commandLine.appendSwitch('use-fake-ui-for-media-stream');
+}
+
 if (!app.requestSingleInstanceLock()) {
   // A second copy would fight over the same database.
   app.quit();

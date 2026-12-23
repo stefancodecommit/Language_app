@@ -11,6 +11,16 @@ import { modelsRouter } from './routes/models.js';
 import { importContent } from './services/content/import.js';
 import { createModelService, loadModelConfig } from './services/models/index.js';
 import { refreshFeatures } from './services/system/features.js';
+import { createSessionService } from './services/sessions/index.js';
+import { createFakeRecogniser } from './services/speech/fake.js';
+import { createWhisperRecogniser } from './services/speech/whisper.js';
+
+/** whisper-cli: LANGAPP_WHISPER_BIN from the desktop app, else bin/<platform>-<arch>/ in the repo. */
+function whisperBinary(): string {
+  if (process.env.LANGAPP_WHISPER_BIN) return process.env.LANGAPP_WHISPER_BIN;
+  const exe = process.platform === 'win32' ? 'whisper-cli.exe' : 'whisper-cli';
+  return join(process.cwd(), 'bin', `${process.platform}-${process.arch}`, exe);
+}
 
 function requireEnv(name: string): string {
   const v = process.env[name];
@@ -32,6 +42,7 @@ export async function main(): Promise<void> {
   const dataDir = requireEnv('LANGAPP_DATA_DIR');
   const contentDir = requireEnv('LANGAPP_CONTENT_DIR');
   const webDir = process.env.LANGAPP_WEB_DIR;
+  const fakeSpeech = process.env.LANGAPP_FAKE_SPEECH === '1';
   if (token.length < 32) throw new Error('LANGAPP_TOKEN is too short');
 
   await connectDb(requireEnv('LANGAPP_DB_URI'));
@@ -43,16 +54,31 @@ export async function main(): Promise<void> {
   const models = createModelService({
     modelsDir: join(dataDir, 'models'),
     config: loadModelConfig(),
-    onChange: () => void refreshFeatures(models),
+    onChange: () => void refreshFeatures(models, undefined, fakeSpeech ? { speech: true } : {}),
   });
-  await refreshFeatures(models);
+  await refreshFeatures(models, undefined, fakeSpeech ? { speech: true } : {});
+
+  // LANGAPP_FAKE_SPEECH=1: deterministic recogniser for end-to-end tests (no model needed).
+  const recogniser = fakeSpeech
+    ? createFakeRecogniser()
+    : createWhisperRecogniser({
+        binPath: whisperBinary(),
+        modelPath: () => {
+          const model = models.readyFor('speech');
+          return model ? models.pathOf(model.id) : undefined;
+        },
+        tmpDir: join(dataDir, 'tmp'),
+        recordingsDir: join(dataDir, 'recordings'),
+      });
 
   const app = createApp({
     token,
     port,
+    contentDir,
     ...(webDir ? { webDir } : {}),
     routers: apiRouters({
       getModels: async () => models.list(),
+      sessions: createSessionService({ recogniser }),
       extraRouters: [modelsRouter(models)],
     }),
   });

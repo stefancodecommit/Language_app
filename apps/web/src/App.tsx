@@ -2,9 +2,11 @@
 import { Route, Routes } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Layout } from './components/Layout.js';
-import { Home } from './screens/Home.js';
+import { CourseSelect } from './screens/CourseSelect.js';
 import { NotFound } from './screens/NotFound.js';
 import { Placeholder } from './screens/Placeholder.js';
+import { Session } from './screens/Session.js';
+import { Summary } from './screens/Summary.js';
 import { Setup } from './screens/Setup.js';
 
 export function AppRoutes() {
@@ -12,7 +14,9 @@ export function AppRoutes() {
   return (
     <Layout>
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<CourseSelect />} />
+        <Route path="/session/:id" element={<Session />} />
+        <Route path="/session/:id/summary" element={<Summary />} />
         <Route path="/setup" element={<Setup />} />
         <Route path="/progress" element={<Placeholder title={t('progress.title')} />} />
         <Route path="/settings" element={<Placeholder title={t('settings.title')} />} />
