@@ -60,6 +60,7 @@ export function fakeApi(routes: Routes, bridge: Partial<Bridge> = {}) {
         { status: err.status, headers: { 'Content-Type': 'application/json' } },
       );
     }
+    if (result instanceof Response) return result;
     return result === undefined
       ? new Response(null, { status: 204 })
       : new Response(JSON.stringify(result), {

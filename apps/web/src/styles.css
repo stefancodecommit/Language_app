@@ -370,3 +370,17 @@ mark {
   height: 100%;
   background: var(--accent);
 }
+
+/* Explanation by the local AI: set apart from the content's answer above it. */
+.explanation {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--border);
+}
+.explanation-title {
+  font-size: 1rem;
+  margin: 0 0 0.5rem;
+}
+.explanation-text {
+  white-space: pre-wrap;
+}

@@ -2,74 +2,22 @@
  * T077 — US2 end to end: placement with the real Spanish content (fake speech, synthetic
  * microphone). Covers acceptance scenarios 1–4 and quickstart V5–V6.
  */
-import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
-import { LEVELS, levelIndex, type Level } from '@langapp/shared';
+import { levelIndex, type Level } from '@langapp/shared';
 import { test, expect, launchApp } from './fixtures/app.js';
-
-type Item = { id: string; type: string; answers: string[]; choices?: string[] };
-const ITEMS = new Map<string, Item>(
-  LEVELS.flatMap((level) =>
-    (
-      JSON.parse(readFileSync(`content/nl-es/${level}.json`, 'utf8')) as { exercises: Item[] }
-    ).exercises.map((e) => [e.id, e] as const),
-  ),
-);
-
-async function skipSetup(page: Page) {
-  await page.getByRole('button', { name: 'Nu overslaan' }).click({ timeout: 60_000 });
-  await expect(page.getByRole('heading', { level: 1, name: 'Oefenen' })).toBeVisible();
-}
-
-async function speak(page: Page, ok: boolean) {
-  for (let i = 0; i < 4; i++) {
-    await page.getByRole('button', { name: 'Opname starten' }).click();
-    await page.waitForTimeout(ok ? 1200 : 50);
-    const response = page
-      .waitForResponse((r) => r.url().includes('/answers/speech'), { timeout: 5000 })
-      .catch(() => null);
-    await page.getByRole('button', { name: 'Opname stoppen' }).click();
-    const r = await response;
-    if (!r) {
-      // A recording too short to decode: the app offers to skip instead.
-      await page.getByRole('button', { name: /overslaan/ }).click();
-      return;
-    }
-    if (r.status() === 200) return;
-    expect(r.status()).toBe(422);
-  }
-  throw new Error('speaking item was never scored');
-}
-
-/** Answers the item on screen right or wrong. */
-async function answer(page: Page, ok: boolean) {
-  const id = (await page.locator('.exercise-card').getAttribute('data-exercise-id'))!;
-  const item = ITEMS.get(id)!;
-  if (item.type === 'speak') return speak(page, ok);
-  if (item.type === 'multiple-choice') {
-    const choice = ok ? item.answers[0]! : item.choices!.find((c) => c !== item.answers[0])!;
-    await page
-      .locator('.exercise label.react-aria-Radio')
-      .filter({ hasText: choice })
-      .first()
-      .click();
-    await page.getByRole('button', { name: 'Controleren' }).click();
-    return;
-  }
-  await page.getByRole('textbox').fill(ok ? item.answers[0]! : 'no lo sé');
-  await page.getByRole('textbox').press('Enter');
-}
+import { answer, skipSetup } from './helpers.js';
 
 /** Takes the whole test, right up to `knows` (null: everything wrong). */
 async function takePlacement(page: Page, knows: Level | null) {
   await expect(page.getByRole('heading', { level: 1, name: 'Niveautest' })).toBeVisible();
   for (let guard = 0; guard < 60; guard++) {
-    if (await page.getByRole('heading', { level: 1, name: 'Uitslag niveautest' }).isVisible())
-      return;
+    // After the last answer the app moves to the result: wait for whichever comes first.
+    const result = page.getByRole('heading', { level: 1, name: 'Uitslag niveautest' });
+    const card = page.locator('.exercise-card');
+    await expect(card.or(result)).toBeVisible();
+    if (await result.isVisible()) return;
     const position = (await page.locator('.placement-status p').first().textContent()) ?? '';
     expect(position).toMatch(/^Blok \d \(maximaal 8\)/);
-    const card = page.locator('.exercise-card');
-    await expect(card).toBeVisible();
     const level = (await card.getAttribute('data-exercise-id'))!.split('.')[1] as Level;
     await answer(page, knows !== null && levelIndex(level) <= levelIndex(knows));
     const status = page.locator('.feedback-result');

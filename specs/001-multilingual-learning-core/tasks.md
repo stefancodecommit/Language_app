@@ -206,21 +206,21 @@ naming the *ser* conjugation with "Soy estudiante." shown (quickstart V7–V8)
 
 ### Tests for User Story 3 ⚠️ (write first, must fail)
 
-- [ ] T086 [P] [US3] Write unit tests in `apps/server/tests/unit/explain-prompt.test.ts`: the prompt contains the exercise prompt, expected and accepted answers, the learner's answer, the checker's mistake category and grammar tags, requires Dutch, and caps length at ~120 words
-- [ ] T087 [P] [US3] Write integration tests in `apps/server/tests/integration/explanation.test.ts` with the fake LLM: SSE `delta` events then `done`; the explanation is stored and returned again without regenerating; only incorrect or almost attempts are allowed (others → `validation_failed`); feature unavailable → `503 feature_unavailable`; no outgoing network connection is made (block sockets other than 127.0.0.1 in the test)
-- [ ] T088 [P] [US3] Write integration tests in `apps/server/tests/integration/also-acceptable.test.ts`: an answer in data-model.md Exercise.acceptAlso is scored correct and returned in `alsoAcceptable` (US3 scenario 2)
-- [ ] T089 [P] [US3] Write component tests in `apps/web/tests/explanation.test.tsx`: "Leg uit" button only for incorrect/almost; streamed text in a polite live region; the content's expected answer stays visible above the AI text; unavailable message; no axe violations
-- [ ] T090 [P] [US3] Write the end-to-end test `e2e/us3-explanations.spec.ts` covering US3 acceptance scenarios 1–3 and quickstart V7–V8
+- [X] T086 [P] [US3] Write unit tests in `apps/server/tests/unit/explain-prompt.test.ts`: the prompt contains the exercise prompt, expected and accepted answers, the learner's answer, the checker's mistake category and grammar tags, requires Dutch, and caps length at ~120 words
+- [X] T087 [P] [US3] Write integration tests in `apps/server/tests/integration/explanation.test.ts` with the fake LLM: SSE `delta` events then `done`; the explanation is stored and returned again without regenerating; only incorrect or almost attempts are allowed (others → `validation_failed`); feature unavailable → `503 feature_unavailable`; no outgoing network connection is made (block sockets other than 127.0.0.1 in the test)
+- [X] T088 [P] [US3] Write integration tests in `apps/server/tests/integration/also-acceptable.test.ts`: an answer in data-model.md Exercise.acceptAlso is scored correct and returned in `alsoAcceptable` (US3 scenario 2)
+- [X] T089 [P] [US3] Write component tests in `apps/web/tests/explanation.test.tsx`: "Leg uit" button only for incorrect/almost; streamed text in a polite live region; the content's expected answer stays visible above the AI text; unavailable message; no axe violations
+- [X] T090 [P] [US3] Write the end-to-end test `e2e/us3-explanations.spec.ts` covering US3 acceptance scenarios 1–3 and quickstart V7–V8
 
 ### Implementation for User Story 3
 
-- [ ] T091 [P] [US3] Implement the prompt builder in `apps/server/src/services/explain/prompt.ts` (R4 grounding rules)
-- [ ] T092 [P] [US3] Implement the local LLM service in `apps/server/src/services/explain/llama.ts` with node-llama-cpp (lazy model load from the models folder, streaming, token cap) and a deterministic fake in `apps/server/src/services/explain/fake.ts` used when `LANGAPP_FAKE_LLM=1`
-- [ ] T093 [US3] Implement the explanation service in `apps/server/src/services/explain/index.ts`, storing the result in data-model.md AnswerAttempt.explanation and respecting LearnerProfile.features
-- [ ] T094 [US3] Implement `POST /sessions/:id/attempts/:index/explanation` as a server-sent event stream in `apps/server/src/routes/explanations.ts` per contracts/local-api.md "Explanations"
-- [ ] T095 [US3] Implement the ExplanationPanel in `apps/web/src/components/ExplanationPanel.tsx` and add it to `apps/web/src/components/Feedback.tsx`
-- [ ] T096 [P] [US3] Create 50 real Spanish mistakes with expected mistake types in `tools/eval/fixtures/explanations.json` and the eval script `tools/eval/explanations.ts` (`npm run eval:explanations`) that runs the real model and writes a review sheet plus timings for SC-003 and SC-004
-- [ ] T097 [US3] Add US3 strings to `apps/web/src/i18n/nl.json` and run `npm test` and `e2e/us3-explanations.spec.ts` until they pass
+- [X] T091 [P] [US3] Implement the prompt builder in `apps/server/src/services/explain/prompt.ts` (R4 grounding rules)
+- [X] T092 [P] [US3] Implement the local LLM service in `apps/server/src/services/explain/llama.ts` with node-llama-cpp (lazy model load from the models folder, streaming, token cap) and a deterministic fake in `apps/server/src/services/explain/fake.ts` used when `LANGAPP_FAKE_LLM=1`
+- [X] T093 [US3] Implement the explanation service in `apps/server/src/services/explain/index.ts`, storing the result in data-model.md AnswerAttempt.explanation and respecting LearnerProfile.features
+- [X] T094 [US3] Implement `POST /sessions/:id/attempts/:index/explanation` as a server-sent event stream in `apps/server/src/routes/explanations.ts` per contracts/local-api.md "Explanations"
+- [X] T095 [US3] Implement the ExplanationPanel in `apps/web/src/components/ExplanationPanel.tsx` and add it to `apps/web/src/components/Feedback.tsx`
+- [X] T096 [P] [US3] Create 50 real Spanish mistakes with expected mistake types in `tools/eval/fixtures/explanations.json` and the eval script `tools/eval/explanations.ts` (`npm run eval:explanations`) that runs the real model and writes a review sheet plus timings for SC-003 and SC-004
+- [X] T097 [US3] Add US3 strings to `apps/web/src/i18n/nl.json` and run `npm test` and `e2e/us3-explanations.spec.ts` until they pass
 
 **Checkpoint**: US1–US3 work independently; explanations never block practice
 

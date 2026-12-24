@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { CourseSummary, LearnerProfileView, SystemStatus } from '@langapp/shared';
+import { LearnerProfile } from '../../src/models/learner-profile.js';
 import { useTestDb } from '../helpers/db.js';
 import { api, testApp } from '../helpers/app.js';
 import { Course } from '../../src/models/course.js';
@@ -64,6 +65,25 @@ describe('courses, profile and system status (contracts/local-api.md)', () => {
     expect(res.body.setupSeen).toBe(true);
     expect((await client.get('/profile')).body.setupSeen).toBe(true);
     expect((await client.patch('/profile').send({ setupSeen: false })).status).toBe(400);
+  });
+
+  it('PATCH /profile turns an available feature off and on, never an unavailable one', async () => {
+    await LearnerProfile.updateOne(
+      { _id: 'me' },
+      { $set: { 'features.explanations': 'on', 'features.speech': 'unavailable' } },
+      { upsert: true },
+    );
+    const off = await client.patch('/profile').send({ features: { explanations: 'off' } });
+    expect(off.status).toBe(200);
+    expect(off.body.features).toEqual({ explanations: 'off', speech: 'unavailable' });
+    const on = await client.patch('/profile').send({ features: { explanations: 'on' } });
+    expect(on.body.features.explanations).toBe('on');
+    const blocked = await client.patch('/profile').send({ features: { speech: 'on' } });
+    expect(blocked.status).toBe(409);
+    expect(blocked.body.error.code).toBe('conflict');
+    expect(
+      (await client.patch('/profile').send({ features: { speech: 'unavailable' } })).status,
+    ).toBe(400);
   });
 
   it('PATCH /profile rejects an unknown course and unknown fields', async () => {

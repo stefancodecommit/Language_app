@@ -13,6 +13,9 @@ import { createModelService, loadModelConfig } from './services/models/index.js'
 import { refreshFeatures } from './services/system/features.js';
 import { createSessionService } from './services/sessions/index.js';
 import { createPlacementService } from './services/placement/index.js';
+import { createExplanationService } from './services/explain/index.js';
+import { createFakeExplainer } from './services/explain/fake.js';
+import { createLlamaExplainer } from './services/explain/llama.js';
 import { createFakeRecogniser } from './services/speech/fake.js';
 import { createWhisperRecogniser } from './services/speech/whisper.js';
 
@@ -44,6 +47,7 @@ export async function main(): Promise<void> {
   const contentDir = requireEnv('LANGAPP_CONTENT_DIR');
   const webDir = process.env.LANGAPP_WEB_DIR;
   const fakeSpeech = process.env.LANGAPP_FAKE_SPEECH === '1';
+  const fakeLlm = process.env.LANGAPP_FAKE_LLM === '1';
   if (token.length < 32) throw new Error('LANGAPP_TOKEN is too short');
 
   await connectDb(requireEnv('LANGAPP_DB_URI'));
@@ -55,9 +59,16 @@ export async function main(): Promise<void> {
   const models = createModelService({
     modelsDir: join(dataDir, 'models'),
     config: loadModelConfig(),
-    onChange: () => void refreshFeatures(models, undefined, fakeSpeech ? { speech: true } : {}),
+    onChange: () =>
+      void refreshFeatures(models, fakeLlm ? Infinity : undefined, {
+        speech: fakeSpeech,
+        explanations: fakeLlm,
+      }),
   });
-  await refreshFeatures(models, undefined, fakeSpeech ? { speech: true } : {});
+  await refreshFeatures(models, fakeLlm ? Infinity : undefined, {
+    speech: fakeSpeech,
+    explanations: fakeLlm,
+  });
 
   // LANGAPP_FAKE_SPEECH=1: deterministic recogniser for end-to-end tests (no model needed).
   const recogniser = fakeSpeech
@@ -72,6 +83,17 @@ export async function main(): Promise<void> {
         recordingsDir: join(dataDir, 'recordings'),
       });
 
+  // LANGAPP_FAKE_LLM=1: deterministic explainer for end-to-end tests (no 2.5 GB model needed).
+  const llama = createLlamaExplainer({
+    modelId: 'qwen3-4b-instruct-q4km',
+    modelPath: () => {
+      const model = models.readyFor('explanations');
+      return model ? models.pathOf(model.id) : undefined;
+    },
+  });
+  const fake = createFakeExplainer({ delayMs: 20 });
+  const explainer = () => (fakeLlm ? fake : models.readyFor('explanations') ? llama : null);
+
   const app = createApp({
     token,
     port,
@@ -81,6 +103,7 @@ export async function main(): Promise<void> {
       getModels: async () => models.list(),
       sessions: createSessionService({ recogniser }),
       placement: createPlacementService({ recogniser }),
+      explanations: createExplanationService({ explainer }),
       extraRouters: [modelsRouter(models)],
     }),
   });

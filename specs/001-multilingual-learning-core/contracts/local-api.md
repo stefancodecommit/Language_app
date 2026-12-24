@@ -23,7 +23,7 @@ against them.
 |---|---|---|
 | `GET /courses` | Courses with installed content (FR-001) | `[{ id, name, levels[], scriptDirection }]` |
 | `GET /profile` | Learner profile | `LearnerProfile` |
-| `PATCH /profile` | Change `activeCourseId`, `keepRecordings` | `LearnerProfile` |
+| `PATCH /profile` | Change `activeCourseId`, `keepRecordings`; set `setupSeen: true`; switch `features: { explanations?, speech?: "on" \| "off" }` (a feature that is `unavailable` cannot be switched → `409 conflict`) | `LearnerProfile` |
 | `PUT /profile/courses/:courseId/level` | Set current level `{ level }` (start at A1, accept placement or level-up, or choose freely) | `LearnerProfile` |
 | `GET /system/status` | Content import errors, feature availability (explanations, speech), model setup state | `{ contentErrors[], features, models }` |
 
@@ -65,7 +65,11 @@ nextLevel? }`.
 |---|---|---|
 | `POST /sessions/:id/attempts/:index/explanation` | Ask for an explanation of an incorrect or almost-correct attempt | `text/event-stream`: `data: {"delta": "..."}` events, then `data: {"done": true}`; or `503 feature_unavailable` (FR-018) |
 
-A stored explanation is returned from the database instead of generated again.
+A stored explanation is returned from the database instead of generated again (as one `delta`).
+Errors found before streaming starts use the normal error envelope: the attempt is not incorrect
+or almost → `400 validation_failed`; unknown session or index → `404 not_found`; explanations
+off, unavailable, or the model not installed → `503 feature_unavailable`. A failure during
+generation sends `data: {"error": {"code", "message"}}` and ends the stream; nothing is stored.
 
 ## Placement tests (US2)
 

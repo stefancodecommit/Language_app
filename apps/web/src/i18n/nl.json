@@ -192,5 +192,13 @@
     "minutes_one": "{{count}} minuut",
     "minutes_other": "{{count}} minuten",
     "lessThanMinute": "minder dan een minuut"
+  },
+  "explanation": {
+    "title": "Uitleg",
+    "ask": "Leg uit",
+    "working": "De uitleg wordt gemaakt…",
+    "note": "De uitleg komt van een AI op je eigen computer en kan fouten bevatten. Het juiste antwoord hierboven klopt altijd.",
+    "unavailable": "Uitleg bij fouten is nu niet beschikbaar. Het juiste antwoord staat hierboven; je kunt gewoon verder oefenen.",
+    "failed": "De uitleg kon niet worden gemaakt. Het juiste antwoord staat hierboven."
   }
 }

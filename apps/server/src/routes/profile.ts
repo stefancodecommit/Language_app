@@ -10,7 +10,7 @@ import {
 } from '@langapp/shared';
 import { Course } from '../models/course.js';
 import { getOrCreateProfile } from '../models/learner-profile.js';
-import { invalid, notFound } from '../errors.js';
+import { AppError, invalid, notFound } from '../errors.js';
 
 type ProfileDoc = Awaited<ReturnType<typeof getOrCreateProfile>>;
 
@@ -56,6 +56,23 @@ export function profileRouter(): Router {
     if (patch.activeCourseId !== undefined) profile.activeCourseId = patch.activeCourseId;
     if (patch.keepRecordings !== undefined) profile.keepRecordings = patch.keepRecordings;
     if (patch.setupSeen) profile.setupSeen = true;
+    if (patch.features) {
+      const current = featuresOf(profile);
+      for (const [name, wanted] of Object.entries(patch.features) as [
+        keyof Features,
+        'on' | 'off',
+      ][]) {
+        if (current[name] === 'unavailable') {
+          throw new AppError(
+            'conflict',
+            name === 'speech'
+              ? 'Spraakherkenning is nog niet geïnstalleerd.'
+              : 'Uitleg bij fouten is op deze computer niet beschikbaar.',
+          );
+        }
+        profile.set(`features.${name}`, wanted);
+      }
+    }
     await profile.save();
     res.json(toProfileView(profile));
   });

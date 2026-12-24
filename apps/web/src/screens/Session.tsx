@@ -208,6 +208,10 @@ export function Session() {
           <Feedback
             feedback={shown}
             targetLang={targetLang}
+            explanation={{
+              sessionId: id,
+              attemptIndex: attempts.findIndex((a) => a.exerciseId === shown.exerciseId),
+            }}
             {...(current.skill === 'speaking' && audioUrl(current)
               ? { exampleAudioUrl: audioUrl(current) }
               : {})}

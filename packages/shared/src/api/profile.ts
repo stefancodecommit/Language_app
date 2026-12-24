@@ -37,6 +37,14 @@ export const ProfilePatch = z
     keepRecordings: z.boolean().optional(),
     /** Can only be set, not undone. */
     setupSeen: z.literal(true).optional(),
+    /** Turn an available feature off or back on; an unavailable one cannot be switched. */
+    features: z
+      .object({
+        explanations: z.enum(['on', 'off']).optional(),
+        speech: z.enum(['on', 'off']).optional(),
+      })
+      .strict()
+      .optional(),
   })
   .strict();
 export type ProfilePatch = z.infer<typeof ProfilePatch>;

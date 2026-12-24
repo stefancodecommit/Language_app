@@ -11,7 +11,10 @@ export function useTestDb(): { uri: () => string } {
   let uri = '';
 
   beforeAll(async () => {
-    server = await MongoMemoryServer.create({ instance: { ip: '127.0.0.1' } });
+    // One fixed port per test worker: a random port can be taken by another worker's mongod
+    // between being picked and being bound ("Port already in use").
+    const port = 37_100 + Number(process.env.VITEST_POOL_ID ?? 0);
+    server = await MongoMemoryServer.create({ instance: { ip: '127.0.0.1', port } });
     uri = server.getUri('langapp-test');
     await connectDb(uri);
     // Build indexes before tests so uniqueness rules are enforced.

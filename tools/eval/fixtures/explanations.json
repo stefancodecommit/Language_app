@@ -1,0 +1,653 @@
+{
+  "courseName": "Spaans",
+  "mistakes": [
+    {
+      "id": "e01",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik ben student."
+      },
+      "expected": "Soy estudiante.",
+      "acceptAlso": ["Yo soy estudiante."],
+      "response": "Yo es estudiante.",
+      "expectedMistake": "vervoeging van ser (yo soy)",
+      "grammarTags": ["ser", "present"]
+    },
+    {
+      "id": "e02",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Wij zijn moe."
+      },
+      "expected": "Estamos cansados.",
+      "acceptAlso": ["Estamos cansadas."],
+      "response": "Somos cansados.",
+      "expectedMistake": "ser of estar (tijdelijke toestand: estar)",
+      "grammarTags": ["ser-estar"]
+    },
+    {
+      "id": "e03",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Het huis is groot."
+      },
+      "expected": "La casa es grande.",
+      "acceptAlso": [],
+      "response": "El casa es grande.",
+      "expectedMistake": "geslacht van het lidwoord (la casa)",
+      "grammarTags": ["gender-agreement"]
+    },
+    {
+      "id": "e04",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "De auto is rood."
+      },
+      "expected": "El coche es rojo.",
+      "acceptAlso": ["El carro es rojo."],
+      "response": "El coche es roja.",
+      "expectedMistake": "overeenkomst bijvoeglijk naamwoord (rojo bij el coche)",
+      "grammarTags": ["gender-agreement"]
+    },
+    {
+      "id": "e05",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik heb twee broers."
+      },
+      "expected": "Tengo dos hermanos.",
+      "acceptAlso": [],
+      "response": "Tengo dos hermano.",
+      "expectedMistake": "meervoud van het zelfstandig naamwoord",
+      "grammarTags": ["plural"]
+    },
+    {
+      "id": "e06",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik heb honger."
+      },
+      "expected": "Tengo hambre.",
+      "acceptAlso": [],
+      "response": "Estoy hambre.",
+      "expectedMistake": "uitdrukking met tener (tener hambre)",
+      "grammarTags": ["tener"]
+    },
+    {
+      "id": "e07",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik ben twintig jaar."
+      },
+      "expected": "Tengo veinte años.",
+      "acceptAlso": [],
+      "response": "Soy veinte años.",
+      "expectedMistake": "leeftijd met tener",
+      "grammarTags": ["tener"]
+    },
+    {
+      "id": "e08",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Waar is het station?"
+      },
+      "expected": "¿Dónde está la estación?",
+      "acceptAlso": [],
+      "response": "¿Dónde es la estación?",
+      "expectedMistake": "estar voor een plaats",
+      "grammarTags": ["estar", "ser-estar"]
+    },
+    {
+      "id": "e09",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik hou van koffie."
+      },
+      "expected": "Me gusta el café.",
+      "acceptAlso": [],
+      "response": "Yo gusto el café.",
+      "expectedMistake": "constructie met gustar",
+      "grammarTags": ["gustar"]
+    },
+    {
+      "id": "e10",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Zij houden van boeken."
+      },
+      "expected": "Les gustan los libros.",
+      "acceptAlso": [],
+      "response": "Les gusta los libros.",
+      "expectedMistake": "gustar in het meervoud (gustan)",
+      "grammarTags": ["gustar"]
+    },
+    {
+      "id": "e11",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Gisteren ging ik naar de markt."
+      },
+      "expected": "Ayer fui al mercado.",
+      "acceptAlso": [],
+      "response": "Ayer iba al mercado.",
+      "expectedMistake": "pretérito indefinido of imperfecto (afgeronde handeling)",
+      "grammarTags": ["preterite", "imperfect"]
+    },
+    {
+      "id": "e12",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Toen ik klein was, speelde ik voetbal."
+      },
+      "expected": "Cuando era pequeño, jugaba al fútbol.",
+      "acceptAlso": ["Cuando era niño, jugaba al fútbol."],
+      "response": "Cuando era pequeño, jugué al fútbol.",
+      "expectedMistake": "imperfecto voor een gewoonte in het verleden",
+      "grammarTags": ["imperfect"]
+    },
+    {
+      "id": "e13",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik hoop dat je komt."
+      },
+      "expected": "Espero que vengas.",
+      "acceptAlso": [],
+      "response": "Espero que vienes.",
+      "expectedMistake": "subjuntivo na esperar que",
+      "grammarTags": ["subjunctive"]
+    },
+    {
+      "id": "e14",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Het is belangrijk dat je studeert."
+      },
+      "expected": "Es importante que estudies.",
+      "acceptAlso": [],
+      "response": "Es importante que estudias.",
+      "expectedMistake": "subjuntivo na es importante que",
+      "grammarTags": ["subjunctive"]
+    },
+    {
+      "id": "e15",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Als ik rijk was, zou ik reizen."
+      },
+      "expected": "Si fuera rico, viajaría.",
+      "acceptAlso": ["Si fuese rico, viajaría."],
+      "response": "Si sería rico, viajaría.",
+      "expectedMistake": "si + subjuntivo imperfecto (niet de conditional)",
+      "grammarTags": ["conditionals", "imperfect-subjunctive"]
+    },
+    {
+      "id": "e16",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik ga morgen werken."
+      },
+      "expected": "Mañana voy a trabajar.",
+      "acceptAlso": ["Voy a trabajar mañana."],
+      "response": "Mañana voy trabajar.",
+      "expectedMistake": "ir a + infinitief (het woord a ontbreekt)",
+      "grammarTags": ["ir-a"]
+    },
+    {
+      "id": "e17",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Dit cadeau is voor jou."
+      },
+      "expected": "Este regalo es para ti.",
+      "acceptAlso": [],
+      "response": "Este regalo es por ti.",
+      "expectedMistake": "por of para (bestemming: para)",
+      "grammarTags": ["por-para"]
+    },
+    {
+      "id": "e18",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Bedankt voor je hulp."
+      },
+      "expected": "Gracias por tu ayuda.",
+      "acceptAlso": [],
+      "response": "Gracias para tu ayuda.",
+      "expectedMistake": "por of para (gracias por)",
+      "grammarTags": ["por-para"]
+    },
+    {
+      "id": "e19",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik zie Maria."
+      },
+      "expected": "Veo a María.",
+      "acceptAlso": [],
+      "response": "Veo María.",
+      "expectedMistake": "persoonlijke a voor een persoon als lijdend voorwerp",
+      "grammarTags": ["personal-a"]
+    },
+    {
+      "id": "e20",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik heb het boek gelezen."
+      },
+      "expected": "He leído el libro.",
+      "acceptAlso": [],
+      "response": "He leido el libro.",
+      "expectedMistake": "accent (leído)",
+      "grammarTags": ["present-perfect", "accents"]
+    },
+    {
+      "id": "e21",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Hoe heet je?"
+      },
+      "expected": "¿Cómo te llamas?",
+      "acceptAlso": [],
+      "response": "¿Cómo se llamas?",
+      "expectedMistake": "wederkerend voornaamwoord (te bij tú)",
+      "grammarTags": ["reflexive"]
+    },
+    {
+      "id": "e22",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik sta om zeven uur op."
+      },
+      "expected": "Me levanto a las siete.",
+      "acceptAlso": [],
+      "response": "Levanto a las siete.",
+      "expectedMistake": "wederkerend werkwoord (me ontbreekt)",
+      "grammarTags": ["reflexive"]
+    },
+    {
+      "id": "e23",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Het water is koud."
+      },
+      "expected": "El agua está fría.",
+      "acceptAlso": [],
+      "response": "El agua está frío.",
+      "expectedMistake": "agua is vrouwelijk ondanks el",
+      "grammarTags": ["gender-agreement"]
+    },
+    {
+      "id": "e24",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "De problemen zijn groot."
+      },
+      "expected": "Los problemas son grandes.",
+      "acceptAlso": [],
+      "response": "Las problemas son grandes.",
+      "expectedMistake": "problema is mannelijk",
+      "grammarTags": ["gender-agreement"]
+    },
+    {
+      "id": "e25",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik ken die man."
+      },
+      "expected": "Conozco a ese hombre.",
+      "acceptAlso": [],
+      "response": "Sé a ese hombre.",
+      "expectedMistake": "saber of conocer (een persoon kennen: conocer)",
+      "grammarTags": ["saber-conocer"]
+    },
+    {
+      "id": "e26",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik weet het niet."
+      },
+      "expected": "No lo sé.",
+      "acceptAlso": [],
+      "response": "No lo conozco.",
+      "expectedMistake": "saber of conocer (iets weten: saber)",
+      "grammarTags": ["saber-conocer"]
+    },
+    {
+      "id": "e27",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Er zijn veel mensen."
+      },
+      "expected": "Hay mucha gente.",
+      "acceptAlso": ["Hay muchas personas."],
+      "response": "Están muchas personas.",
+      "expectedMistake": "hay voor \"er is/er zijn\"",
+      "grammarTags": ["hay"]
+    },
+    {
+      "id": "e28",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik woon hier sinds 2020."
+      },
+      "expected": "Vivo aquí desde 2020.",
+      "acceptAlso": [],
+      "response": "Vivo aquí desde hace 2020.",
+      "expectedMistake": "desde of desde hace (een jaartal: desde)",
+      "grammarTags": ["desde"]
+    },
+    {
+      "id": "e29",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Wij spreken Spaans."
+      },
+      "expected": "Hablamos español.",
+      "acceptAlso": [],
+      "response": "Hablemos español.",
+      "expectedMistake": "vervoeging (indicativo hablamos, niet subjuntivo)",
+      "grammarTags": ["present"]
+    },
+    {
+      "id": "e30",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Zij eten niet."
+      },
+      "expected": "Ellos no comen.",
+      "acceptAlso": ["No comen."],
+      "response": "Ellos comen no.",
+      "expectedMistake": "plaats van no (vóór het werkwoord)",
+      "grammarTags": ["negation", "word-order"]
+    },
+    {
+      "id": "e31",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik heb het niet gedaan."
+      },
+      "expected": "No lo he hecho.",
+      "acceptAlso": [],
+      "response": "No lo he hacido.",
+      "expectedMistake": "onregelmatig voltooid deelwoord (hecho)",
+      "grammarTags": ["present-perfect", "irregular"]
+    },
+    {
+      "id": "e32",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Hij heeft het geschreven."
+      },
+      "expected": "Lo ha escrito.",
+      "acceptAlso": [],
+      "response": "Lo ha escribido.",
+      "expectedMistake": "onregelmatig voltooid deelwoord (escrito)",
+      "grammarTags": ["present-perfect", "irregular"]
+    },
+    {
+      "id": "e33",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik geef het aan hem."
+      },
+      "expected": "Se lo doy.",
+      "acceptAlso": [],
+      "response": "Le lo doy.",
+      "expectedMistake": "le wordt se vóór lo",
+      "grammarTags": ["object-pronouns"]
+    },
+    {
+      "id": "e34",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Geef het mij!"
+      },
+      "expected": "¡Dámelo!",
+      "acceptAlso": [],
+      "response": "¡Da me lo!",
+      "expectedMistake": "voornaamwoorden aan de gebiedende wijs vast",
+      "grammarTags": ["imperative", "object-pronouns"]
+    },
+    {
+      "id": "e35",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik ben in Madrid geweest."
+      },
+      "expected": "He estado en Madrid.",
+      "acceptAlso": [],
+      "response": "He sido en Madrid.",
+      "expectedMistake": "ser of estar (ergens geweest zijn: estar)",
+      "grammarTags": ["ser-estar", "present-perfect"]
+    },
+    {
+      "id": "e36",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "De film begint om negen uur."
+      },
+      "expected": "La película empieza a las nueve.",
+      "acceptAlso": [],
+      "response": "La película empeza a las nueve.",
+      "expectedMistake": "klinkerwisseling e → ie (empieza)",
+      "grammarTags": ["stem-change"]
+    },
+    {
+      "id": "e37",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik kan niet komen."
+      },
+      "expected": "No puedo venir.",
+      "acceptAlso": [],
+      "response": "No podo venir.",
+      "expectedMistake": "klinkerwisseling o → ue (puedo)",
+      "grammarTags": ["stem-change"]
+    },
+    {
+      "id": "e38",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik wil een kamer reserveren."
+      },
+      "expected": "Quiero reservar una habitación.",
+      "acceptAlso": [],
+      "response": "Quiero reservar un habitación.",
+      "expectedMistake": "geslacht van het lidwoord (una habitación)",
+      "grammarTags": ["gender-agreement"]
+    },
+    {
+      "id": "e39",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Mijn vrienden zijn aardig."
+      },
+      "expected": "Mis amigos son simpáticos.",
+      "acceptAlso": [],
+      "response": "Mis amigos son simpático.",
+      "expectedMistake": "meervoud van het bijvoeglijk naamwoord",
+      "grammarTags": ["plural", "gender-agreement"]
+    },
+    {
+      "id": "e40",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Het is mooi weer."
+      },
+      "expected": "Hace buen tiempo.",
+      "acceptAlso": [],
+      "response": "Es buen tiempo.",
+      "expectedMistake": "weer met hacer",
+      "grammarTags": ["weather", "hacer"]
+    },
+    {
+      "id": "e41",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik heb het koud."
+      },
+      "expected": "Tengo frío.",
+      "acceptAlso": [],
+      "response": "Soy frío.",
+      "expectedMistake": "uitdrukking met tener (tener frío)",
+      "grammarTags": ["tener"]
+    },
+    {
+      "id": "e42",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik moet werken."
+      },
+      "expected": "Tengo que trabajar.",
+      "acceptAlso": [],
+      "response": "Tengo trabajar.",
+      "expectedMistake": "tener que + infinitief (que ontbreekt)",
+      "grammarTags": ["tener-que"]
+    },
+    {
+      "id": "e43",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Zij is groter dan ik."
+      },
+      "expected": "Ella es más alta que yo.",
+      "acceptAlso": [],
+      "response": "Ella es más alta de yo.",
+      "expectedMistake": "vergelijking met que",
+      "grammarTags": ["comparatives"]
+    },
+    {
+      "id": "e44",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Dit is het beste restaurant."
+      },
+      "expected": "Este es el mejor restaurante.",
+      "acceptAlso": [],
+      "response": "Este es el más bueno restaurante.",
+      "expectedMistake": "onregelmatige overtreffende trap (mejor)",
+      "grammarTags": ["comparatives"]
+    },
+    {
+      "id": "e45",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik ga naar de bioscoop."
+      },
+      "expected": "Voy al cine.",
+      "acceptAlso": [],
+      "response": "Voy a el cine.",
+      "expectedMistake": "samentrekking a + el = al",
+      "grammarTags": ["contractions"]
+    },
+    {
+      "id": "e46",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik kom uit het noorden."
+      },
+      "expected": "Vengo del norte.",
+      "acceptAlso": [],
+      "response": "Vengo de el norte.",
+      "expectedMistake": "samentrekking de + el = del",
+      "grammarTags": ["contractions"]
+    },
+    {
+      "id": "e47",
+      "skill": "speaking",
+      "instruction": "Zeg in het Spaans: Dank je wel.",
+      "prompt": {
+        "text": "Dank je wel."
+      },
+      "expected": "Muchas gracias.",
+      "acceptAlso": ["Gracias."],
+      "response": "Mucho gracias.",
+      "expectedMistake": "overeenkomst (muchas bij gracias)",
+      "grammarTags": ["gender-agreement"]
+    },
+    {
+      "id": "e48",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Gisteren hebben we gegeten."
+      },
+      "expected": "Ayer comimos.",
+      "acceptAlso": [],
+      "response": "Ayer hemos comido.",
+      "expectedMistake": "pretérito indefinido bij ayer",
+      "grammarTags": ["preterite"]
+    },
+    {
+      "id": "e49",
+      "skill": "writing",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Zodra je aankomt, bel me."
+      },
+      "expected": "En cuanto llegues, llámame.",
+      "acceptAlso": ["Cuando llegues, llámame."],
+      "response": "En cuanto llegas, llámame.",
+      "expectedMistake": "subjuntivo na en cuanto (toekomst)",
+      "grammarTags": ["subjunctive-cuando"]
+    },
+    {
+      "id": "e50",
+      "skill": "listening",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {},
+      "expected": "Me llamo Carlos.",
+      "acceptAlso": [],
+      "response": "Me yamo Carlos.",
+      "expectedMistake": "spelling ll (llamo)",
+      "grammarTags": ["spelling"]
+    }
+  ]
+}

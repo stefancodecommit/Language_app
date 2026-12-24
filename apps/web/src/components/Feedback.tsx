@@ -6,6 +6,7 @@
 import { useTranslation } from 'react-i18next';
 import type { AttemptFeedback } from '@langapp/shared';
 import { AudioPlayer } from './AudioPlayer.js';
+import { ExplanationPanel } from './ExplanationPanel.js';
 
 const ICON: Record<AttemptFeedback['result'], string> = {
   correct: '✓',
@@ -52,6 +53,8 @@ export function Feedback(props: {
   targetLang: string;
   /** Speaking: the model audio, offered after answering. */
   exampleAudioUrl?: string;
+  /** Where to ask for an explanation of this attempt (practice sessions only). */
+  explanation?: { sessionId: string; attemptIndex: number };
 }) {
   const { t } = useTranslation();
   const f = props.feedback;
@@ -130,6 +133,13 @@ export function Feedback(props: {
       </dl>
       {!skipped && f.result !== 'correct' && HINTED.includes(f.diff.category) && (
         <p className="hint">{t(`feedback.diffHint.${f.diff.category}`)}</p>
+      )}
+      {props.explanation && (f.result === 'incorrect' || f.result === 'almost') && (
+        <ExplanationPanel
+          sessionId={props.explanation.sessionId}
+          attemptIndex={props.explanation.attemptIndex}
+          available={f.explanationAvailable}
+        />
       )}
       {props.exampleAudioUrl && (
         <div className="example-audio">
