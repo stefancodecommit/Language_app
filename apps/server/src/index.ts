@@ -3,13 +3,15 @@
  *   LANGAPP_PORT, LANGAPP_TOKEN, LANGAPP_DB_URI, LANGAPP_DATA_DIR, LANGAPP_CONTENT_DIR, LANGAPP_WEB_DIR
  * Listens on 127.0.0.1 only (constitution I).
  */
+import { appendFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { installLoopbackOnlyGuard } from './net-guard.js';
 import { createApp } from './app.js';
 import { connectDb } from './db.js';
 import { apiRouters } from './routes/index.js';
 import { modelsRouter } from './routes/models.js';
 import { importContent } from './services/content/import.js';
-import { createModelService, loadModelConfig } from './services/models/index.js';
+import { createModelService, loadModelConfig, type ModelConfig } from './services/models/index.js';
 import { refreshFeatures } from './services/system/features.js';
 import { createSessionService } from './services/sessions/index.js';
 import { createPlacementService } from './services/placement/index.js';
@@ -49,6 +51,13 @@ export async function main(): Promise<void> {
   const dataDir = requireEnv('LANGAPP_DATA_DIR');
   const contentDir = requireEnv('LANGAPP_CONTENT_DIR');
   const webDir = process.env.LANGAPP_WEB_DIR;
+  // Offline end-to-end runs: refuse and log every connection that leaves this computer.
+  if (process.env.LANGAPP_E2E_BLOCK_NETWORK === '1') {
+    const log = join(dataDir, 'blocked-connections.log');
+    installLoopbackOnlyGuard((host) =>
+      appendFileSync(log, `${new Date().toISOString()} ${host}\n`),
+    );
+  }
   const fakeSpeech = process.env.LANGAPP_FAKE_SPEECH === '1';
   const fakeLlm = process.env.LANGAPP_FAKE_LLM === '1';
   // End-to-end runs can simulate later days (spaced repetition, V9).
@@ -56,7 +65,9 @@ export async function main(): Promise<void> {
   const now = () => new Date(Date.now() + clockOffset);
   if (token.length < 32) throw new Error('LANGAPP_TOKEN is too short');
 
-  await connectDb(requireEnv('LANGAPP_DB_URI'));
+  await connectDb(requireEnv('LANGAPP_DB_URI'), {
+    credentialsFile: process.env.LANGAPP_DB_CREDENTIALS,
+  });
   const result = await importContent(contentDir);
   for (const c of result.courses.filter((c) => c.status === 'rejected')) {
     console.error(`content rejected: ${c.courseId}\n  ${c.issues.map((i) => i.text).join('\n  ')}`);
@@ -64,7 +75,14 @@ export async function main(): Promise<void> {
 
   const models = createModelService({
     modelsDir: join(dataDir, 'models'),
-    config: loadModelConfig(),
+    // End-to-end runs (first-run test) download small fake models from a local server.
+    config: process.env.LANGAPP_MODELS_CONFIG
+      ? (
+          JSON.parse(readFileSync(process.env.LANGAPP_MODELS_CONFIG, 'utf8')) as {
+            models: ModelConfig[];
+          }
+        ).models
+      : loadModelConfig(),
     onChange: () =>
       void refreshFeatures(models, fakeLlm ? Infinity : undefined, {
         speech: fakeSpeech,

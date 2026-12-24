@@ -13,7 +13,11 @@ export function TextAnswer(props: ExerciseProps) {
       <Instruction>{e.instruction}</Instruction>
       <PromptMaterial {...props} />
       {e.prompt.text && (
-        <p className="prompt-text" lang={promptLang}>
+        <p
+          className="prompt-text"
+          lang={promptLang}
+          {...(e.skill === 'writing' ? { dir: props.targetDir ?? 'ltr' } : {})}
+        >
           {e.prompt.text}
         </p>
       )}

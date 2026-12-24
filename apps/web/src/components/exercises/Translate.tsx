@@ -15,7 +15,14 @@ export function Translate(props: ExerciseProps) {
           {e.prompt.text}
         </p>
       )}
-      <AnswerInput {...props} label={t('exercise.yourTranslation')} />
+      <AnswerInput
+        {...props}
+        label={
+          props.targetName
+            ? t('exercise.yourTranslation', { language: props.targetName })
+            : t('exercise.yourTranslationPlain')
+        }
+      />
     </div>
   );
 }

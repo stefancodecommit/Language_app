@@ -1,16 +1,43 @@
+# Linux packaging (T124). Build with: npm run package:linux
 appId: nl.langapp.desktop
 productName: Taal App
+# A valid Debian package name; the app's data folder follows productName (~/.config/Taal App).
+extraMetadata:
+  name: taal-app
+executableName: taal-app
 directories:
   output: release
 files:
   - dist/**
+  - package.json
 extraResources:
   - from: ../web/dist
     to: web
-  - from: ../server/dist
+  - from: build/server
     to: server
   - from: ../../content
     to: content
+  - from: ../../bin/linux-x64
+    to: bin
+    filter: [mongod, whisper-cli]
+# Security review (T125): turn off Electron features the app does not need.
+electronFuses:
+  runAsNode: false
+  enableCookieEncryption: true
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+  grantFileProtocolExtraPrivileges: false
 linux:
   target: [AppImage, deb]
   category: Education
+  synopsis: Talen leren, volledig op je eigen computer
+  description: Oefen lezen, schrijven, luisteren en spreken van A1 tot C2, met uitleg en spraakherkenning die offline werken.
+  maintainer: Taal App <taal-app@localhost>
+  vendor: Taal App
+appImage:
+  artifactName: Taal-App-${version}-${arch}.${ext}
+deb:
+  artifactName: taal-app_${version}_${arch}.${ext}
+  depends: [libgomp1, libnss3, libgtk-3-0, libasound2t64 | libasound2]

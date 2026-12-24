@@ -266,16 +266,16 @@ show in the history, and the mistakes come back as review items when due (quicks
 
 **Purpose**: Offline, accessibility, performance and packaging checks across all stories
 
-- [ ] T116 [P] Write `e2e/offline.spec.ts`: with all non-loopback network blocked, run a full session with speaking, a placement block and an explanation (SC-009, quickstart V11)
-- [ ] T117 [P] Write `e2e/a11y.spec.ts`: axe scan of every screen, keyboard-only walk-through of US1 and US2, and every screen at 200% zoom with no clipped or overlapping content (constitution V, SC-007, quickstart V12)
-- [ ] T118 [P] Write `e2e/content-errors.spec.ts`: a broken level file shows the error from contracts/content-format.md rule 7 on `/system/status`, hides the course, and keeps the app usable (quickstart V13)
-- [ ] T119 [P] Write `apps/web/tests/rtl.test.tsx` with a fixture course whose data-model.md Course.scriptDirection is `rtl`: prompts and answer fields render right-to-left
+- [X] T116 [P] Write `e2e/offline.spec.ts`: with all non-loopback network blocked, run a full session with speaking, a placement block and an explanation (SC-009, quickstart V11)
+- [X] T117 [P] Write `e2e/a11y.spec.ts`: axe scan of every screen, keyboard-only walk-through of US1 and US2, and every screen at 200% zoom with no clipped or overlapping content (constitution V, SC-007, quickstart V12)
+- [X] T118 [P] Write `e2e/content-errors.spec.ts`: a broken level file shows the error from contracts/content-format.md rule 7 on `/system/status`, hides the course, and keeps the app usable (quickstart V13)
+- [X] T119 [P] Write `apps/web/tests/rtl.test.tsx` with a fixture course whose data-model.md Course.scriptDirection is `rtl`: prompts and answer fields render right-to-left
 - [ ] T120 [P] Create 100 recorded Spanish answers by Dutch speakers with labels in `tools/eval/fixtures/speech/` and the eval script `tools/eval/speech.ts` (`npm run eval:speech`), tuning the uncertainty threshold in `apps/server/src/services/speech/whisper.ts` to reach SC-008
-- [ ] T121 [P] Implement `tools/content/stats.ts` reporting exercises per level and skill against the R9 target (≥ 200 per level, ≥ 20% per skill)
+- [X] T121 [P] Implement `tools/content/stats.ts` reporting exercises per level and skill against the R9 target (≥ 200 per level, ≥ 20% per skill)
 - [ ] T122 Measure feedback, explanation, speech and startup times on the reference machine with `tools/eval/perf.ts` and record the results against the plan's performance goals in `specs/001-multilingual-learning-core/perf-results.md`
-- [ ] T123 [P] Write `e2e/first-run.spec.ts`: on a fresh data folder, accept the download (served slowly by a local fake), close the setup screen, and answer the first Spaans A1 exercise within 2 minutes; speaking items show "nog niet beschikbaar" until the fake model is ready (SC-001, FR-028, quickstart V14)
-- [ ] T124 Configure Linux packaging (AppImage and .deb) bundling `bin/linux-x64/` in `apps/desktop/electron-builder.yml`, build it, and confirm a clean install reaches the Setup screen
-- [ ] T125 Review security: Electron `contextIsolation`, `sandbox`, CSP in `apps/web/index.html`, navigation and new-window blocking in `apps/desktop/src/main.ts`; confirm no endpoint returns answers before submission
+- [X] T123 [P] Write `e2e/first-run.spec.ts`: on a fresh data folder, accept the download (served slowly by a local fake), close the setup screen, and answer the first Spaans A1 exercise within 2 minutes; speaking items show "nog niet beschikbaar" until the fake model is ready (SC-001, FR-028, quickstart V14)
+- [X] T124 Configure Linux packaging (AppImage and .deb) bundling `bin/linux-x64/` in `apps/desktop/electron-builder.yml`, build it, and confirm a clean install reaches the Setup screen
+- [X] T125 Review security: Electron `contextIsolation`, `sandbox`, CSP in `apps/web/index.html`, navigation and new-window blocking in `apps/desktop/src/main.ts`; confirm no endpoint returns answers before submission
 - [ ] T126 Release gate for FR-003: once the content workstream is done, `npm run content:validate` reports 0 errors and `tools/content/stats.ts` shows the R9 target for all six nl-es levels (≥ 200 exercises per level, ≥ 20% per skill); record the numbers in `specs/001-multilingual-learning-core/validation.md`
 - [ ] T127 Run every quickstart.md validation scenario V1–V14 by hand and record the results in `specs/001-multilingual-learning-core/validation.md`
 

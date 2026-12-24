@@ -1,6 +1,7 @@
 /** Pure configuration helpers for the local services (no Electron imports, so unit-testable). */
 import { randomBytes } from 'node:crypto';
 import { createServer } from 'node:net';
+import { join } from 'node:path';
 
 /** Asks the OS for a free TCP port on the loopback interface. */
 export function findFreePort(): Promise<number> {
@@ -22,7 +23,7 @@ export function createToken(): string {
   return randomBytes(32).toString('hex');
 }
 
-/** mongod arguments: loopback only, random port, per-user data folder (R3, constitution I). */
+/** mongod arguments: loopback only, random port, per-user data folder, password (R3, constitution I). */
 export function mongodArgs(opts: { dbPath: string; port: number }): string[] {
   return [
     '--dbpath',
@@ -32,6 +33,8 @@ export function mongodArgs(opts: { dbPath: string; port: number }): string[] {
     '--port',
     String(opts.port),
     '--quiet',
+    // Access control: the server creates its own user on first start (security review T125).
+    '--auth',
   ];
 }
 
@@ -48,6 +51,7 @@ export function serverEnv(opts: {
     LANGAPP_TOKEN: opts.token,
     LANGAPP_DB_URI: `mongodb://127.0.0.1:${opts.mongoPort}/langapp`,
     LANGAPP_DATA_DIR: opts.dataDir,
+    LANGAPP_DB_CREDENTIALS: join(opts.dataDir, 'db-credentials.json'),
     LANGAPP_CONTENT_DIR: opts.contentDir,
     LANGAPP_WEB_DIR: opts.webDir,
   };

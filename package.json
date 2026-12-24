@@ -25,7 +25,10 @@
     "content:schema": "tsx tools/content/export-schema.ts",
     "fetch:binaries": "tsx tools/binaries/fetch.ts",
     "eval:explanations": "tsx tools/eval/explanations.ts",
-    "eval:speech": "tsx tools/eval/speech.ts"
+    "eval:speech": "tsx tools/eval/speech.ts",
+    "content:stats": "tsx tools/content/stats.ts",
+    "eval:perf": "tsx tools/eval/perf.ts",
+    "package:linux": "npm run build && npm run package --workspace @langapp/desktop"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

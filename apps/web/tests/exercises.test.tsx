@@ -69,6 +69,7 @@ const props = (exercise: ExerciseView, level: Level = 'A1') => ({
   exercise,
   level,
   targetLang: 'es',
+  targetName: 'Spaans',
   audioUrl: exercise.prompt.audio ? `/content/nl-es/${exercise.prompt.audio}` : undefined,
   onAnswer: vi.fn(),
   onSkip: vi.fn(),

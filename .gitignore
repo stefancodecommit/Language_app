@@ -27,3 +27,6 @@ Thumbs.db
 *.tmp
 .idea/
 .vscode/
+
+# Packaged app output
+release/

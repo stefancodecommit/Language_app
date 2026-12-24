@@ -15,7 +15,10 @@ export function appPaths() {
     whisper: packaged
       ? join(resources, 'bin', `whisper-cli${exe}`)
       : join(repo, 'bin', platform, `whisper-cli${exe}`),
-    content: packaged ? join(resources, 'content') : join(repo, 'content'),
+    // Development and tests may point at another content folder (e.g. a broken one, V13).
+    content: packaged
+      ? join(resources, 'content')
+      : (process.env.LANGAPP_CONTENT_DIR ?? join(repo, 'content')),
     web: packaged ? join(resources, 'web') : join(repo, 'apps', 'web', 'dist'),
     serverEntry: packaged
       ? join(resources, 'server', 'index.js')

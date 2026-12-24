@@ -20,7 +20,7 @@ export function PromptMaterial(props: ExerciseProps & { withAudio?: boolean }) {
   return (
     <>
       {e.prompt.passage && (
-        <blockquote className="passage" lang={props.targetLang}>
+        <blockquote className="passage" lang={props.targetLang} dir={props.targetDir ?? 'ltr'}>
           {e.prompt.passage}
         </blockquote>
       )}
@@ -51,6 +51,7 @@ export function AnswerInput(props: ExerciseProps & { label: string }) {
         <Label>{props.label}</Label>
         <Input
           lang={props.targetLang}
+          dir={props.targetDir ?? 'ltr'}
           autoComplete="off"
           autoCorrect="off"
           autoCapitalize="off"

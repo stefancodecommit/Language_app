@@ -27,7 +27,7 @@ export function MultipleChoice(props: ExerciseProps) {
       >
         {e.prompt.text && <Label className="question">{e.prompt.text}</Label>}
         {(e.choices ?? []).map((c) => (
-          <Radio key={c} value={c} lang={props.targetLang}>
+          <Radio key={c} value={c} lang={props.targetLang} dir={props.targetDir ?? 'ltr'}>
             {c}
           </Radio>
         ))}

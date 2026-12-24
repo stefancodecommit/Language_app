@@ -21,16 +21,18 @@ function Highlighted({
   text,
   positions,
   lang,
+  dir,
 }: {
   text: string;
   positions: number[];
   lang: string;
+  dir: 'ltr' | 'rtl';
 }) {
   const { t } = useTranslation();
   const marked = new Set(positions);
   const words = text.split(' ');
   return (
-    <span lang={lang}>
+    <span lang={lang} dir={dir}>
       {words.map((w, i) => (
         <span key={i}>
           {i > 0 && ' '}
@@ -51,6 +53,7 @@ function Highlighted({
 export function Feedback(props: {
   feedback: AttemptFeedback;
   targetLang: string;
+  targetDir?: 'ltr' | 'rtl';
   /** Speaking: the model audio, offered after answering. */
   exampleAudioUrl?: string;
   /** Where to ask for an explanation of this attempt (practice sessions only). */
@@ -59,6 +62,7 @@ export function Feedback(props: {
   const { t } = useTranslation();
   const f = props.feedback;
   const lang = props.targetLang;
+  const dir = props.targetDir ?? 'ltr';
   const skipped = f.result === 'skipped';
   // Highlight differing words only when some words match; marking all of them says nothing.
   const wordCount = f.closest.split(' ').length;
@@ -89,22 +93,26 @@ export function Feedback(props: {
             <dt>
               {f.recognisedText !== undefined ? t('feedback.recognised') : t('feedback.yourAnswer')}
             </dt>
-            <dd lang={lang}>{f.response || t('feedback.empty')}</dd>
+            <dd lang={lang} dir={dir}>
+              {f.response || t('feedback.empty')}
+            </dd>
           </>
         )}
         <dt>{t('feedback.expected')}</dt>
         <dd>
           {diffOnExpected ? (
-            <Highlighted text={f.expected} positions={f.diff.positions} lang={lang} />
+            <Highlighted text={f.expected} positions={f.diff.positions} lang={lang} dir={dir} />
           ) : (
-            <span lang={lang}>{f.expected}</span>
+            <span lang={lang} dir={dir}>
+              {f.expected}
+            </span>
           )}
         </dd>
         {showDiff && !diffOnExpected && (
           <>
             <dt>{t('feedback.comparedWith')}</dt>
             <dd>
-              <Highlighted text={f.closest} positions={f.diff.positions} lang={lang} />
+              <Highlighted text={f.closest} positions={f.diff.positions} lang={lang} dir={dir} />
             </dd>
           </>
         )}
@@ -114,7 +122,7 @@ export function Feedback(props: {
             <dd>
               <ul className="plain">
                 {f.alsoAcceptable.map((a) => (
-                  <li key={a} lang={lang}>
+                  <li key={a} lang={lang} dir={dir}>
                     {a}
                   </li>
                 ))}
@@ -125,7 +133,7 @@ export function Feedback(props: {
         {f.transcript && (
           <>
             <dt>{t('feedback.transcript')}</dt>
-            <dd className="transcript" lang={lang}>
+            <dd className="transcript" lang={lang} dir={dir}>
               {f.transcript}
             </dd>
           </>

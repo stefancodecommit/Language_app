@@ -8,8 +8,10 @@ import { useEffect, useRef, useState } from 'react';
 import { Button, Label, ProgressBar } from 'react-aria-components';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import { z } from 'zod';
 import {
   AttemptFeedback,
+  CourseSummary,
   LearnerProfileView,
   SessionView,
   type ExerciseView,
@@ -45,6 +47,12 @@ export function Session() {
   const profile = useQuery({
     queryKey: ['profile'],
     queryFn: () => api.get('/profile', LearnerProfileView),
+    // A model may finish downloading while the learner practises (R12): check again.
+    refetchInterval: (q) => (q.state.data?.features.speech === 'unavailable' ? 5000 : false),
+  });
+  const courses = useQuery({
+    queryKey: ['courses'],
+    queryFn: () => api.get('/courses', z.array(CourseSummary)),
   });
 
   const [answered, setAnswered] = useState<AttemptFeedback[] | null>(null);
@@ -90,10 +98,14 @@ export function Session() {
       setShown(fb);
       setTriesLeft(undefined);
     },
-    onError: (err) => {
+    onError: (err, answer) => {
       if (err instanceof ApiError && err.code === 'speech_uncertain') {
         setTriesLeft(Number(err.details?.triesLeft ?? 0));
-      } else if (err instanceof ApiError && err.code === 'feature_unavailable') {
+      } else if (
+        (err instanceof ApiError && err.code === 'feature_unavailable') ||
+        // Recognition itself failed (e.g. a broken model): offer to skip, like when it is missing.
+        (answer.kind === 'speech' && (!(err instanceof ApiError) || err.code === 'internal'))
+      ) {
         setSpeechOff(true);
       } else if (err instanceof ApiError && err.code === 'conflict') {
         setAnswered(null);
@@ -134,6 +146,9 @@ export function Session() {
   }
 
   const targetLang = targetLangOf(data.courseId);
+  const course = courses.data?.find((c) => c.id === data.courseId);
+  const targetDir = course?.scriptDirection ?? 'ltr';
+  const targetName = course?.name;
   const audioUrl = (e: ExerciseView) =>
     e.prompt.audio ? contentUrl(api.bridge.apiBase, data.courseId, e.prompt.audio) : undefined;
   const speechAvailable = !speechOff && profile.data?.features.speech === 'on';
@@ -150,6 +165,8 @@ export function Session() {
     exercise: e,
     level: data.level,
     targetLang,
+    targetDir,
+    targetName,
     audioUrl: audioUrl(e),
     disabled: Boolean(shown) || submit.isPending,
     onAnswer: (response) => submit.mutate({ kind: 'text', exerciseId: e.id, response }),
@@ -214,6 +231,7 @@ export function Session() {
           <Feedback
             feedback={shown}
             targetLang={targetLang}
+            targetDir={targetDir}
             explanation={{
               sessionId: id,
               attemptIndex: attempts.findIndex((a) => a.exerciseId === shown.exerciseId),

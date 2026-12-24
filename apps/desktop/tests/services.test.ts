@@ -1,3 +1,4 @@
+import { join } from 'node:path';
 import { describe, it, expect } from 'vitest';
 import { createServer } from 'node:net';
 import { createToken, findFreePort, mongodArgs, serverEnv } from '../src/services/config.js';
@@ -33,6 +34,8 @@ describe('desktop service configuration (R1–R3)', () => {
     expect(at('--port')).toBe('50123');
     expect(at('--dbpath')).toBe('/home/u/.config/taal/db');
     expect(args).not.toContain('--bind_ip_all');
+    // Access control: other users and programs on the computer cannot read the data.
+    expect(args).toContain('--auth');
   });
 
   it('passes port, token, DB URI and folders to the server via env', () => {
@@ -49,6 +52,7 @@ describe('desktop service configuration (R1–R3)', () => {
       LANGAPP_TOKEN: 'abc'.repeat(22),
       LANGAPP_DB_URI: 'mongodb://127.0.0.1:50123/langapp',
       LANGAPP_DATA_DIR: '/d',
+      LANGAPP_DB_CREDENTIALS: join('/d', 'db-credentials.json'),
       LANGAPP_CONTENT_DIR: '/c',
       LANGAPP_WEB_DIR: '/w',
     });

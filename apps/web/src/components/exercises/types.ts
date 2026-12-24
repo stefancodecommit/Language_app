@@ -6,6 +6,10 @@ export type ExerciseProps = {
   level: Level;
   /** BCP 47 code of the course's target language, for `lang` attributes. */
   targetLang: string;
+  /** Writing direction of the target language (data-model.md Course.scriptDirection). */
+  targetDir?: 'ltr' | 'rtl' | undefined;
+  /** The course's language name in Dutch, e.g. "Spaans". */
+  targetName?: string | undefined;
   /** Resolved URL of `exercise.prompt.audio`, if any. */
   audioUrl?: string | undefined;
   /** True once answered: inputs become read-only and the submit button disappears. */

@@ -27,10 +27,26 @@ if (process.env.LANGAPP_DATA_DIR) {
 }
 // End-to-end runs: the window ignores real mouse and keyboard input, so clicks on the desktop
 // cannot interfere with a test (Playwright drives the page directly).
-const testWindow = process.env.LANGAPP_TEST_WINDOW === '1';
+const testWindow = !app.isPackaged && process.env.LANGAPP_TEST_WINDOW === '1';
+// Test-only switches never reach the server of an installed app.
+if (app.isPackaged) {
+  for (const name of [
+    'LANGAPP_FAKE_SPEECH',
+    'LANGAPP_FAKE_LLM',
+    'LANGAPP_CLOCK_OFFSET_MS',
+    'LANGAPP_E2E_BLOCK_NETWORK',
+    'LANGAPP_MODELS_CONFIG',
+  ]) {
+    delete process.env[name];
+  }
+}
 
 // End-to-end runs (LANGAPP_FAKE_SPEECH=1): a synthetic microphone instead of a real one.
-if (process.env.LANGAPP_FAKE_SPEECH === '1') {
+// Offline end-to-end runs: Chromium resolves no host name except this computer.
+if (!app.isPackaged && process.env.LANGAPP_E2E_BLOCK_NETWORK === '1') {
+  app.commandLine.appendSwitch('host-resolver-rules', 'MAP * ~NOTFOUND, EXCLUDE 127.0.0.1');
+}
+if (!app.isPackaged && process.env.LANGAPP_FAKE_SPEECH === '1') {
   app.commandLine.appendSwitch('use-fake-device-for-media-stream');
   app.commandLine.appendSwitch('use-fake-ui-for-media-stream');
 }

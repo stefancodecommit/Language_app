@@ -49,6 +49,11 @@ Each entry records the decision, why it was chosen, and what else was considered
 - **Note**: MongoDB Community is SSPL-licensed; redistributing the unmodified binary inside a free,
   personal-use app is permitted. Re-check if the app is ever sold or offered as a service.
 
+- **Access control (added in the security review, T125)**: `mongod` runs with `--auth`. On first
+  start the server creates its own least-privilege database user with a random password, kept in
+  `db-credentials.json` (mode 0600) in the data folder, so other users and programs on the
+  computer cannot read learner data through the database port.
+
 ## R4. Local AI for mistake explanations (FR-016–FR-018)
 
 - **Decision**: `node-llama-cpp` running a GGUF model in the server process, CPU by default (GPU

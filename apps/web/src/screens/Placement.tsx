@@ -8,7 +8,9 @@ import { useEffect, useRef, useState } from 'react';
 import { Button } from 'react-aria-components';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import { z } from 'zod';
 import {
+  CourseSummary,
   LearnerProfileView,
   PlacementAnswerResponse,
   PlacementView,
@@ -47,6 +49,12 @@ export function Placement() {
   const profile = useQuery({
     queryKey: ['profile'],
     queryFn: () => api.get('/profile', LearnerProfileView),
+    // A model may finish downloading while the learner practises (R12): check again.
+    refetchInterval: (q) => (q.state.data?.features.speech === 'unavailable' ? 5000 : false),
+  });
+  const courses = useQuery({
+    queryKey: ['courses'],
+    queryFn: () => api.get('/courses', z.array(CourseSummary)),
   });
 
   const [block, setBlock] = useState<PlacementBlock | null>(null);
@@ -111,11 +119,15 @@ export function Placement() {
       setShown(res);
       setTriesLeft(undefined);
     },
-    onError: (err) => {
+    onError: (err, answer) => {
       if (err instanceof ApiError && err.code === 'speech_uncertain') {
         activeMs.current = 0;
         setTriesLeft(Number(err.details?.triesLeft ?? 0));
-      } else if (err instanceof ApiError && err.code === 'feature_unavailable') {
+      } else if (
+        (err instanceof ApiError && err.code === 'feature_unavailable') ||
+        // Recognition itself failed (e.g. a broken model): offer to skip, like when it is missing.
+        (answer.kind === 'speech' && (!(err instanceof ApiError) || err.code === 'internal'))
+      ) {
         setSpeechOff(true);
       } else if (err instanceof ApiError && err.code === 'conflict') {
         setBlock(null);
@@ -159,6 +171,9 @@ export function Placement() {
   }
 
   const targetLang = targetLangOf(data.courseId);
+  const course = courses.data?.find((c) => c.id === data.courseId);
+  const targetDir = course?.scriptDirection ?? 'ltr';
+  const targetName = course?.name;
   const speechAvailable = !speechOff && profile.data?.features.speech === 'on';
   const audioUrl = (e: ExerciseView) =>
     e.prompt.audio ? contentUrl(api.bridge.apiBase, data.courseId, e.prompt.audio) : undefined;
@@ -231,6 +246,8 @@ export function Placement() {
                 exercise={current}
                 level={currentBlock!.level}
                 targetLang={targetLang}
+                targetDir={targetDir}
+                targetName={targetName}
                 audioUrl={audioUrl(current)}
                 disabled={Boolean(shown) || submit.isPending}
                 onAnswer={(response) =>

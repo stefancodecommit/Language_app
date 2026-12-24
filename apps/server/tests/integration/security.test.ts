@@ -76,4 +76,22 @@ describe('local API security (R2, constitution I)', () => {
     expect(res.status).toBe(400);
     expect(ErrorEnvelope.parse(res.body).error.code).toBe('validation_failed');
   });
+
+  it('sends security headers on API and UI responses', async () => {
+    const res = await request(app)
+      .get('/api/v1/health')
+      .set('Host', HOST)
+      .set('Authorization', `Bearer ${TOKEN}`);
+    expect(res.headers['x-content-type-options']).toBe('nosniff');
+    expect(res.headers['referrer-policy']).toBe('no-referrer');
+    expect(res.headers['cross-origin-opener-policy']).toBe('same-origin');
+    expect(res.headers['cross-origin-resource-policy']).toBe('same-origin');
+    const csp = res.headers['content-security-policy'] as string;
+    expect(csp).toContain("default-src 'self'");
+    expect(csp).toContain("connect-src 'self'");
+    expect(csp).toContain("object-src 'none'");
+    expect(csp).toContain("frame-ancestors 'none'");
+    expect(csp).not.toMatch(/127\.0\.0\.1:\*/);
+    expect(res.headers['cache-control']).toBe('no-store');
+  });
 });

@@ -195,6 +195,62 @@ describe('practice screens', () => {
     vi.unstubAllGlobals();
   });
 
+  it('offers to skip a speaking exercise when speech recognition fails', async () => {
+    const user = userEvent.setup();
+    const speakOnly: SessionView = { ...session, exercises: [session.exercises[1]!] };
+    const { client } = fakeApi({
+      'GET /profile': () => profile({ features: { explanations: 'unavailable', speech: 'on' } }),
+      'GET /sessions/s1': () => speakOnly,
+      'POST /sessions/s1/answers/speech': () => {
+        throw new FakeHttpError(500, 'internal', 'Er ging iets mis.');
+      },
+      'POST /sessions/s1/skip': (body) => {
+        expect(body).toEqual({ exerciseId: 'nl-es.A2.s.0001', reason: 'speech-unavailable' });
+        return feedback({
+          exerciseId: 'nl-es.A2.s.0001',
+          result: 'skipped',
+          points: 0,
+          response: '',
+        });
+      },
+    });
+    vi.stubGlobal('navigator', {
+      ...navigator,
+      mediaDevices: { getUserMedia: vi.fn(async () => ({ getTracks: () => [] })) },
+    });
+    vi.stubGlobal(
+      'MediaRecorder',
+      class {
+        mimeType = 'audio/webm';
+        ondataavailable: ((e: { data: Blob }) => void) | null = null;
+        onstop: (() => void) | null = null;
+        start() {}
+        stop() {
+          this.ondataavailable?.({ data: new Blob(['x']) });
+          this.onstop?.();
+        }
+      },
+    );
+    vi.stubGlobal(
+      'AudioContext',
+      class {
+        decodeAudioData = async () => ({
+          numberOfChannels: 1,
+          sampleRate: 16000,
+          length: 16000,
+          getChannelData: () => new Float32Array(16000),
+        });
+        close = async () => {};
+      },
+    );
+    renderRoute('/session/s1', client);
+    await user.click(await screen.findByRole('button', { name: 'Opname starten' }));
+    await user.click(await screen.findByRole('button', { name: 'Opname stoppen' }));
+    await user.click(await screen.findByRole('button', { name: 'Oefening overslaan' }));
+    expect(await screen.findByText('Overgeslagen')).toBeInTheDocument();
+    vi.unstubAllGlobals();
+  });
+
   it('says so when the session does not exist', async () => {
     const { client } = fakeApi({ 'GET /profile': () => profile() });
     renderRoute('/session/nope', client);

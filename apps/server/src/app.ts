@@ -3,7 +3,7 @@
  * carry the session token. The same server also serves the built UI so the window and the API
  * share one origin (no CORS needed).
  */
-import express, { Router } from 'express';
+import express, { Router, type NextFunction, type Request, type Response } from 'express';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { COURSE_ID_PATTERN } from '@langapp/shared';
@@ -21,10 +21,41 @@ export type AppOptions = {
   routers?: Router[];
 };
 
+/**
+ * The same policy as the page's meta CSP (apps/web/index.html), plus what only a header can say
+ * (frame-ancestors). Only our own origin: the API and the UI are served from it.
+ */
+export const CONTENT_SECURITY_POLICY = [
+  "default-src 'self'",
+  "connect-src 'self'",
+  "media-src 'self' blob:",
+  "img-src 'self' data:",
+  "style-src 'self' 'unsafe-inline'",
+  "script-src 'self'",
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join('; ');
+
+function securityHeaders(req: Request, res: Response, next: NextFunction) {
+  res.set({
+    'Content-Security-Policy': CONTENT_SECURITY_POLICY,
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'no-referrer',
+    'Cross-Origin-Opener-Policy': 'same-origin',
+    'Cross-Origin-Resource-Policy': 'same-origin',
+  });
+  // Learner data is never cached.
+  if (req.path.startsWith('/api/')) res.set('Cache-Control', 'no-store');
+  next();
+}
+
 export function createApp(opts: AppOptions): express.Express {
   const app = express();
   app.disable('x-powered-by');
   app.use(hostCheck(opts.port));
+  app.use(securityHeaders);
 
   const api = Router();
   api.use(tokenAuth(opts.token));

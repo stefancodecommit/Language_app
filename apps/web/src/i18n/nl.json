@@ -144,7 +144,7 @@
   "exercise": {
     "check": "Controleren",
     "yourAnswer": "Jouw antwoord",
-    "yourTranslation": "Jouw vertaling in het Spaans",
+    "yourTranslation": "Jouw vertaling in het {{language}}",
     "whatYouHear": "Wat je hoort",
     "choices": "Kies het juiste antwoord",
     "readingAid": "Leeshulp",
@@ -162,7 +162,7 @@
     "skipSpeech": "Oefening overslaan",
     "retry_one": "Ik kon je niet goed verstaan. Probeer het nog eens (nog {{count}} poging).",
     "retry_other": "Ik kon je niet goed verstaan. Probeer het nog eens (nog {{count}} pogingen).",
-    "sayIt": "Zeg het in het Spaans"
+    "yourTranslationPlain": "Jouw vertaling"
   },
   "feedback": {
     "result": {

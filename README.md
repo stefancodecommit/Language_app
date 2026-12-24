@@ -30,6 +30,20 @@ npm test
 npm run dev
 ```
 
+## Other commands
+
+```bash
+npm run test:e2e            # build, then drive the real app (Electron) with Playwright
+npm run lint && npm run typecheck
+npm run content:validate    # check the course files (content/)
+npm run content:audio       # generate missing model audio with Piper TTS
+npm run content:stats       # exercises per level and skill, against the target
+npm run eval:explanations   # 50 real mistakes through the local AI → review sheet (SC-003, SC-004)
+npm run eval:speech         # labelled recordings through speech recognition (SC-008)
+npm run eval:perf           # startup, feedback, explanation and speech timings
+npm run package:linux       # AppImage and .deb in apps/desktop/release/
+```
+
 Full setup, test commands and validation scenarios:
 [specs/001-multilingual-learning-core/quickstart.md](specs/001-multilingual-learning-core/quickstart.md).
 

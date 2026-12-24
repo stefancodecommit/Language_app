@@ -11,6 +11,7 @@ export default tseslint.config(
       '**/dist/**',
       '**/out/**',
       '**/build/**',
+      '**/release/**',
       '**/coverage/**',
       'bin/**',
       'models/**',
