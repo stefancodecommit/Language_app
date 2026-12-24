@@ -11,7 +11,10 @@ import { join, resolve } from 'node:path';
 type Fixtures = { app: ElectronApplication; page: Page; dataDir: string };
 
 /** Launches the built app on a data folder; used directly by tests that restart the app. */
-export function launchApp(dataDir: string): Promise<ElectronApplication> {
+export function launchApp(
+  dataDir: string,
+  extraEnv: Record<string, string> = {},
+): Promise<ElectronApplication> {
   return electron.launch({
     args: [resolve('apps/desktop')],
     env: {
@@ -22,6 +25,7 @@ export function launchApp(dataDir: string): Promise<ElectronApplication> {
       // The test window ignores real mouse and keyboard input, so clicks on the desktop cannot
       // interfere with a test (or press "Downloaden starten" for real).
       LANGAPP_TEST_WINDOW: '1',
+      ...extraEnv,
     },
   });
 }

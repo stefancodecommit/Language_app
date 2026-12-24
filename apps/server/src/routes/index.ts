@@ -7,6 +7,10 @@ import { systemRouter } from './system.js';
 import { sessionsRouter } from './sessions.js';
 import { placementRouter } from './placement.js';
 import { explanationsRouter } from './explanations.js';
+import { progressRouter } from './progress.js';
+import { dataRouter } from './data.js';
+import { createProgressService, type ProgressService } from '../services/progress/index.js';
+import type { DataService } from '../services/data/index.js';
 import { createExplanationService, type ExplanationService } from '../services/explain/index.js';
 import { createPlacementService, type PlacementService } from '../services/placement/index.js';
 import { createSessionService, type SessionService } from '../services/sessions/index.js';
@@ -17,6 +21,8 @@ export type ApiDeps = {
   sessions: SessionService;
   placement: PlacementService;
   explanations: ExplanationService;
+  progress: ProgressService;
+  data: DataService;
   extraRouters: Router[];
 };
 
@@ -31,6 +37,8 @@ export function apiRouters(deps: Partial<ApiDeps> = {}): Router[] {
       deps.placement ?? createPlacementService({ recogniser: unavailableRecogniser }),
     ),
     explanationsRouter(deps.explanations ?? createExplanationService({ explainer: () => null })),
+    progressRouter(deps.progress ?? createProgressService()),
+    ...(deps.data ? [dataRouter(deps.data)] : []),
     ...(deps.extraRouters ?? []),
   ];
 }

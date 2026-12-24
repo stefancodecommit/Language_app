@@ -22,12 +22,19 @@ import { checkAnswer, type CheckResult } from '../checker/index.js';
 import { pointsFor, reviewAccuracy, scoreSession } from '../scoring/index.js';
 import { assessRecognition, type SpeechRecogniser } from '../speech/index.js';
 import { noReviews, selectExercises, type ReviewProvider } from './select.js';
+import type { ReviewService } from '../review/index.js';
+import { LEVEL_UP_SESSIONS, levelUpSuggestion } from '../progress/level-up.js';
 
 export type Ex = ExerciseDoc & { _id: string };
 
 export type SessionServiceDeps = {
   recogniser: SpeechRecogniser;
+  /** Spaced repetition (US4): due items for new sessions, updated after every answer. */
+  review?: ReviewService;
+  /** Overrides the due-item source; defaults to `review.dueProvider`, or none. */
   reviewProvider?: ReviewProvider;
+  /** The clock; tests and simulated days replace it. */
+  now?: () => Date;
   random?: () => number;
   size?: number;
 };
@@ -112,7 +119,8 @@ function requireUnanswered(s: SessionDocument, exerciseId: string) {
 }
 
 export function createSessionService(deps: SessionServiceDeps) {
-  const reviewProvider = deps.reviewProvider ?? noReviews;
+  const reviewProvider = deps.reviewProvider ?? deps.review?.dueProvider ?? noReviews;
+  const now = deps.now ?? (() => new Date());
 
   async function view(s: SessionDocument, resumed: boolean): Promise<SessionView> {
     const exercises = await loadExercises(s.exerciseIds);
@@ -156,15 +164,42 @@ export function createSessionService(deps: SessionServiceDeps) {
       ...(attempt.speechConfidence !== undefined
         ? { speechConfidence: attempt.speechConfidence }
         : {}),
-      answeredAt: new Date(),
+      answeredAt: now(),
     });
     s.set(
       'speechTries',
       s.speechTries.filter((t) => t.exerciseId !== e._id),
     );
     await s.save();
+    await deps.review?.record({ courseId: s.courseId, exerciseId: e._id, result, at: now() });
     const { explanations } = await learnerFeatures();
     return feedbackFor(s.attempts[s.attempts.length - 1]!, e, explanations);
+  }
+
+  /**
+   * The next level if the last 5 completed sessions at the learner's current level in this
+   * course average ≥ 80% (FR-023) and that level has content; otherwise null.
+   */
+  async function levelUpFor(s: SessionDocument): Promise<Level | null> {
+    const profile = (await getOrCreateProfile())!;
+    const current =
+      (profile.courses.find((c) => c.courseId === s.courseId)?.currentLevel as Level | null) ??
+      (s.level as Level);
+    if (current !== s.level) return null;
+    const recent = await Session.find(
+      { courseId: s.courseId, level: s.level, status: 'completed' },
+      { score: 1 },
+    )
+      .sort({ completedAt: -1 })
+      .limit(LEVEL_UP_SESSIONS)
+      .lean();
+    const next = levelUpSuggestion(
+      current,
+      recent.map((r) => r.score?.overall ?? 0),
+    );
+    if (!next) return null;
+    const course = await Course.findById(s.courseId, { levels: 1 }).lean();
+    return (course?.levels as string[] | undefined)?.includes(next) ? next : null;
   }
 
   async function exerciseIn(s: SessionDocument, exerciseId: string): Promise<Ex> {
@@ -215,7 +250,7 @@ export function createSessionService(deps: SessionServiceDeps) {
       if (!picked.exerciseIds.length)
         throw invalid(`Voor niveau ${level} is nog geen lesmateriaal.`);
       try {
-        const s = await Session.create({ courseId, level, ...picked });
+        const s = await Session.create({ courseId, level, ...picked, startedAt: now() });
         return view(s, false);
       } catch (err) {
         // Another start won the race for the one in-progress session.
@@ -311,11 +346,13 @@ export function createSessionService(deps: SessionServiceDeps) {
         }));
         s.score = scoreSession(attempts);
         s.reviewAccuracy = reviewAccuracy(attempts, s.reviewExerciseIds);
-        s.levelUpSuggested = false; // US4 (level suggestion) sets this.
         s.status = 'completed';
-        s.completedAt = new Date();
+        s.completedAt = now();
+        await s.save();
+        s.levelUpSuggested = (await levelUpFor(s)) !== null;
         await s.save();
       }
+      const next = s.levelUpSuggested ? await levelUpFor(s) : null;
       const score = s.score!;
       return {
         sessionId: s.id as string,
@@ -330,6 +367,7 @@ export function createSessionService(deps: SessionServiceDeps) {
         },
         reviewAccuracy: s.reviewAccuracy ?? null,
         levelUpSuggested: s.levelUpSuggested,
+        ...(next ? { nextLevel: next } : {}),
       };
     },
 

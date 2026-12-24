@@ -188,6 +188,12 @@ export function Session() {
           <h2 ref={headingRef} tabIndex={-1} className="exercise-skill">
             {t(`skills.${current.skill}`)}
           </h2>
+          {current.isReview && (
+            <p className="review-mark">
+              <span aria-hidden="true">↻ </span>
+              {t('session.review')}
+            </p>
+          )}
           <Exercise
             {...exerciseProps(current)}
             speechAvailable={speechAvailable}

@@ -236,27 +236,27 @@ show in the history, and the mistakes come back as review items when due (quicks
 
 ### Tests for User Story 4 ⚠️ (write first, must fail)
 
-- [ ] T098 [P] [US4] Write unit tests in `apps/server/tests/unit/review.test.ts`: incorrect → Again, almost → Hard, correct → Good; new item created on first incorrect/almost; due dates move further out after Good; desired retention 0.90 (R7)
-- [ ] T099 [P] [US4] Write unit tests in `apps/server/tests/unit/level-up.test.ts`: suggestion only when the last 5 completed sessions at the current level average ≥ 80%; fewer than 5 sessions → no suggestion; no suggestion at C2
-- [ ] T100 [P] [US4] Write integration tests in `apps/server/tests/integration/review.test.ts` with a controllable clock: mistakes become review items; due items fill at most 30% of a new session and are marked `isReview`; `reviewAccuracy` is stored on completion; items from other courses are not mixed in; an item is marked `explained` when the learner read an explanation for that mistake
-- [ ] T101 [P] [US4] Write integration tests in `apps/server/tests/integration/progress.test.ts`: `GET /courses/:courseId/progress` and paged session history per contracts/local-api.md; courses kept separate; `explainedReviewAccuracy` = share of explained items answered correctly at their first review (SC-010); data survives a server restart (SC-005)
-- [ ] T102 [P] [US4] Write integration tests in `apps/server/tests/integration/data.test.ts`: export contains LearnerProfile, all Session, PlacementTest and ReviewItem documents and a format version, and no content collections; delete without `{"confirm":"VERWIJDER"}` → `validation_failed`; delete removes all learner collections and the stored recordings and keeps content
-- [ ] T103 [P] [US4] Write component tests in `apps/web/tests/progress.test.tsx` and `apps/web/tests/settings.test.tsx`: score trend has a table alternative, per-skill strengths and weak grammar tags are listed, the level-up prompt is accessible, and delete needs explicit confirmation; no axe violations
-- [ ] T104 [P] [US4] Write the end-to-end test `e2e/us4-progress.spec.ts` covering US4 acceptance scenarios 1–5 and quickstart V9–V10
+- [X] T098 [P] [US4] Write unit tests in `apps/server/tests/unit/review.test.ts`: incorrect → Again, almost → Hard, correct → Good; new item created on first incorrect/almost; due dates move further out after Good; desired retention 0.90 (R7)
+- [X] T099 [P] [US4] Write unit tests in `apps/server/tests/unit/level-up.test.ts`: suggestion only when the last 5 completed sessions at the current level average ≥ 80%; fewer than 5 sessions → no suggestion; no suggestion at C2
+- [X] T100 [P] [US4] Write integration tests in `apps/server/tests/integration/review.test.ts` with a controllable clock: mistakes become review items; due items fill at most 30% of a new session and are marked `isReview`; `reviewAccuracy` is stored on completion; items from other courses are not mixed in; an item is marked `explained` when the learner read an explanation for that mistake
+- [X] T101 [P] [US4] Write integration tests in `apps/server/tests/integration/progress.test.ts`: `GET /courses/:courseId/progress` and paged session history per contracts/local-api.md; courses kept separate; `explainedReviewAccuracy` = share of explained items answered correctly at their first review (SC-010); data survives a server restart (SC-005)
+- [X] T102 [P] [US4] Write integration tests in `apps/server/tests/integration/data.test.ts`: export contains LearnerProfile, all Session, PlacementTest and ReviewItem documents and a format version, and no content collections; delete without `{"confirm":"VERWIJDER"}` → `validation_failed`; delete removes all learner collections and the stored recordings and keeps content
+- [X] T103 [P] [US4] Write component tests in `apps/web/tests/progress.test.tsx` and `apps/web/tests/settings.test.tsx`: score trend has a table alternative, per-skill strengths and weak grammar tags are listed, the level-up prompt is accessible, and delete needs explicit confirmation; no axe violations
+- [X] T104 [P] [US4] Write the end-to-end test `e2e/us4-progress.spec.ts` covering US4 acceptance scenarios 1–5 and quickstart V9–V10
 
 ### Implementation for User Story 4
 
-- [ ] T105 [P] [US4] Define the progress, history and export schemas in `packages/shared/src/api/progress.ts`
-- [ ] T106 [P] [US4] Implement the ReviewItem model with the unique index `{courseId, exerciseId}` and index `{courseId, 'fsrs.due'}` in `apps/server/src/models/review-item.ts` (data-model.md ReviewItem.courseId, ReviewItem.exerciseId, ReviewItem.fsrs, ReviewItem.history, ReviewItem.explained)
-- [ ] T107 [US4] Implement the review service with ts-fsrs in `apps/server/src/services/review/index.ts` (create/update items, due-item provider for selection)
-- [ ] T108 [US4] Wire review into sessions: pass the due-item provider to `apps/server/src/services/sessions/select.ts` and update `apps/server/src/services/sessions/index.ts` to update review items after each answer and to set data-model.md Session.reviewExerciseIds and Session.reviewAccuracy
-- [ ] T109 [P] [US4] Implement the level-up rule in `apps/server/src/services/progress/level-up.ts` and set data-model.md Session.levelUpSuggested on completion
-- [ ] T110 [US4] Implement the progress aggregation in `apps/server/src/services/progress/index.ts` and the routes in `apps/server/src/routes/progress.ts` (data-model.md "Derived views")
-- [ ] T111 [US4] Implement export and delete in `apps/server/src/services/data/index.ts` and `apps/server/src/routes/data.ts` per contracts/local-api.md "Data control"
-- [ ] T112 [P] [US4] Implement the Progress screen in `apps/web/src/screens/Progress.tsx` (current level, score trend chart with a data table, per-skill scores, weak tags, placement history)
-- [ ] T113 [P] [US4] Implement the Settings screen in `apps/web/src/screens/Settings.tsx` (export via the desktop save dialog, delete all data with confirmation, keep-recordings toggle for data-model.md LearnerProfile.keepRecordings, feature on/off states)
-- [ ] T114 [US4] Add the level-up prompt to `apps/web/src/screens/Summary.tsx` and show the review-item mark in `apps/web/src/screens/Session.tsx`
-- [ ] T115 [US4] Add US4 strings to `apps/web/src/i18n/nl.json` and run `npm test` and `e2e/us4-progress.spec.ts` until they pass
+- [X] T105 [P] [US4] Define the progress, history and export schemas in `packages/shared/src/api/progress.ts`
+- [X] T106 [P] [US4] Implement the ReviewItem model with the unique index `{courseId, exerciseId}` and index `{courseId, 'fsrs.due'}` in `apps/server/src/models/review-item.ts` (data-model.md ReviewItem.courseId, ReviewItem.exerciseId, ReviewItem.fsrs, ReviewItem.history, ReviewItem.explained)
+- [X] T107 [US4] Implement the review service with ts-fsrs in `apps/server/src/services/review/index.ts` (create/update items, due-item provider for selection)
+- [X] T108 [US4] Wire review into sessions: pass the due-item provider to `apps/server/src/services/sessions/select.ts` and update `apps/server/src/services/sessions/index.ts` to update review items after each answer and to set data-model.md Session.reviewExerciseIds and Session.reviewAccuracy
+- [X] T109 [P] [US4] Implement the level-up rule in `apps/server/src/services/progress/level-up.ts` and set data-model.md Session.levelUpSuggested on completion
+- [X] T110 [US4] Implement the progress aggregation in `apps/server/src/services/progress/index.ts` and the routes in `apps/server/src/routes/progress.ts` (data-model.md "Derived views")
+- [X] T111 [US4] Implement export and delete in `apps/server/src/services/data/index.ts` and `apps/server/src/routes/data.ts` per contracts/local-api.md "Data control"
+- [X] T112 [P] [US4] Implement the Progress screen in `apps/web/src/screens/Progress.tsx` (current level, score trend chart with a data table, per-skill scores, weak tags, placement history)
+- [X] T113 [P] [US4] Implement the Settings screen in `apps/web/src/screens/Settings.tsx` (export via the desktop save dialog, delete all data with confirmation, keep-recordings toggle for data-model.md LearnerProfile.keepRecordings, feature on/off states)
+- [X] T114 [US4] Add the level-up prompt to `apps/web/src/screens/Summary.tsx` and show the review-item mark in `apps/web/src/screens/Session.tsx`
+- [X] T115 [US4] Add US4 strings to `apps/web/src/i18n/nl.json` and run `npm test` and `e2e/us4-progress.spec.ts` until they pass
 
 **Checkpoint**: all four user stories work independently and together
 

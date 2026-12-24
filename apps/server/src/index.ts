@@ -14,6 +14,9 @@ import { refreshFeatures } from './services/system/features.js';
 import { createSessionService } from './services/sessions/index.js';
 import { createPlacementService } from './services/placement/index.js';
 import { createExplanationService } from './services/explain/index.js';
+import { createReviewService } from './services/review/index.js';
+import { createProgressService } from './services/progress/index.js';
+import { createDataService } from './services/data/index.js';
 import { createFakeExplainer } from './services/explain/fake.js';
 import { createLlamaExplainer } from './services/explain/llama.js';
 import { createFakeRecogniser } from './services/speech/fake.js';
@@ -48,6 +51,9 @@ export async function main(): Promise<void> {
   const webDir = process.env.LANGAPP_WEB_DIR;
   const fakeSpeech = process.env.LANGAPP_FAKE_SPEECH === '1';
   const fakeLlm = process.env.LANGAPP_FAKE_LLM === '1';
+  // End-to-end runs can simulate later days (spaced repetition, V9).
+  const clockOffset = Number(process.env.LANGAPP_CLOCK_OFFSET_MS ?? 0) || 0;
+  const now = () => new Date(Date.now() + clockOffset);
   if (token.length < 32) throw new Error('LANGAPP_TOKEN is too short');
 
   await connectDb(requireEnv('LANGAPP_DB_URI'));
@@ -94,6 +100,8 @@ export async function main(): Promise<void> {
   const fake = createFakeExplainer({ delayMs: 20 });
   const explainer = () => (fakeLlm ? fake : models.readyFor('explanations') ? llama : null);
 
+  const review = createReviewService({ now });
+
   const app = createApp({
     token,
     port,
@@ -101,9 +109,20 @@ export async function main(): Promise<void> {
     ...(webDir ? { webDir } : {}),
     routers: apiRouters({
       getModels: async () => models.list(),
-      sessions: createSessionService({ recogniser }),
+      sessions: createSessionService({ recogniser, review, now }),
       placement: createPlacementService({ recogniser }),
-      explanations: createExplanationService({ explainer }),
+      explanations: createExplanationService({ explainer, review }),
+      progress: createProgressService({ now }),
+      data: createDataService({
+        recordingsDir: join(dataDir, 'recordings'),
+        tmpDir: join(dataDir, 'tmp'),
+        now,
+        afterDelete: () =>
+          refreshFeatures(models, fakeLlm ? Infinity : undefined, {
+            speech: fakeSpeech,
+            explanations: fakeLlm,
+          }),
+      }),
       extraRouters: [modelsRouter(models)],
     }),
   });

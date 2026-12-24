@@ -99,14 +99,14 @@ level before the test is completed → `409 conflict`.
 
 | Method & path | Purpose | Response |
 |---|---|---|
-| `GET /courses/:courseId/progress` | Progress overview (FR-021) | `{ currentLevel, sessions: [{ completedAt, level, overall }], perSkill, weakTags[], dueReviews, explainedReviewAccuracy }` |
-| `GET /courses/:courseId/sessions?limit&before` | Session history (FR-020) | `SessionSummary & { id, level, completedAt }[]` |
+| `GET /courses/:courseId/progress` | Progress overview (FR-021) | `{ courseId, currentLevel, sessions: [{ sessionId, completedAt, level, overall }] (oldest first), perSkill (mean of the last 10 sessions), weakTags: [{ tag, attempts, errorRate }] (worst first, at most 5), dueReviews, reviewItems, reviewAccuracy (SC-006), explainedReviewAccuracy (SC-010) }` |
+| `GET /courses/:courseId/sessions?limit&before` | Session history (FR-020), newest first; `limit` 1–100 (default 20), `before` an ISO date for the next page | `(SessionSummary & { level, completedAt })[]` |
 
 ## Data control (FR-024)
 
 | Method & path | Purpose | Response |
 |---|---|---|
-| `GET /data/export` | Download all learner data | `application/json` attachment |
+| `GET /data/export` | Download all learner data | `application/json` attachment `taal-app-gegevens-<date>.json`: `{ formatVersion: 1, exportedAt, app, profile, sessions[], placementTests[], reviewItems[] }`; never course content |
 | `DELETE /data` | Delete all learner data; requires `{ "confirm": "VERWIJDER" }` | `204` |
 
 ## Model setup (research R12)

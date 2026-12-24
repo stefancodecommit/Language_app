@@ -13,6 +13,7 @@ import { Session } from '../../models/session.js';
 import type { Ex } from '../sessions/index.js';
 import { buildExplanationPrompt } from './prompt.js';
 import type { Explainer } from './types.js';
+import type { ReviewService } from '../review/index.js';
 
 /** Generation is stopped after this long (SC-003 targets 10 s; this is the hard stop). */
 const TIMEOUT_MS = 60_000;
@@ -33,6 +34,8 @@ export type PreparedExplanation =
 export function createExplanationService(deps: {
   /** The current explainer, or null while the model is not installed. */
   explainer: () => Explainer | null;
+  /** Marks the review item as explained (SC-010). */
+  review?: ReviewService;
 }) {
   return {
     /**
@@ -48,7 +51,12 @@ export function createExplanationService(deps: {
       if (attempt.result !== 'incorrect' && attempt.result !== 'almost') {
         throw invalid('Uitleg is er alleen voor foute of bijna goede antwoorden.');
       }
-      if (attempt.explanation?.text) return { kind: 'stored', text: attempt.explanation.text };
+      const markRead = () =>
+        deps.review?.markExplained({ courseId: session.courseId, exerciseId: attempt.exerciseId });
+      if (attempt.explanation?.text) {
+        await markRead();
+        return { kind: 'stored', text: attempt.explanation.text };
+      }
 
       const profile = (await getOrCreateProfile())!;
       const explainer = deps.explainer();
@@ -96,6 +104,7 @@ export function createExplanationService(deps: {
               },
             },
           );
+          await markRead();
           return text;
         },
       };

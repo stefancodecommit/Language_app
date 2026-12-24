@@ -132,6 +132,12 @@ ipcMain.handle('langapp:pick-model-file', async (event) => {
 ipcMain.handle('langapp:save-file', async (event, suggestedName: string, content: string) => {
   if (event.sender !== window?.webContents || !window) return false;
   if (typeof suggestedName !== 'string' || typeof content !== 'string') return false;
+  // End-to-end runs cannot click a native dialog: they name a folder to save into instead.
+  const e2eDir = testWindow ? process.env.LANGAPP_E2E_SAVE_DIR : undefined;
+  if (e2eDir) {
+    await writeFile(join(e2eDir, basename(suggestedName)), content, 'utf8');
+    return true;
+  }
   const result = await dialog.showSaveDialog(window, { defaultPath: basename(suggestedName) });
   if (result.canceled || !result.filePath) return false;
   await writeFile(result.filePath, content, 'utf8');

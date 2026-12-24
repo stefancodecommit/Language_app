@@ -384,3 +384,107 @@ mark {
 .explanation-text {
   white-space: pre-wrap;
 }
+
+/* Progress */
+.trend {
+  width: 100%;
+  max-width: 32rem;
+  height: auto;
+  display: block;
+}
+.trend-grid {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+.trend-line {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+.trend-dot {
+  fill: var(--accent);
+}
+.trend-table {
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+.trend-table caption {
+  text-align: left;
+  font-weight: 600;
+}
+.trend-table th,
+.trend-table td {
+  border-bottom: 1px solid var(--border);
+  padding: 0.25rem 1rem 0.25rem 0;
+  text-align: left;
+}
+.review-mark {
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+.level-up {
+  border: 2px solid var(--accent);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+}
+
+/* Settings */
+.setting {
+  margin: 0.75rem 0;
+}
+.react-aria-Switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+.react-aria-Switch .indicator {
+  width: 2.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--fg);
+  border-radius: 1rem;
+  position: relative;
+  flex: none;
+}
+.react-aria-Switch .indicator::before {
+  content: '';
+  position: absolute;
+  top: 0.15rem;
+  left: 0.15rem;
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 50%;
+  background: var(--fg);
+  transition: transform 0.15s;
+}
+.react-aria-Switch[data-selected] .indicator {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.react-aria-Switch[data-selected] .indicator::before {
+  background: var(--accent-fg);
+  transform: translateX(1rem);
+}
+.react-aria-Switch[data-focus-visible] .indicator {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.react-aria-Switch[data-disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+@media (prefers-reduced-motion: reduce) {
+  .react-aria-Switch .indicator::before {
+    transition: none;
+  }
+}
+.danger {
+  border-color: var(--bad);
+  color: var(--bad);
+}
+.danger-zone {
+  border: 2px solid var(--bad);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+}

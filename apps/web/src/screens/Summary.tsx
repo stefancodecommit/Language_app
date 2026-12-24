@@ -4,10 +4,11 @@
  * screen can be reloaded.
  */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useState } from 'react';
 import { Button } from 'react-aria-components';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { SessionSummary, SessionView } from '@langapp/shared';
+import { LearnerProfileView, SessionSummary, SessionView, type Level } from '@langapp/shared';
 import { useApi } from '../api/context.js';
 import { PageTitle } from '../components/PageTitle.js';
 import { SkillScores } from '../components/SkillScores.js';
@@ -29,6 +30,15 @@ export function Summary() {
     queryFn: () => api.post(`/sessions/${id}/complete`, SessionSummary),
     staleTime: Infinity,
     retry: false,
+  });
+  const [levelDone, setLevelDone] = useState<Level | 'declined' | null>(null);
+  const levelUp = useMutation({
+    mutationFn: (level: Level) =>
+      api.put(`/profile/courses/${session.data!.courseId}/level`, LearnerProfileView, { level }),
+    onSuccess: (p, level) => {
+      queryClient.setQueryData(['profile'], p);
+      setLevelDone(level);
+    },
   });
   const again = useMutation({
     mutationFn: async () => {
@@ -57,6 +67,32 @@ export function Summary() {
           )}
         </>
       )}
+      {summary.data?.levelUpSuggested && summary.data.nextLevel && session.data && !levelDone && (
+        <section className="level-up" aria-labelledby="level-up-title">
+          <h2 id="level-up-title">{t('summary.levelUpTitle', { next: summary.data.nextLevel })}</h2>
+          <p>
+            {t('summary.levelUpText', { level: session.data.level, next: summary.data.nextLevel })}
+          </p>
+          {levelUp.error && <p role="alert">{levelUp.error.message}</p>}
+          <div className="actions">
+            <Button
+              className="react-aria-Button primary"
+              onPress={() => levelUp.mutate(summary.data!.nextLevel!)}
+              isDisabled={levelUp.isPending}
+            >
+              {t('summary.levelUpAccept', { next: summary.data.nextLevel })}
+            </Button>
+            <Button onPress={() => setLevelDone('declined')}>
+              {t('summary.levelUpDecline', { level: session.data.level })}
+            </Button>
+          </div>
+        </section>
+      )}
+      <p role="status" className="live">
+        {levelDone && levelDone !== 'declined'
+          ? t('summary.levelChanged', { level: levelDone })
+          : ''}
+      </p>
       {again.error && <p role="alert">{again.error.message}</p>}
       <div className="actions">
         {session.data && score && (
