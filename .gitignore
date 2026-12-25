@@ -11,9 +11,10 @@ coverage/
 test-results/
 playwright-report/
 
-# Downloaded binaries and AI models (fetched by scripts, never committed)
-bin/
-models/
+# Downloaded binaries and AI models (fetched by scripts, never committed). Anchored to the
+# repository root: an unanchored "models/" also hid apps/server/src/models/ (source code).
+/bin/
+/models/
 
 # Local app data, logs, env
 .data/

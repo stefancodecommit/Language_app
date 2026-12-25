@@ -3,8 +3,8 @@ dist/
 out/
 build/
 coverage/
-bin/
-models/
+/bin/
+/models/
 package-lock.json
 specs/
 .specify/
