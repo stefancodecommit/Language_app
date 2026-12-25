@@ -28,7 +28,8 @@
     "eval:speech": "tsx tools/eval/speech.ts",
     "content:stats": "tsx tools/content/stats.ts",
     "eval:perf": "tsx tools/eval/perf.ts",
-    "package:linux": "npm run build && npm run package --workspace @langapp/desktop"
+    "package:linux": "npm run build && npm run package --workspace @langapp/desktop",
+    "content:new-chapter": "tsx tools/content/new-chapter.ts"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

@@ -65,7 +65,7 @@ describe('review items', () => {
     const wrongIds = feedback.filter((f) => f.result === 'incorrect').map((f) => f.exerciseId);
     expect(wrongIds.length).toBeGreaterThan(0);
     const items = await ReviewItem.find({ courseId: 'nl-es' }).lean();
-    expect(items.map((i) => i.exerciseId).sort()).toEqual([...wrongIds].sort());
+    expect(items.map((i) => i.itemId).sort()).toEqual([...wrongIds].sort());
     for (const i of items) {
       expect(i.history).toHaveLength(1);
       expect(i.history[0]).toMatchObject({ result: 'incorrect' });
@@ -91,7 +91,10 @@ describe('review items', () => {
     expect(stored!.reviewAccuracy).toBe(100);
 
     // Answered correctly: those items are scheduled again, later than now.
-    const reviewed = await ReviewItem.find({ exerciseId: { $in: review.map((e) => e.id) } }).lean();
+    const reviewed = await ReviewItem.find({
+      kind: 'exercise',
+      itemId: { $in: review.map((e) => e.id) },
+    }).lean();
     for (const r of reviewed) {
       expect(r.history.map((h) => h.result)).toEqual(['incorrect', 'correct']);
       expect(r.fsrs!.due!.getTime()).toBeGreaterThan(clock.now().getTime());
@@ -128,10 +131,10 @@ describe('review items', () => {
     const s = (await app.post('/courses/nl-es/sessions').send({ level: 'A1' })).body as SessionView;
     const w = s.exercises.find((e) => e.skill === 'writing')!;
     await app.post(`/sessions/${s.sessionId}/answers`).send({ exerciseId: w.id, response: 'mal' });
-    expect((await ReviewItem.findOne({ exerciseId: w.id }).lean())!.explained).toBe(false);
+    expect((await ReviewItem.findOne({ itemId: w.id }).lean())!.explained).toBe(false);
     const res = await app.post(`/sessions/${s.sessionId}/attempts/0/explanation`).buffer(true);
     expect(res.status).toBe(200);
-    const item = (await ReviewItem.findOne({ exerciseId: w.id }).lean())!;
+    const item = (await ReviewItem.findOne({ itemId: w.id }).lean())!;
     expect(item.explained).toBe(true);
     expect(item.history.at(-1)).toMatchObject({ result: 'incorrect', explained: true });
   });

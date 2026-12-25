@@ -1,0 +1,41 @@
+{
+  "A1": {
+    "chapters": 10,
+    "wordsPerChapter": 30,
+    "exercisesPerChapter": 40,
+    "minSkillShare": 0.2,
+    "inRelease": true
+  },
+  "A2": {
+    "chapters": 12,
+    "wordsPerChapter": 30,
+    "exercisesPerChapter": 40,
+    "minSkillShare": 0.2
+  },
+  "B1": {
+    "chapters": 14,
+    "wordsPerChapter": 40,
+    "exercisesPerChapter": 40,
+    "minSkillShare": 0.2
+  },
+  "B2": {
+    "chapters": 14,
+    "wordsPerChapter": 40,
+    "exercisesPerChapter": 40,
+    "minSkillShare": 0.2
+  },
+  "C1": {
+    "chapters": 12,
+    "wordsPerChapter": 40,
+    "exercisesPerChapter": 40,
+    "minSkillShare": 0.2,
+    "minSpeakingShare": 0.1
+  },
+  "C2": {
+    "chapters": 10,
+    "wordsPerChapter": 40,
+    "exercisesPerChapter": 40,
+    "minSkillShare": 0.2,
+    "minSpeakingShare": 0.1
+  }
+}

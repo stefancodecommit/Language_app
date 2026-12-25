@@ -1,7 +1,7 @@
 /**
- * npm run content:validate [contentDir] — checks every course folder against
- * contracts/content-format.md (rules 1–7) and prints problems in the rule-7 format.
- * Exit code 0 when there are no errors, 1 otherwise.
+ * npm run content:validate [contentDir] — checks every course folder against the content format
+ * (001 rules 1–7, 002 rules 8–15, concept chapters included) and prints problems in the rule-7
+ * format. Warnings are printed but do not fail. Exit code 0 when there are no errors, 1 otherwise.
  */
 import { existsSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -25,16 +25,26 @@ export function runValidate(
     return 1;
   }
   let errors = 0;
+  let warnings = 0;
   for (const folder of folders) {
-    const { course, issues } = validateCourseFolder(contentDir, folder);
-    for (const issue of issues) log.err(formatIssue(issue));
-    errors += issues.length;
-    if (course)
+    const r = validateCourseFolder(contentDir, folder, { includeConcept: true });
+    for (const issue of [...r.issues, ...r.chapterIssues]) log.err(formatIssue(issue));
+    for (const w of r.warnings) log.out(`warning: ${formatIssue(w)}`);
+    errors += r.issues.length + r.chapterIssues.length;
+    warnings += r.warnings.length;
+    const course = r.course;
+    if (course) {
+      const chapters = course.chapters.length
+        ? `${course.chapters.length} chapter${course.chapters.length === 1 ? '' : 's'} (${course.chapterLevels.join(' ')}), `
+        : '';
       log.out(
-        `${folder}: ${course.exercises.length} exercises, levels ${course.manifest.levels.join(' ')}`,
+        `${folder}: ${chapters}${course.exercises.length} exercises, levels ${course.levels.join(' ')}`,
       );
+    }
   }
-  log.out(`${errors} error${errors === 1 ? '' : 's'}`);
+  log.out(
+    `${errors} error${errors === 1 ? '' : 's'}${warnings ? `, ${warnings} warning${warnings === 1 ? '' : 's'}` : ''}`,
+  );
   return errors === 0 ? 0 : 1;
 }
 

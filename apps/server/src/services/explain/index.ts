@@ -52,7 +52,7 @@ export function createExplanationService(deps: {
         throw invalid('Uitleg is er alleen voor foute of bijna goede antwoorden.');
       }
       const markRead = () =>
-        deps.review?.markExplained({ courseId: session.courseId, exerciseId: attempt.exerciseId });
+        deps.review?.markExplained({ courseId: session.courseId, itemId: attempt.exerciseId });
       if (attempt.explanation?.text) {
         await markRead();
         return { kind: 'stored', text: attempt.explanation.text };

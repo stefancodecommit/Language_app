@@ -25,6 +25,7 @@ export function launchApp(
       // The test window ignores real mouse and keyboard input, so clicks on the desktop cannot
       // interfere with a test (or press "Downloaden starten" for real).
       LANGAPP_TEST_WINDOW: '1',
+      LANGAPP_INCLUDE_CONCEPT: '1',
       ...extraEnv,
     },
   });

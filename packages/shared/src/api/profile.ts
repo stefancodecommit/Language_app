@@ -69,6 +69,8 @@ export type ModelStatus = z.infer<typeof ModelStatus>;
 
 export const SystemStatus = z.object({
   contentErrors: z.array(z.string()),
+  /** Content warnings (002 rule 13), e.g. unknown words; never block a course. */
+  contentWarnings: z.array(z.string()).default([]),
   features: Features,
   models: z.array(ModelStatus),
 });

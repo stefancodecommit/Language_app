@@ -12,8 +12,9 @@ test('a broken level file hides only that course, with a clear error', async ({ 
   const content = mkdtempSync(join(tmpdir(), 'langapp-content-'));
   cpSync('content/nl-es', join(content, 'nl-es'), { recursive: true });
   cpSync('apps/server/tests/fixtures/content/nl-fr', join(content, 'nl-fr'), { recursive: true });
-  // Remove the answers of the first A1 exercise.
-  const file = join(content, 'nl-es', 'A1.json');
+  // Remove the answers of the first B1 exercise.
+  // A level that still uses a format-1 level file (A1 has chapters since 002).
+  const file = join(content, 'nl-es', 'B1.json');
   const level = JSON.parse(readFileSync(file, 'utf8')) as { exercises: Record<string, unknown>[] };
   const brokenId = level.exercises[0]!.id as string;
   delete level.exercises[0]!.answers;
@@ -33,7 +34,7 @@ test('a broken level file hides only that course, with a clear error', async ({ 
     });
     expect(status.contentErrors).toHaveLength(1);
     expect(status.contentErrors[0]).toMatch(
-      new RegExp(`^nl-es/A1\\.json › ${brokenId.replace(/\./g, '\\.')} › answers: `),
+      new RegExp(`^nl-es/B1\\.json › ${brokenId.replace(/\./g, '\\.')} › answers: `),
     );
 
     // Only the valid course is offered, and it works.

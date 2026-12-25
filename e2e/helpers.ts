@@ -1,5 +1,5 @@
 /** Shared end-to-end helpers: the real Spanish content, and answering an item right or wrong. */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { LEVELS } from '@langapp/shared';
 import { expect } from './fixtures/app.js';
@@ -13,12 +13,22 @@ export type Item = {
   choices?: string[];
 };
 
+/** Every exercise in the content: format-1 level files and format-2 chapter files (002). */
 export const ITEMS = new Map<string, Item>(
-  LEVELS.flatMap((level) =>
-    (
-      JSON.parse(readFileSync(`content/nl-es/${level}.json`, 'utf8')) as { exercises: Item[] }
-    ).exercises.map((e) => [e.id, e] as const),
-  ),
+  LEVELS.flatMap((level) => {
+    const files: string[] = [];
+    if (existsSync(`content/nl-es/${level}.json`)) files.push(`content/nl-es/${level}.json`);
+    if (existsSync(`content/nl-es/${level}`)) {
+      for (const f of readdirSync(`content/nl-es/${level}`).filter((n) => n.endsWith('.json'))) {
+        files.push(`content/nl-es/${level}/${f}`);
+      }
+    }
+    return files.flatMap((file) =>
+      (JSON.parse(readFileSync(file, 'utf8')) as { exercises: Item[] }).exercises.map(
+        (e) => [e.id, e] as const,
+      ),
+    );
+  }),
 );
 
 export async function skipSetup(page: Page) {

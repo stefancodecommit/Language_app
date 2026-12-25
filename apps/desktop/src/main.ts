@@ -28,6 +28,10 @@ if (process.env.LANGAPP_DATA_DIR) {
 // End-to-end runs: the window ignores real mouse and keyboard input, so clicks on the desktop
 // cannot interfere with a test (Playwright drives the page directly).
 const testWindow = !app.isPackaged && process.env.LANGAPP_TEST_WINDOW === '1';
+// Development builds include concept (not yet reviewed) chapters; installed apps never do (002 C5).
+if (!app.isPackaged && process.env.LANGAPP_INCLUDE_CONCEPT === undefined) {
+  process.env.LANGAPP_INCLUDE_CONCEPT = '1';
+}
 // Test-only switches never reach the server of an installed app.
 if (app.isPackaged) {
   for (const name of [
@@ -36,6 +40,7 @@ if (app.isPackaged) {
     'LANGAPP_CLOCK_OFFSET_MS',
     'LANGAPP_E2E_BLOCK_NETWORK',
     'LANGAPP_MODELS_CONFIG',
+    'LANGAPP_INCLUDE_CONCEPT',
   ]) {
     delete process.env[name];
   }

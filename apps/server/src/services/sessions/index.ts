@@ -171,7 +171,14 @@ export function createSessionService(deps: SessionServiceDeps) {
       s.speechTries.filter((t) => t.exerciseId !== e._id),
     );
     await s.save();
-    await deps.review?.record({ courseId: s.courseId, exerciseId: e._id, result, at: now() });
+    await deps.review?.record({
+      courseId: s.courseId,
+      kind: 'exercise',
+      itemId: e._id,
+      chapterId: (e as { chapterId?: string | null }).chapterId ?? null,
+      result,
+      at: now(),
+    });
     const { explanations } = await learnerFeatures();
     return feedbackFor(s.attempts[s.attempts.length - 1]!, e, explanations);
   }

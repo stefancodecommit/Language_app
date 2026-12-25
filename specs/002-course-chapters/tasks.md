@@ -33,9 +33,9 @@ on its own. Writing the Spanish A1 content is its own phase (Phase 8), after the
 
 **Purpose**: Content files and scripts the rest of the feature uses
 
-- [ ] T001 Create `content/nl-es/targets.json` with the spec's FR-021 targets for all six levels (data-model.md Course.targets) and `content/nl-es/lexicon.json` with the basic Spanish word list (articles, pronouns, prepositions, numbers 0–100, common forms of ser/estar/tener/ir/haber) per C3
-- [ ] T002 [P] Add the npm scripts `content:new-chapter` and update `content:stats` to read `targets.json` in the root `package.json`; create the folder `content/nl-es/A1/`
-- [ ] T003 [P] Add `LANGAPP_INCLUDE_CONCEPT=1` to the development launch (`apps/desktop/src/main.ts` when not packaged, and the e2e fixture `e2e/fixtures/app.ts`) per C5; add it to the list of switches removed in an installed app
+- [X] T001 Create `content/nl-es/targets.json` with the spec's FR-021 targets for all six levels (data-model.md Course.targets) and `content/nl-es/lexicon.json` with the basic Spanish word list (articles, pronouns, prepositions, numbers 0–100, common forms of ser/estar/tener/ir/haber) per C3
+- [X] T002 [P] Add the npm scripts `content:new-chapter` and update `content:stats` to read `targets.json` in the root `package.json`; create the folder `content/nl-es/A1/`
+- [X] T003 [P] Add `LANGAPP_INCLUDE_CONCEPT=1` to the development launch (`apps/desktop/src/main.ts` when not packaged, and the e2e fixture `e2e/fixtures/app.ts`) per C5; add it to the list of switches removed in an installed app
 
 ---
 

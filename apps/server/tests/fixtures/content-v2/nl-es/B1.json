@@ -1,0 +1,32 @@
+{
+  "formatVersion": 1,
+  "courseId": "nl-es",
+  "level": "B1",
+  "exercises": [
+    {
+      "id": "nl-es.B1.w.0001",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik ben student."
+      },
+      "answers": ["Soy estudiante."],
+      "acceptAlso": ["Yo soy estudiante."],
+      "grammarTags": ["ser"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.B1.l.0001",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Hoe laat is het?",
+      "prompt": {
+        "audio": "audio/B1/nl-es.B1.l.0001.ogg"
+      },
+      "transcript": "Son las tres y media.",
+      "choices": ["3:30", "3:15", "2:30"],
+      "answers": ["3:30"]
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "formatVersion": 2,
+  "id": "nl-es.A1.familie",
+  "courseId": "nl-es",
+  "level": "A1",
+  "number": 2,
+  "title": "Familie",
+  "goal": "Je kunt praten over familie.",
+  "cefr": "A1 Gesprekken: eenvoudige vragen stellen en beantwoorden",
+  "curriculum": ["PCIC A1 Gramática 1.1"],
+  "review": {
+    "status": "reviewed",
+    "aiDrafted": true,
+    "reviewer": "AB",
+    "date": "2026-12-20"
+  },
+  "sources": [
+    {
+      "id": "t1",
+      "name": "Tatoeba",
+      "url": "https://tatoeba.org/nl/sentences/show/1",
+      "licence": "CC-BY-2.0-FR"
+    }
+  ],
+  "lesson": {
+    "grammar": {
+      "title": "Het werkwoord ser",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Met {{ser}} zeg je wie je bent."
+        },
+        {
+          "type": "table",
+          "head": ["Nederlands", "Spaans"],
+          "rows": [
+            ["ik ben", "{{soy}}"],
+            ["jij bent", "{{eres}}"]
+          ]
+        },
+        {
+          "type": "example",
+          "target": "Mi padre es profesor.",
+          "translation": "Mijn vader is leraar.",
+          "audio": "audio/A1/familie/g01.ogg"
+        },
+        {
+          "type": "list",
+          "items": ["{{soy}} = ik ben", "{{es}} = hij/zij is"]
+        },
+        {
+          "type": "tip",
+          "text": "Het onderwerp laat je vaak weg."
+        }
+      ]
+    },
+    "vocabulary": [
+      {
+        "id": "nl-es.A1.familie.v.001",
+        "term": "la madre",
+        "partOfSpeech": "noun",
+        "meaning": "de moeder",
+        "forms": ["madre", "madres"],
+        "audio": "audio/A1/familie/v001.ogg",
+        "example": {
+          "text": "Es mi madre.",
+          "translation": "Dat is mijn moeder.",
+          "audio": "audio/A1/familie/v001-ex.ogg"
+        },
+        "gender": "f"
+      },
+      {
+        "id": "nl-es.A1.familie.v.002",
+        "term": "el padre",
+        "partOfSpeech": "noun",
+        "meaning": "de vader",
+        "forms": ["padre", "padres"],
+        "audio": "audio/A1/familie/v002.ogg",
+        "example": {
+          "text": "Mi padre es profesor.",
+          "translation": "Mijn vader is leraar.",
+          "audio": "audio/A1/familie/v002-ex.ogg"
+        },
+        "gender": "m"
+      },
+      {
+        "id": "nl-es.A1.familie.v.003",
+        "term": "el profesor",
+        "partOfSpeech": "noun",
+        "meaning": "de leraar",
+        "forms": ["profesor", "profesora"],
+        "audio": "audio/A1/familie/v003.ogg",
+        "example": {
+          "text": "Mi madre es profesora.",
+          "translation": "Mijn moeder is lerares.",
+          "audio": "audio/A1/familie/v003-ex.ogg"
+        },
+        "gender": "m"
+      }
+    ],
+    "text": {
+      "kind": "dialogue",
+      "title": "Hola",
+      "audio": "audio/A1/familie/text.ogg",
+      "lines": [
+        {
+          "speaker": "Ana",
+          "text": "Es mi madre.",
+          "translation": "Dat is mijn moeder."
+        },
+        {
+          "speaker": "Luis",
+          "text": "Mi padre es profesor.",
+          "translation": "Mijn vader is leraar.",
+          "sourceId": "t1"
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "nl-es.A1.familie.r.001",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees en kies.",
+      "prompt": {
+        "passage": "Es mi madre.",
+        "text": "Wat betekent dit?"
+      },
+      "choices": ["Dat is mijn moeder.", "Iets anders."],
+      "answers": ["Dat is mijn moeder."],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.familie.w.001",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Mijn vader is leraar."
+      },
+      "answers": ["Mi padre es profesor."],
+      "grammarTags": ["ser"]
+    },
+    {
+      "id": "nl-es.A1.familie.l.001",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/familie/l001.ogg"
+      },
+      "transcript": "Es mi madre.",
+      "answers": ["Es mi madre."]
+    },
+    {
+      "id": "nl-es.A1.familie.s.001",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Mijn vader is leraar.",
+      "prompt": {
+        "text": "Mijn vader is leraar.",
+        "audio": "audio/A1/familie/s001.ogg"
+      },
+      "transcript": "Mi padre es profesor.",
+      "answers": ["Mi padre es profesor."]
+    }
+  ]
+}

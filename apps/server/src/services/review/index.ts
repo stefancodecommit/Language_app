@@ -39,12 +39,15 @@ export function createReviewService(deps: { now?: () => Date } = {}) {
   /** Due items for a course, most overdue first. */
   const dueProvider: ReviewProvider = async ({ courseId, limit }) => {
     if (limit <= 0) return [];
-    const due = await ReviewItem.find({ courseId, 'fsrs.due': { $lte: now() } }, { exerciseId: 1 })
+    const due = await ReviewItem.find(
+      { courseId, kind: 'exercise', 'fsrs.due': { $lte: now() } },
+      { itemId: 1 },
+    )
       .sort({ 'fsrs.due': 1 })
       // More than needed: the session drops items above the chosen level.
       .limit(limit * 4)
       .lean();
-    return due.map((d) => d.exerciseId);
+    return due.map((d) => d.itemId);
   };
 
   return {
@@ -53,14 +56,18 @@ export function createReviewService(deps: { now?: () => Date } = {}) {
     /** Updates (or creates) the review item after a scored answer. */
     async record(input: {
       courseId: string;
-      exerciseId: string;
+      kind?: 'exercise' | 'vocabulary';
+      itemId: string;
+      chapterId?: string | null;
       result: Result;
       at?: Date;
     }): Promise<void> {
       const at = input.at ?? now();
+      const kind = input.kind ?? 'exercise';
       const item = await ReviewItem.findOne({
         courseId: input.courseId,
-        exerciseId: input.exerciseId,
+        kind,
+        itemId: input.itemId,
       });
       const next = scheduleReview(item ? toCard(item) : null, input.result, at);
       if (!next) return;
@@ -68,7 +75,9 @@ export function createReviewService(deps: { now?: () => Date } = {}) {
         try {
           await ReviewItem.create({
             courseId: input.courseId,
-            exerciseId: input.exerciseId,
+            kind,
+            itemId: input.itemId,
+            chapterId: input.chapterId ?? null,
             fsrs: fromCard(next),
             history: [{ at, result: input.result }],
           });
@@ -87,8 +96,8 @@ export function createReviewService(deps: { now?: () => Date } = {}) {
     },
 
     /** The learner read an explanation for the latest mistake on this exercise. */
-    async markExplained(input: { courseId: string; exerciseId: string }) {
-      const item = await ReviewItem.findOne(input);
+    async markExplained(input: { courseId: string; itemId: string }) {
+      const item = await ReviewItem.findOne({ ...input, kind: 'exercise' });
       const last = item?.history.at(-1);
       if (!item || !last || last.result === 'correct') return;
       last.explained = true;

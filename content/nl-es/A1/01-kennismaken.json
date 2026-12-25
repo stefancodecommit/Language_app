@@ -1,0 +1,622 @@
+{
+  "formatVersion": 2,
+  "id": "nl-es.A1.kennismaken",
+  "courseId": "nl-es",
+  "level": "A1",
+  "number": 1,
+  "title": "Kennismaken",
+  "goal": "Je kunt groeten, jezelf voorstellen en zeggen waar je vandaan komt en wat je doet.",
+  "cefr": "A1 Gesprekken: zichzelf en anderen voorstellen, groeten en afscheid nemen",
+  "curriculum": [
+    "PCIC A1 Funciones 1.1 (saludar)",
+    "PCIC A1 Funciones 1.2 (presentarse)",
+    "PCIC A1 Gramática 9.1 (presente de indicativo: ser)",
+    "PCIC A1 Nociones específicas 1.1 (identidad personal)"
+  ],
+  "review": {
+    "status": "concept",
+    "aiDrafted": true
+  },
+  "sources": [],
+  "lesson": {
+    "grammar": {
+      "title": "Jezelf voorstellen: ser en llamarse",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Om jezelf voor te stellen zeg je {{me llamo}} (ik heet) of {{soy}} (ik ben). Het werkwoord {{ser}} (zijn) gebruik je ook voor je nationaliteit en je beroep."
+        },
+        {
+          "type": "table",
+          "head": ["", "ser (zijn)", "llamarse (heten)"],
+          "rows": [
+            ["ik", "{{soy}}", "{{me llamo}}"],
+            ["jij", "{{eres}}", "{{te llamas}}"],
+            ["hij, zij, u", "{{es}}", "{{se llama}}"]
+          ]
+        },
+        {
+          "type": "example",
+          "target": "Me llamo Ana. Soy estudiante.",
+          "translation": "Ik heet Ana. Ik ben student.",
+          "audio": "audio/A1/kennismaken/g01.ogg"
+        },
+        {
+          "type": "p",
+          "text": "Het onderwerp ({{yo}}, {{tú}}, {{él}}, {{ella}}) laat je meestal weg: de vorm van het werkwoord laat al zien over wie het gaat."
+        },
+        {
+          "type": "example",
+          "target": "¿Eres española? No, soy holandesa.",
+          "translation": "Ben jij Spaans? Nee, ik ben Nederlands.",
+          "audio": "audio/A1/kennismaken/g02.ogg"
+        },
+        {
+          "type": "tip",
+          "text": "Bij een beroep gebruik je geen lidwoord: {{Soy profesora}} betekent \"ik ben lerares\"."
+        },
+        {
+          "type": "list",
+          "items": [
+            "{{¿Cómo te llamas?}}: hoe heet je?",
+            "{{¿De dónde eres?}}: waar kom je vandaan?",
+            "{{Encantado}} (man) of {{Encantada}} (vrouw): aangenaam"
+          ]
+        }
+      ]
+    },
+    "vocabulary": [
+      {
+        "id": "nl-es.A1.kennismaken.v.001",
+        "term": "hola",
+        "partOfSpeech": "phrase",
+        "meaning": "hallo",
+        "forms": ["hola"],
+        "audio": "audio/A1/kennismaken/v001.ogg",
+        "example": {
+          "text": "Hola, me llamo Ana.",
+          "translation": "Hallo, ik heet Ana.",
+          "audio": "audio/A1/kennismaken/v001-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.kennismaken.v.002",
+        "term": "buenos días",
+        "partOfSpeech": "phrase",
+        "meaning": "goedemorgen",
+        "forms": ["buenos", "días"],
+        "audio": "audio/A1/kennismaken/v002.ogg",
+        "example": {
+          "text": "Buenos días, señor García.",
+          "translation": "Goedemorgen, meneer García.",
+          "audio": "audio/A1/kennismaken/v002-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.kennismaken.v.003",
+        "term": "buenas tardes",
+        "partOfSpeech": "phrase",
+        "meaning": "goedemiddag",
+        "forms": ["buenas", "tardes"],
+        "audio": "audio/A1/kennismaken/v003.ogg",
+        "example": {
+          "text": "Buenas tardes, ¿qué tal?",
+          "translation": "Goedemiddag, hoe gaat het?",
+          "audio": "audio/A1/kennismaken/v003-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.kennismaken.v.004",
+        "term": "¿qué tal?",
+        "partOfSpeech": "phrase",
+        "meaning": "hoe gaat het?",
+        "forms": ["tal"],
+        "audio": "audio/A1/kennismaken/v004.ogg",
+        "example": {
+          "text": "Hola, Pablo. ¿Qué tal?",
+          "translation": "Hoi Pablo. Hoe gaat het?",
+          "audio": "audio/A1/kennismaken/v004-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.kennismaken.v.005",
+        "term": "bien",
+        "partOfSpeech": "adverb",
+        "meaning": "goed",
+        "forms": ["bien"],
+        "audio": "audio/A1/kennismaken/v005.ogg",
+        "example": {
+          "text": "Estoy bien, gracias.",
+          "translation": "Het gaat goed met me, dank je.",
+          "audio": "audio/A1/kennismaken/v005-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.kennismaken.v.006",
+        "term": "llamarse",
+        "partOfSpeech": "verb",
+        "meaning": "heten",
+        "forms": ["llamarse", "llamo", "llamas", "llama", "llamamos", "llamáis", "llaman"],
+        "audio": "audio/A1/kennismaken/v006.ogg",
+        "example": {
+          "text": "¿Cómo te llamas?",
+          "translation": "Hoe heet je?",
+          "audio": "audio/A1/kennismaken/v006-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.kennismaken.v.007",
+        "term": "el nombre",
+        "partOfSpeech": "noun",
+        "meaning": "de naam",
+        "forms": ["nombre", "nombres"],
+        "audio": "audio/A1/kennismaken/v007.ogg",
+        "example": {
+          "text": "Mi nombre es Lucía.",
+          "translation": "Mijn naam is Lucía.",
+          "audio": "audio/A1/kennismaken/v007-ex.ogg"
+        },
+        "gender": "m"
+      },
+      {
+        "id": "nl-es.A1.kennismaken.v.008",
+        "term": "holandés",
+        "partOfSpeech": "adjective",
+        "meaning": "Nederlands (nationaliteit)",
+        "forms": ["holandés", "holandesa", "holandeses", "holandesas"],
+        "audio": "audio/A1/kennismaken/v008.ogg",
+        "example": {
+          "text": "Soy holandesa.",
+          "translation": "Ik ben Nederlands.",
+          "audio": "audio/A1/kennismaken/v008-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.kennismaken.v.009",
+        "term": "español",
+        "partOfSpeech": "adjective",
+        "meaning": "Spaans (nationaliteit)",
+        "forms": ["español", "española", "españoles", "españolas"],
+        "audio": "audio/A1/kennismaken/v009.ogg",
+        "example": {
+          "text": "Carlos es español.",
+          "translation": "Carlos is Spaans.",
+          "audio": "audio/A1/kennismaken/v009-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.kennismaken.v.010",
+        "term": "el profesor",
+        "partOfSpeech": "noun",
+        "meaning": "de leraar",
+        "forms": ["profesor", "profesora", "profesores", "profesoras"],
+        "audio": "audio/A1/kennismaken/v010.ogg",
+        "example": {
+          "text": "Ella es profesora.",
+          "translation": "Zij is lerares.",
+          "audio": "audio/A1/kennismaken/v010-ex.ogg"
+        },
+        "gender": "m"
+      },
+      {
+        "id": "nl-es.A1.kennismaken.v.011",
+        "term": "el estudiante",
+        "partOfSpeech": "noun",
+        "meaning": "de student",
+        "forms": ["estudiante", "estudiantes"],
+        "audio": "audio/A1/kennismaken/v011.ogg",
+        "example": {
+          "text": "Soy estudiante.",
+          "translation": "Ik ben student.",
+          "audio": "audio/A1/kennismaken/v011-ex.ogg"
+        },
+        "gender": "mf"
+      },
+      {
+        "id": "nl-es.A1.kennismaken.v.012",
+        "term": "encantado",
+        "partOfSpeech": "adjective",
+        "meaning": "aangenaam",
+        "forms": ["encantado", "encantada"],
+        "audio": "audio/A1/kennismaken/v012.ogg",
+        "example": {
+          "text": "Encantada, Pablo.",
+          "translation": "Aangenaam, Pablo.",
+          "audio": "audio/A1/kennismaken/v012-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.kennismaken.v.013",
+        "term": "el señor",
+        "partOfSpeech": "noun",
+        "meaning": "de meneer",
+        "forms": ["señor", "señores"],
+        "audio": "audio/A1/kennismaken/v013.ogg",
+        "example": {
+          "text": "Buenos días, señor López.",
+          "translation": "Goedemorgen, meneer López.",
+          "audio": "audio/A1/kennismaken/v013-ex.ogg"
+        },
+        "gender": "m"
+      },
+      {
+        "id": "nl-es.A1.kennismaken.v.014",
+        "term": "la señora",
+        "partOfSpeech": "noun",
+        "meaning": "de mevrouw",
+        "forms": ["señora", "señoras"],
+        "audio": "audio/A1/kennismaken/v014.ogg",
+        "example": {
+          "text": "Buenas tardes, señora Ruiz.",
+          "translation": "Goedemiddag, mevrouw Ruiz.",
+          "audio": "audio/A1/kennismaken/v014-ex.ogg"
+        },
+        "gender": "f"
+      },
+      {
+        "id": "nl-es.A1.kennismaken.v.015",
+        "term": "vivir",
+        "partOfSpeech": "verb",
+        "meaning": "wonen",
+        "forms": ["vivir", "vivo", "vives", "vive", "vivimos", "vivís", "viven"],
+        "audio": "audio/A1/kennismaken/v015.ogg",
+        "example": {
+          "text": "Vivo en Ámsterdam.",
+          "translation": "Ik woon in Amsterdam.",
+          "audio": "audio/A1/kennismaken/v015-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.kennismaken.v.016",
+        "term": "hasta luego",
+        "partOfSpeech": "phrase",
+        "meaning": "tot ziens",
+        "forms": ["hasta", "luego"],
+        "audio": "audio/A1/kennismaken/v016.ogg",
+        "example": {
+          "text": "Adiós, ¡hasta luego!",
+          "translation": "Dag, tot ziens!",
+          "audio": "audio/A1/kennismaken/v016-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.kennismaken.v.017",
+        "term": "¿de dónde eres?",
+        "partOfSpeech": "phrase",
+        "meaning": "waar kom je vandaan?",
+        "forms": ["dónde"],
+        "audio": "audio/A1/kennismaken/v017.ogg",
+        "example": {
+          "text": "¿De dónde eres, Pieter?",
+          "translation": "Waar kom je vandaan, Pieter?",
+          "audio": "audio/A1/kennismaken/v017-ex.ogg"
+        }
+      }
+    ],
+    "text": {
+      "kind": "dialogue",
+      "title": "En la clase",
+      "audio": "audio/A1/kennismaken/text.ogg",
+      "lines": [
+        {
+          "speaker": "Lucía",
+          "text": "Hola, buenos días. Me llamo Lucía. ¿Cómo te llamas?",
+          "translation": "Hallo, goedemorgen. Ik heet Lucía. Hoe heet jij?"
+        },
+        {
+          "speaker": "Pieter",
+          "text": "Hola, Lucía. Me llamo Pieter. Encantado.",
+          "translation": "Hoi Lucía. Ik heet Pieter. Aangenaam."
+        },
+        {
+          "speaker": "Lucía",
+          "text": "Encantada. ¿De dónde eres?",
+          "translation": "Aangenaam. Waar kom je vandaan?"
+        },
+        {
+          "speaker": "Pieter",
+          "text": "Soy holandés. Vivo en Ámsterdam. ¿Y tú?",
+          "translation": "Ik ben Nederlands. Ik woon in Amsterdam. En jij?"
+        },
+        {
+          "speaker": "Lucía",
+          "text": "Soy española, de Madrid. Soy profesora de español.",
+          "translation": "Ik ben Spaans, uit Madrid. Ik ben lerares Spaans."
+        },
+        {
+          "speaker": "Pieter",
+          "text": "¡Qué bien! Yo soy estudiante.",
+          "translation": "Wat leuk! Ik ben student."
+        },
+        {
+          "speaker": "Lucía",
+          "text": "Hasta luego, Pieter.",
+          "translation": "Tot ziens, Pieter."
+        },
+        {
+          "speaker": "Pieter",
+          "text": "¡Adiós, Lucía!",
+          "translation": "Dag, Lucía!"
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "nl-es.A1.kennismaken.r.001",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Me llamo Carlos. Soy español y vivo en Madrid. Soy profesor.",
+        "text": "Waar woont Carlos?"
+      },
+      "choices": ["in Madrid", "in Amsterdam", "in Sevilla"],
+      "answers": ["in Madrid"],
+      "grammarTags": ["vivir"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.kennismaken.r.002",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Me llamo Carlos. Soy español y vivo en Madrid. Soy profesor.",
+        "text": "Wat is Carlos van beroep?"
+      },
+      "choices": ["leraar", "student", "arts"],
+      "answers": ["leraar"],
+      "grammarTags": ["ser"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.kennismaken.r.003",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Hola, soy Marta. Soy holandesa, pero vivo en España.",
+        "text": "Welke nationaliteit heeft Marta?"
+      },
+      "choices": ["Nederlands", "Spaans", "Duits"],
+      "answers": ["Nederlands"],
+      "grammarTags": ["ser", "nationalities"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.kennismaken.r.004",
+      "skill": "reading",
+      "type": "text-answer",
+      "instruction": "Lees het gesprek en beantwoord de vraag.",
+      "prompt": {
+        "passage": "¿Cómo te llamas? Me llamo Ana.",
+        "text": "Hoe heet het meisje? Antwoord met één woord."
+      },
+      "answers": ["Ana"],
+      "grammarTags": ["llamarse"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.kennismaken.r.005",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de zin en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Buenas tardes, señora Ruiz. ¿Qué tal?",
+        "text": "Wanneer zeg je dit?"
+      },
+      "choices": ["in de middag", "in de ochtend", "in de nacht"],
+      "answers": ["in de middag"],
+      "grammarTags": ["greetings"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.kennismaken.w.001",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik heet Ana."
+      },
+      "answers": ["Me llamo Ana."],
+      "acceptAlso": ["Yo me llamo Ana.", "Mi nombre es Ana."],
+      "grammarTags": ["llamarse"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.kennismaken.w.002",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik ben student."
+      },
+      "answers": ["Soy estudiante."],
+      "acceptAlso": ["Yo soy estudiante."],
+      "grammarTags": ["ser"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.kennismaken.w.003",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul de juiste vorm van ser in.",
+      "prompt": {
+        "text": "Tú ___ holandés."
+      },
+      "answers": ["eres"],
+      "grammarTags": ["ser"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.kennismaken.w.004",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Hoe heet je?"
+      },
+      "answers": ["¿Cómo te llamas?"],
+      "acceptAlso": ["¿Cuál es tu nombre?"],
+      "grammarTags": ["llamarse", "questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.kennismaken.w.005",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik woon in Amsterdam."
+      },
+      "answers": ["Vivo en Ámsterdam."],
+      "acceptAlso": ["Yo vivo en Ámsterdam.", "Vivo en Amsterdam.", "Yo vivo en Amsterdam."],
+      "grammarTags": ["vivir"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.kennismaken.l.001",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Hoe heet de vrouw?",
+      "prompt": {
+        "audio": "audio/A1/kennismaken/l001.ogg"
+      },
+      "transcript": "Hola, me llamo Lucía.",
+      "choices": ["Lucía", "Laura", "Lola"],
+      "answers": ["Lucía"],
+      "grammarTags": ["llamarse"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.kennismaken.l.002",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/kennismaken/l002.ogg"
+      },
+      "transcript": "Soy estudiante.",
+      "answers": ["Soy estudiante."],
+      "grammarTags": ["ser"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.kennismaken.l.003",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Waar komt de man vandaan?",
+      "prompt": {
+        "audio": "audio/A1/kennismaken/l003.ogg"
+      },
+      "transcript": "Soy holandés, de Utrecht.",
+      "choices": ["uit Nederland", "uit Spanje", "uit Mexico"],
+      "answers": ["uit Nederland"],
+      "grammarTags": ["nationalities"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.kennismaken.l.004",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/kennismaken/l004.ogg"
+      },
+      "transcript": "Buenas tardes, señora López.",
+      "answers": ["Buenas tardes, señora López."],
+      "grammarTags": ["greetings"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.kennismaken.l.005",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat zegt de persoon?",
+      "prompt": {
+        "audio": "audio/A1/kennismaken/l005.ogg"
+      },
+      "transcript": "Hasta luego.",
+      "choices": ["tot ziens", "goedemorgen", "dank je wel"],
+      "answers": ["tot ziens"],
+      "grammarTags": ["greetings"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.kennismaken.s.001",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Goedemorgen!",
+      "prompt": {
+        "text": "Goedemorgen!",
+        "audio": "audio/A1/kennismaken/s001.ogg"
+      },
+      "transcript": "¡Buenos días!",
+      "answers": ["¡Buenos días!"],
+      "acceptAlso": [],
+      "grammarTags": ["greetings"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.kennismaken.s.002",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik heet Pablo.",
+      "prompt": {
+        "text": "Ik heet Pablo.",
+        "audio": "audio/A1/kennismaken/s002.ogg"
+      },
+      "transcript": "Me llamo Pablo.",
+      "answers": ["Me llamo Pablo."],
+      "acceptAlso": ["Mi nombre es Pablo."],
+      "grammarTags": ["llamarse"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.kennismaken.s.003",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik ben Nederlands. (Je bent een man.)",
+      "prompt": {
+        "text": "Ik ben Nederlands. (Je bent een man.)",
+        "audio": "audio/A1/kennismaken/s003.ogg"
+      },
+      "transcript": "Soy holandés.",
+      "answers": ["Soy holandés."],
+      "acceptAlso": [],
+      "grammarTags": ["ser", "nationalities"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.kennismaken.s.004",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Aangenaam. (Je bent een vrouw.)",
+      "prompt": {
+        "text": "Aangenaam. (Je bent een vrouw.)",
+        "audio": "audio/A1/kennismaken/s004.ogg"
+      },
+      "transcript": "Encantada.",
+      "answers": ["Encantada."],
+      "acceptAlso": [],
+      "grammarTags": ["greetings"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.kennismaken.s.005",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Hoe gaat het?",
+      "prompt": {
+        "text": "Hoe gaat het?",
+        "audio": "audio/A1/kennismaken/s005.ogg"
+      },
+      "transcript": "¿Qué tal?",
+      "answers": ["¿Qué tal?"],
+      "acceptAlso": ["¿Cómo estás?"],
+      "grammarTags": ["greetings"],
+      "placement": false
+    }
+  ]
+}

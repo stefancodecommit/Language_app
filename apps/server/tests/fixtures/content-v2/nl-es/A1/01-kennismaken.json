@@ -1,0 +1,165 @@
+{
+  "formatVersion": 2,
+  "id": "nl-es.A1.kennismaken",
+  "courseId": "nl-es",
+  "level": "A1",
+  "number": 1,
+  "title": "Kennismaken",
+  "goal": "Je kunt praten over kennismaken.",
+  "cefr": "A1 Gesprekken: eenvoudige vragen stellen en beantwoorden",
+  "curriculum": ["PCIC A1 Gramática 1.1"],
+  "review": {
+    "status": "concept",
+    "aiDrafted": true
+  },
+  "sources": [
+    {
+      "id": "t1",
+      "name": "Tatoeba",
+      "url": "https://tatoeba.org/nl/sentences/show/1",
+      "licence": "CC-BY-2.0-FR"
+    }
+  ],
+  "lesson": {
+    "grammar": {
+      "title": "Het werkwoord ser",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Met {{ser}} zeg je wie je bent."
+        },
+        {
+          "type": "table",
+          "head": ["Nederlands", "Spaans"],
+          "rows": [
+            ["ik ben", "{{soy}}"],
+            ["jij bent", "{{eres}}"]
+          ]
+        },
+        {
+          "type": "example",
+          "target": "Soy estudiante.",
+          "translation": "Ik ben student.",
+          "audio": "audio/A1/kennismaken/g01.ogg"
+        },
+        {
+          "type": "list",
+          "items": ["{{soy}} = ik ben", "{{es}} = hij/zij is"]
+        },
+        {
+          "type": "tip",
+          "text": "Het onderwerp laat je vaak weg."
+        }
+      ]
+    },
+    "vocabulary": [
+      {
+        "id": "nl-es.A1.kennismaken.v.001",
+        "term": "hola",
+        "partOfSpeech": "phrase",
+        "meaning": "hallo",
+        "forms": ["hola"],
+        "audio": "audio/A1/kennismaken/v001.ogg",
+        "example": {
+          "text": "Hola, soy Ana.",
+          "translation": "Hallo, ik ben Ana.",
+          "audio": "audio/A1/kennismaken/v001-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.kennismaken.v.002",
+        "term": "el estudiante",
+        "partOfSpeech": "noun",
+        "meaning": "de student",
+        "forms": ["estudiante", "estudiantes"],
+        "audio": "audio/A1/kennismaken/v002.ogg",
+        "example": {
+          "text": "Soy estudiante.",
+          "translation": "Ik ben student.",
+          "audio": "audio/A1/kennismaken/v002-ex.ogg"
+        },
+        "gender": "m"
+      },
+      {
+        "id": "nl-es.A1.kennismaken.v.003",
+        "term": "español",
+        "partOfSpeech": "adjective",
+        "meaning": "Spaans",
+        "forms": ["española", "españoles"],
+        "audio": "audio/A1/kennismaken/v003.ogg",
+        "example": {
+          "text": "Ana es española.",
+          "translation": "Ana is Spaans.",
+          "audio": "audio/A1/kennismaken/v003-ex.ogg"
+        }
+      }
+    ],
+    "text": {
+      "kind": "dialogue",
+      "title": "Hola",
+      "audio": "audio/A1/kennismaken/text.ogg",
+      "lines": [
+        {
+          "speaker": "Ana",
+          "text": "Hola, soy Ana.",
+          "translation": "Hallo, ik ben Ana."
+        },
+        {
+          "speaker": "Luis",
+          "text": "Soy estudiante.",
+          "translation": "Ik ben student.",
+          "sourceId": "t1"
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "nl-es.A1.kennismaken.r.001",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees en kies.",
+      "prompt": {
+        "passage": "Hola, soy Ana.",
+        "text": "Wat betekent dit?"
+      },
+      "choices": ["Hallo, ik ben Ana.", "Iets anders."],
+      "answers": ["Hallo, ik ben Ana."],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.kennismaken.w.001",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik ben student."
+      },
+      "answers": ["Soy estudiante."],
+      "grammarTags": ["ser"]
+    },
+    {
+      "id": "nl-es.A1.kennismaken.l.001",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/kennismaken/l001.ogg"
+      },
+      "transcript": "Hola, soy Ana.",
+      "answers": ["Hola, soy Ana."]
+    },
+    {
+      "id": "nl-es.A1.kennismaken.s.001",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik ben student.",
+      "prompt": {
+        "text": "Ik ben student.",
+        "audio": "audio/A1/kennismaken/s001.ogg"
+      },
+      "transcript": "Soy estudiante.",
+      "answers": ["Soy estudiante."]
+    }
+  ]
+}

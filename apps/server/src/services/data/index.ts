@@ -27,7 +27,7 @@ export function createDataService(deps: {
         LearnerProfile.findById('me').lean(),
         Session.find().sort({ startedAt: 1 }).lean(),
         PlacementTest.find().sort({ startedAt: 1 }).lean(),
-        ReviewItem.find().sort({ courseId: 1, exerciseId: 1 }).lean(),
+        ReviewItem.find().sort({ courseId: 1, kind: 1, itemId: 1 }).lean(),
       ]);
       return {
         formatVersion: EXPORT_FORMAT_VERSION,
