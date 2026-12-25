@@ -1,6 +1,7 @@
 /** Routes and the app root (T044). */
 import { Route, Routes } from 'react-router';
 import { Layout } from './components/Layout.js';
+import { Chapter } from './screens/Chapter.js';
 import { CourseSelect } from './screens/CourseSelect.js';
 import { NotFound } from './screens/NotFound.js';
 import { Placement } from './screens/Placement.js';
@@ -16,6 +17,7 @@ export function AppRoutes() {
     <Layout>
       <Routes>
         <Route path="/" element={<CourseSelect />} />
+        <Route path="/chapters/:chapterId" element={<Chapter />} />
         <Route path="/session/:id" element={<Session />} />
         <Route path="/session/:id/summary" element={<Summary />} />
         <Route path="/placement/:id" element={<Placement />} />

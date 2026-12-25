@@ -317,5 +317,52 @@
     "travel": "reizen",
     "weather": "het weer",
     "work": "werk"
+  },
+  "chapter": {
+    "loadingTitle": "Hoofdstuk",
+    "title": "Hoofdstuk {{number}}: {{title}}",
+    "level": "Niveau {{level}}",
+    "finished": "Afgerond",
+    "concept": "Concept: nog niet nagekeken door een docent. Dit hoofdstuk zie je alleen in een ontwikkelversie.",
+    "parts": "Onderdelen van het hoofdstuk",
+    "tab": {
+      "grammar": "Uitleg",
+      "vocabulary": "Woorden",
+      "text": "Tekst",
+      "exercises": "Oefenen"
+    },
+    "exerciseCount_one": "Dit hoofdstuk heeft {{count}} oefening. Een ronde heeft er hoogstens 20.",
+    "exerciseCount_other": "Dit hoofdstuk heeft {{count}} oefeningen. Een ronde heeft er hoogstens 20.",
+    "bestScore": "Beste score tot nu toe: {{percent}}%",
+    "passRule": "Het hoofdstuk is afgerond als je alle onderdelen hebt bekeken en een ronde met minstens 70% hebt gedaan.",
+    "partsMissing": "Bekijk ook nog: {{parts}}",
+    "start": "Start oefenen",
+    "startAgain": "Opnieuw oefenen",
+    "next": "Volgende hoofdstuk",
+    "notFound": "Dit hoofdstuk bestaat niet (meer).",
+    "resultTitle": "Hoofdstuk",
+    "done": "Hoofdstuk afgerond!",
+    "notDone": "Nog niet afgerond",
+    "needScore": "Je hebt een ronde met minstens 70% nodig. Je beste score is {{percent}}%.",
+    "back": "Terug naar het hoofdstuk"
+  },
+  "lesson": {
+    "play": "Afspelen",
+    "playExample": "Voorbeeld afspelen: {{text}}",
+    "playWord": "Uitspraak van {{term}} afspelen",
+    "playWordExample": "Voorbeeldzin bij {{term}} afspelen",
+    "pronunciation": "Uitspraak",
+    "example": "Voorbeeld",
+    "playText": "Tekst afspelen",
+    "showTranslation": "Vertaling tonen",
+    "tip": "Tip",
+    "pos": {
+      "noun": "zelfstandig naamwoord",
+      "verb": "werkwoord",
+      "adjective": "bijvoeglijk naamwoord",
+      "adverb": "bijwoord",
+      "phrase": "uitdrukking",
+      "other": "overig"
+    }
   }
 }

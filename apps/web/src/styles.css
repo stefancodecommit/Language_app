@@ -488,3 +488,83 @@ mark {
   border-radius: 0.5rem;
   padding: 0.75rem 1rem;
 }
+
+/* Chapters (002) */
+.chapter-goal {
+  font-size: 1.125rem;
+}
+.concept-mark {
+  border-left: 4px solid var(--almost);
+  padding-left: 0.75rem;
+}
+.chapter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--border);
+  margin: 1rem 0;
+}
+.react-aria-Tab {
+  padding: 0.5rem 1rem;
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+}
+.react-aria-Tab[data-selected] {
+  border-bottom-color: var(--accent);
+  font-weight: 700;
+}
+.react-aria-Tab[data-focus-visible] {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.lesson-table {
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+.lesson-table th,
+.lesson-table td {
+  border: 1px solid var(--border);
+  padding: 0.375rem 0.75rem;
+  text-align: left;
+}
+.lesson-example,
+.lesson-tip {
+  border-left: 4px solid var(--accent);
+  padding-left: 0.75rem;
+  margin: 1rem 0;
+}
+.translation {
+  color: var(--muted);
+}
+.vocabulary {
+  display: grid;
+  gap: 1rem;
+}
+.word {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.75rem;
+}
+.word-term {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.word-head,
+.word-meaning,
+.word-example {
+  margin: 0.25rem 0;
+}
+.dialogue li {
+  margin: 0.5rem 0;
+}
+.speaker {
+  font-weight: 700;
+}
+.chapter-result {
+  border: 2px solid var(--accent);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+}

@@ -17,6 +17,7 @@ import { createSessionService } from './services/sessions/index.js';
 import { createPlacementService } from './services/placement/index.js';
 import { createExplanationService } from './services/explain/index.js';
 import { createReviewService } from './services/review/index.js';
+import { createChapterService } from './services/chapters/index.js';
 import { createProgressService } from './services/progress/index.js';
 import { createDataService } from './services/data/index.js';
 import { createFakeExplainer } from './services/explain/fake.js';
@@ -119,6 +120,7 @@ export async function main(): Promise<void> {
   const explainer = () => (fakeLlm ? fake : models.readyFor('explanations') ? llama : null);
 
   const review = createReviewService({ now });
+  const sessions = createSessionService({ recogniser, review, now });
 
   const app = createApp({
     token,
@@ -127,7 +129,8 @@ export async function main(): Promise<void> {
     ...(webDir ? { webDir } : {}),
     routers: apiRouters({
       getModels: async () => models.list(),
-      sessions: createSessionService({ recogniser, review, now }),
+      sessions,
+      chapters: createChapterService({ sessions, now }),
       placement: createPlacementService({ recogniser }),
       explanations: createExplanationService({ explainer, review }),
       progress: createProgressService({ now }),

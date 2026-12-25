@@ -6,6 +6,7 @@ import { createFakeExplainer } from '../../src/services/explain/fake.js';
 import { createFakeRecogniser } from '../../src/services/speech/fake.js';
 import { createProgressService } from '../../src/services/progress/index.js';
 import { createDataService } from '../../src/services/data/index.js';
+import { createChapterService } from '../../src/services/chapters/index.js';
 import { api, testApp } from './app.js';
 
 export function testClock(start = '2026-12-01T09:00:00Z') {
@@ -20,9 +21,15 @@ export function testClock(start = '2026-12-01T09:00:00Z') {
 
 export function wiredApp(opts: { now: () => Date; recordingsDir?: string; tmpDir?: string }) {
   const review = createReviewService({ now: opts.now });
+  const sessions = createSessionService({
+    recogniser: createFakeRecogniser(),
+    review,
+    now: opts.now,
+  });
   const app = api(
     testApp({
-      sessions: createSessionService({ recogniser: createFakeRecogniser(), review, now: opts.now }),
+      sessions,
+      chapters: createChapterService({ sessions, now: opts.now }),
       explanations: createExplanationService({ explainer: () => createFakeExplainer(), review }),
       progress: createProgressService({ now: opts.now }),
       data: createDataService({

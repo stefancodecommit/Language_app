@@ -1,6 +1,7 @@
 /** Practice session shapes (contracts/local-api.md "Practice sessions", T059). */
 import { z } from 'zod';
 import { CourseId, ExerciseType, Level, Result, SKILLS, Skill } from '../enums.js';
+import { ChapterRoundResult } from './chapters.js';
 
 /** An exercise as the learner sees it: never the answers, accepted alternatives or transcript. */
 export const ExerciseView = z
@@ -74,6 +75,9 @@ export const SessionView = z
     sessionId: z.string(),
     courseId: CourseId,
     level: Level,
+    /** A chapter round or a mixed session (002 data-model.md Session.kind). */
+    kind: z.enum(['chapter', 'mixed']).optional(),
+    chapterId: z.string().nullable().optional(),
     exercises: z.array(ExerciseView),
     /** Feedback for exercises already answered, in order. */
     attempts: z.array(AttemptFeedback),
@@ -105,6 +109,8 @@ export const SessionSummary = z
     reviewAccuracy: Percent.nullable(),
     levelUpSuggested: z.boolean(),
     nextLevel: Level.optional(),
+    /** For a chapter round: what it means for the chapter (002). */
+    chapter: z.lazy(() => ChapterRoundResult).optional(),
   })
   .strict();
 export type SessionSummary = z.infer<typeof SessionSummary>;

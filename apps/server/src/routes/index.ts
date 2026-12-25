@@ -8,6 +8,8 @@ import { sessionsRouter } from './sessions.js';
 import { placementRouter } from './placement.js';
 import { explanationsRouter } from './explanations.js';
 import { progressRouter } from './progress.js';
+import { chaptersRouter } from './chapters.js';
+import { createChapterService, type ChapterService } from '../services/chapters/index.js';
 import { dataRouter } from './data.js';
 import { createProgressService, type ProgressService } from '../services/progress/index.js';
 import type { DataService } from '../services/data/index.js';
@@ -22,17 +24,20 @@ export type ApiDeps = {
   placement: PlacementService;
   explanations: ExplanationService;
   progress: ProgressService;
+  chapters: ChapterService;
   data: DataService;
   extraRouters: Router[];
 };
 
 export function apiRouters(deps: Partial<ApiDeps> = {}): Router[] {
   const getModels = deps.getModels ?? (async () => []);
+  const sessions = deps.sessions ?? createSessionService({ recogniser: unavailableRecogniser });
   return [
     coursesRouter(),
     profileRouter(),
     systemRouter({ getModels }),
-    sessionsRouter(deps.sessions ?? createSessionService({ recogniser: unavailableRecogniser })),
+    sessionsRouter(sessions),
+    chaptersRouter(deps.chapters ?? createChapterService({ sessions })),
     placementRouter(
       deps.placement ?? createPlacementService({ recogniser: unavailableRecogniser }),
     ),

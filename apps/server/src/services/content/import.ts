@@ -18,6 +18,7 @@ import { Chapter } from '../../models/chapter.js';
 import { Course } from '../../models/course.js';
 import { Exercise } from '../../models/exercise.js';
 import { ReviewItem } from '../../models/review-item.js';
+import { Session } from '../../models/session.js';
 
 export type CourseImportResult = {
   courseId: string;
@@ -78,6 +79,13 @@ export async function migrateReviewItems(): Promise<void> {
     { $unset: 'exerciseId' },
   ]);
   await ReviewItem.createIndexes();
+  // 001 allowed one in-progress session per course; 002 one per course and chapter.
+  const sessions = mongoose.connection.db!.collection('sessions');
+  const sessionIndexes = await sessions.indexes().catch(() => []);
+  if (sessionIndexes.some((i) => i.name === 'one_in_progress_per_course')) {
+    await sessions.dropIndex('one_in_progress_per_course');
+    await Session.createIndexes();
+  }
 }
 
 async function storeCourse(

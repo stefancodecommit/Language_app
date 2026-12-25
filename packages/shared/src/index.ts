@@ -5,3 +5,4 @@ export * from './api/profile.js';
 export * from './api/sessions.js';
 export * from './api/placement.js';
 export * from './api/progress.js';
+export * from './api/chapters.js';

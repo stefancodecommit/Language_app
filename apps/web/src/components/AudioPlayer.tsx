@@ -7,7 +7,14 @@ import { Button } from 'react-aria-components';
 import { useTranslation } from 'react-i18next';
 import type { SkipReason } from '@langapp/shared';
 
-export function AudioPlayer(props: { src: string; onSkip?: (reason: SkipReason) => void }) {
+export function AudioPlayer(props: {
+  src: string;
+  onSkip?: (reason: SkipReason) => void;
+  /** Accessible name when a page has several players, e.g. "Uitspraak van la madre afspelen". */
+  label?: string;
+  /** Short visible text; must be part of `label` (WCAG 2.5.3). */
+  visibleLabel?: string;
+}) {
   const { t } = useTranslation();
   const ref = useRef<HTMLAudioElement>(null);
   const [played, setPlayed] = useState(false);
@@ -35,9 +42,9 @@ export function AudioPlayer(props: { src: string; onSkip?: (reason: SkipReason) 
           as captions (data-model.md Exercise.transcript). The element has no visible controls. */}
       {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
       <audio ref={ref} src={props.src} preload="none" onError={() => setFailed(true)} />
-      <Button onPress={() => void play()}>
+      <Button onPress={() => void play()} {...(props.label ? { 'aria-label': props.label } : {})}>
         <span aria-hidden="true">▶ </span>
-        {played ? t('exercise.replay') : t('exercise.play')}
+        {props.visibleLabel ?? (played ? t('exercise.replay') : t('exercise.play'))}
       </Button>
       {failed && (
         <>

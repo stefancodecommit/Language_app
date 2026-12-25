@@ -22,6 +22,9 @@ import { checkAnswer, type CheckResult } from '../checker/index.js';
 import { pointsFor, reviewAccuracy, scoreSession } from '../scoring/index.js';
 import { assessRecognition, type SpeechRecogniser } from '../speech/index.js';
 import { noReviews, selectExercises, type ReviewProvider } from './select.js';
+import { Chapter } from '../../models/chapter.js';
+import { selectChapterRound } from '../chapters/progress.js';
+import { recordChapterRound } from '../chapters/rounds.js';
 import type { ReviewService } from '../review/index.js';
 import { LEVEL_UP_SESSIONS, levelUpSuggestion } from '../progress/level-up.js';
 
@@ -130,6 +133,8 @@ export function createSessionService(deps: SessionServiceDeps) {
       sessionId: s.id as string,
       courseId: s.courseId,
       level: s.level as Level,
+      kind: (s.kind as 'chapter' | 'mixed' | undefined) ?? 'mixed',
+      chapterId: s.chapterId ?? null,
       exercises: s.exerciseIds
         .filter((id) => exercises.has(id))
         .map((id) => toExerciseView(exercises.get(id)!, review.has(id))),
@@ -221,7 +226,7 @@ export function createSessionService(deps: SessionServiceDeps) {
     async start(courseId: string, level: Level): Promise<SessionView> {
       const course = await Course.findById(courseId).lean();
       if (!course) throw notFound('Deze cursus is niet geïnstalleerd.');
-      const existing = await Session.findOne({ courseId, status: 'in-progress' });
+      const existing = await Session.findOne({ courseId, status: 'in-progress', chapterId: null });
       if (existing) return view(existing, true);
       if (!(course.levels as string[]).includes(level)) {
         throw invalid(`Voor niveau ${level} is nog geen lesmateriaal.`);
@@ -257,12 +262,19 @@ export function createSessionService(deps: SessionServiceDeps) {
       if (!picked.exerciseIds.length)
         throw invalid(`Voor niveau ${level} is nog geen lesmateriaal.`);
       try {
-        const s = await Session.create({ courseId, level, ...picked, startedAt: now() });
+        const s = await Session.create({
+          courseId,
+          level,
+          kind: 'mixed',
+          chapterId: null,
+          ...picked,
+          startedAt: now(),
+        });
         return view(s, false);
       } catch (err) {
         // Another start won the race for the one in-progress session.
         if ((err as { code?: number }).code === 11000) {
-          const s = await Session.findOne({ courseId, status: 'in-progress' });
+          const s = await Session.findOne({ courseId, status: 'in-progress', chapterId: null });
           if (s) return view(s, true);
         }
         throw err;
@@ -340,6 +352,7 @@ export function createSessionService(deps: SessionServiceDeps) {
     async complete(id: string): Promise<SessionSummary> {
       const s = await findSession(id);
       if (s.status === 'abandoned') throw notInProgress();
+      let recorded = false;
       if (s.status === 'in-progress') {
         const answered = new Set(s.attempts.map((a) => a.exerciseId));
         if (s.exerciseIds.some((x) => !answered.has(x))) {
@@ -358,9 +371,20 @@ export function createSessionService(deps: SessionServiceDeps) {
         await s.save();
         s.levelUpSuggested = (await levelUpFor(s)) !== null;
         await s.save();
+        recorded = true;
       }
       const next = s.levelUpSuggested ? await levelUpFor(s) : null;
       const score = s.score!;
+      const chapter =
+        s.kind === 'chapter' && s.chapterId
+          ? await recordChapterRound({
+              courseId: s.courseId,
+              chapterId: s.chapterId,
+              score: score.overall!,
+              at: s.completedAt ?? now(),
+              record: recorded,
+            })
+          : null;
       return {
         sessionId: s.id as string,
         score: {
@@ -375,7 +399,50 @@ export function createSessionService(deps: SessionServiceDeps) {
         reviewAccuracy: s.reviewAccuracy ?? null,
         levelUpSuggested: s.levelUpSuggested,
         ...(next ? { nextLevel: next } : {}),
+        ...(chapter ? { chapter } : {}),
       };
+    },
+
+    /** Starts (or resumes) a round of a chapter's exercises (002 research C8). */
+    async startChapter(chapterId: string): Promise<SessionView> {
+      const chapter = await Chapter.findById(chapterId, { courseId: 1, level: 1 }).lean();
+      if (!chapter) throw notFound('Dit hoofdstuk bestaat niet.');
+      const courseId = chapter.courseId;
+      const existing = await Session.findOne({ courseId, chapterId, status: 'in-progress' });
+      if (existing) return view(existing, true);
+      const earlier = await Session.find(
+        { courseId, chapterId, status: 'completed' },
+        { 'attempts.exerciseId': 1 },
+      ).lean();
+      const seen = new Set(earlier.flatMap((e) => e.attempts.map((a) => a.exerciseId)));
+      const pool = (await Exercise.find({ chapterId }, { _id: 1, skill: 1 }).lean()).map((p) => ({
+        id: p._id as string,
+        skill: p.skill as Skill,
+      }));
+      if (!pool.length) throw invalid('Dit hoofdstuk heeft nog geen oefeningen.');
+      const exerciseIds = selectChapterRound({
+        pool,
+        seen,
+        ...(deps.random ? { random: deps.random } : {}),
+      });
+      try {
+        const s = await Session.create({
+          courseId,
+          level: chapter.level,
+          kind: 'chapter',
+          chapterId,
+          exerciseIds,
+          reviewExerciseIds: [],
+          startedAt: now(),
+        });
+        return view(s, false);
+      } catch (err) {
+        if ((err as { code?: number }).code === 11000) {
+          const s = await Session.findOne({ courseId, chapterId, status: 'in-progress' });
+          if (s) return view(s, true);
+        }
+        throw err;
+      }
     },
 
     async abandon(id: string): Promise<void> {

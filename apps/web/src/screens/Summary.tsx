@@ -12,6 +12,7 @@ import { LearnerProfileView, SessionSummary, SessionView, type Level } from '@la
 import { useApi } from '../api/context.js';
 import { PageTitle } from '../components/PageTitle.js';
 import { SkillScores } from '../components/SkillScores.js';
+import { ChapterResult } from '../components/ChapterResult.js';
 
 export function Summary() {
   const { t } = useTranslation();
@@ -43,9 +44,11 @@ export function Summary() {
   const again = useMutation({
     mutationFn: async () => {
       const s = session.data!;
-      const next = await api.post(`/courses/${s.courseId}/sessions`, SessionView, {
-        level: s.level,
-      });
+      // A chapter round starts another round of the same chapter (002).
+      const next =
+        s.kind === 'chapter' && s.chapterId
+          ? await api.post(`/chapters/${s.chapterId}/sessions`, SessionView)
+          : await api.post(`/courses/${s.courseId}/sessions`, SessionView, { level: s.level });
       queryClient.setQueryData(['session', next.sessionId], next);
       void navigate(`/session/${next.sessionId}`);
     },
@@ -61,6 +64,7 @@ export function Summary() {
         <>
           <p className="overall">{t('summary.overall', { percent: score.overall })}</p>
           <h2>{t('summary.perSkill')}</h2>
+          {summary.data?.chapter && <ChapterResult result={summary.data.chapter} />}
           <SkillScores scores={score.perSkill} emptyLabel={t('summary.notPractised')} />
           {summary.data!.reviewAccuracy !== null && (
             <p>{t('summary.review', { percent: summary.data!.reviewAccuracy })}</p>
