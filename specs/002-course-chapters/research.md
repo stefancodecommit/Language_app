@@ -98,6 +98,8 @@ database, local AI, speech, FSRS, checker, Piper TTS, packaging) stay unless cha
   up to 20 of the chapter's exercises, mixing all four skills and preferring exercises the learner
   has not seen yet; completing it updates the chapter's best score. A chapter is finished when all
   three lesson parts are opened and the best chapter-session score is ≥ 70% (FR-010).
+- **Chapter round**: one chapter session is a "round" in the sense of FR-010; a chapter with 40
+  exercises gives at least two different rounds.
 - **Rationale**: reuses the 001 session engine (selection, checking, scoring, speech, explanations,
   resume) instead of a second exercise flow; sessions stay ≤ 20 exercises (001 data model), so a
   40-exercise chapter gives at least two different rounds.

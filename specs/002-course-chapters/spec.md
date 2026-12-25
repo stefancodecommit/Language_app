@@ -58,8 +58,9 @@ first review (SC-004).
 4. **Given** the learner starts the chapter's exercises, **When** they work through them, **Then**
    the exercises cover all four skills and use only the vocabulary and grammar of this chapter and
    earlier chapters of the course.
-5. **Given** the learner completes the chapter's exercises with a passing score, **When** the
-   summary appears, **Then** the chapter is marked as finished, and the next chapter is offered.
+5. **Given** the learner completes a chapter round (up to 20 of the chapter's exercises) with a
+   passing score, **When** the summary appears, **Then** the chapter is marked as finished, and the
+   next chapter is offered.
 
 ---
 
@@ -185,9 +186,9 @@ confirm the statistics count the chapter and show it as "concept" until it is ma
   ones): chapter progress follows the chapter's stable identifier, not its position; a finished
   chapter stays finished; a newly inserted earlier chapter shows as not started without changing
   the next-step logic for chapters already finished.
-- **A chapter has fewer exercises for one skill** (e.g. no speaking exercise in a reading-heavy C2
-  chapter): the validator reports it as a target warning, not an error, if the level's targets
-  allow it.
+- **A chapter is light on one skill** (e.g. a reading-heavy C2 chapter): it still has at least one
+  exercise per skill (FR-007); the level's targets may lower that skill's share (C1–C2 speaking
+  10%, FR-021), and a chapter below its share gets a target warning, not an error.
 - **Speaking is unavailable or the microphone is missing**: chapter exercises behave as in 001
   (skip without losing points); a chapter can still be finished.
 - **Audio of a word or text is missing or cannot play**: the text is still shown; the learner can
@@ -220,8 +221,10 @@ confirm the statistics count the chapter and show it as "concept" until it is ma
 - **FR-006**: Each text or dialogue MUST have audio of the whole text, a full Dutch translation the
   learner can show or hide, and a transcript; it MUST use only vocabulary from this chapter and
   earlier chapters, apart from at most a few words glossed in the text.
-- **FR-007**: Each chapter's exercises MUST cover all four skills and MUST use only vocabulary and
-  grammar from this chapter and earlier chapters of the course.
+- **FR-007**: Each chapter MUST have exercises for all four skills (at least one each), and its
+  exercises MUST use only vocabulary and grammar from this chapter and earlier chapters of the
+  course. Unknown words are reported by the validator as warnings (FR-019) and resolved in the
+  human review (FR-022); SC-008 measures the result.
 
 **Learning path and progress**
 
@@ -232,8 +235,9 @@ confirm the statistics count the chapter and show it as "concept" until it is ma
   recommended next step, and MUST let the learner open any chapter at any time, with a note when it
   comes after the recommended next step.
 - **FR-010**: A chapter MUST count as finished when the learner has opened all three lesson parts
-  and completed the chapter's exercises with an overall score of at least 70%. The learner MAY
-  repeat a chapter's exercises; the best score counts.
+  and completed one chapter round — a practice session of up to 20 of the chapter's exercises
+  covering all four skills — with an overall score of at least 70%. The learner MAY do more rounds
+  (later rounds prefer exercises not seen yet); the best round score counts.
 - **FR-011**: When every chapter of the learner's current level is finished (or skipped via
   placement), the app MUST suggest moving to the next level; the learner decides. This replaces the
   level-up rule of 001 (FR-023 there) for levels that have chapters.
@@ -265,10 +269,12 @@ confirm the statistics count the chapter and show it as "concept" until it is ma
 - **FR-018**: The content format MUST describe chapters, their lessons, vocabulary, texts and
   exercises, and MUST let every exercise and vocabulary item belong to exactly one chapter.
 - **FR-019**: The content validator MUST check per chapter: required lesson parts present, all
-  audio files present, every skill has exercises, vocabulary and grammar used in exercises and
-  texts are introduced in this or an earlier chapter (reporting unknown words), unique identifiers,
-  a review status, and source and licence for reused material. Problems MUST be reported with file,
-  chapter and item; a chapter with errors MUST NOT be shown to learners.
+  audio files present, every skill has exercises, vocabulary used in exercises and
+  texts is introduced in this or an earlier chapter (reporting unknown words as warnings), unique
+  identifiers, a review status, and source and licence for reused material. Whether the *grammar*
+  used is introduced in this or an earlier chapter cannot be checked automatically and is part of
+  the human review (FR-022). Problems MUST be reported with file, chapter and item; a chapter with
+  errors MUST NOT be shown to learners.
 - **FR-020**: The content statistics MUST report per level the number of chapters, new vocabulary
   items, exercises per skill, and reviewed chapters, against the targets of FR-021.
 - **FR-021**: The content targets per level MUST be: A1 at least 10 chapters, A2 at least 12, B1 at

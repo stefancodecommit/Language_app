@@ -32,6 +32,7 @@ sessions, finishedAt }`.
 | `GET /placement/:id`, history, `PlacementResult` | add `recommendedChapterId`, `chosenChapterId` |
 | `POST /placement/:id/choice` | body `{ level, chapterId? }`; marks earlier chapters `skipped` (FR-017) |
 | `GET /data/export`, `DELETE /data` | include `chapterProgress` |
+| `GET /courses/:courseId/progress` | `CourseProgress` gains `vocabularyFirstReviewAccuracy: % \| null` (SC-004) |
 
 ## Sources
 

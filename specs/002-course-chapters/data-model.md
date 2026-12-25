@@ -130,6 +130,9 @@ suggest the next level.
 
 ## Derived views
 
+- **Vocabulary first-review accuracy** (SC-004): per course, the share of vocabulary review items
+  whose first review was answered correctly, also per chapter; `null` without reviews. Added to the
+  001 progress view as `vocabularyFirstReviewAccuracy`.
 - **Course overview**: per level: chapters (id, number, title, goal, status, concept), finished
   count, `nextChapterId`.
 - **Export / delete** (001 FR-024): now also all `ChapterProgress` documents.

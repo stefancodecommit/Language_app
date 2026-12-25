@@ -54,7 +54,7 @@ on its own. Writing the Spanish A1 content is its own phase (Phase 8), after the
 - [ ] T010 Extend `apps/server/src/models/review-item.ts` with ReviewItem.kind, ReviewItem.itemId and ReviewItem.chapterId (data-model.md), replacing the unique index `{courseId, exerciseId}` with `{courseId, kind, itemId}`; update `apps/server/src/services/review/index.ts` callers to use `kind: "exercise"`
 - [ ] T011 Update the importer in `apps/server/src/services/content/import.ts` to import format 1 and 2 with the concept filter (C5), store chapters, report warnings in `/system/status`, and run the one-time review-item migration (C9)
 - [ ] T012 Update `tools/content/validate.ts` (and `tools/content/validate.test.ts` first) to validate format 2 and print warnings separately from errors (exit code 1 only for errors)
-- [ ] T013 Create one development chapter `content/nl-es/A1/01-kennismaken.json` (concept, all lesson parts, ≥ 4 exercises per skill) so the app and e2e tests have a real chapter; generate its audio with `npm run content:audio` (extended in T063; until then use a temporary manual Piper run) and confirm `npm run content:validate` reports 0 errors
+- [ ] T013 Create one development chapter `content/nl-es/A1/01-kennismaken.json` (concept, all lesson parts, ≥ 4 exercises per skill) so the app and e2e tests have a real chapter; generate its audio with `npm run content:audio` (extended in T065; until then use a temporary manual Piper run) and confirm `npm run content:validate` reports 0 errors
 
 **Checkpoint**: Format 2 imports next to format 1; chapters are stored; all 001 tests still pass
 
@@ -78,7 +78,7 @@ on its own. Writing the Spanish A1 content is its own phase (Phase 8), after the
 
 - [ ] T019 [P] [US1] Define `ChapterView`, `ChapterProgressView`, `ChapterSummary`, `LessonBlock` views and the extended `SessionSummary.chapter` in `packages/shared/src/api/chapters.ts` and `packages/shared/src/api/sessions.ts` per contracts/local-api.md
 - [ ] T020 [P] [US1] Implement the ChapterProgress model in `apps/server/src/models/chapter-progress.ts` (data-model.md ChapterProgress.courseId, ChapterProgress.chapterId, ChapterProgress.status, ChapterProgress.partsOpened, ChapterProgress.bestScore, ChapterProgress.sessions, ChapterProgress.skippedByPlacement, ChapterProgress.startedAt, ChapterProgress.finishedAt; unique `{courseId, chapterId}`, index `{courseId, status}`)
-- [ ] T021 [US1] Implement the chapter service in `apps/server/src/services/chapters/index.ts`: chapter view, parts opened, progress rules (FR-010), previous/next chapter
+- [ ] T021 [US1] Implement the chapter service in `apps/server/src/services/chapters/index.ts`: chapter view, parts opened, progress rules (FR-010: one chapter round of up to 20 exercises at ≥ 70%), previous/next chapter
 - [ ] T022 [US1] Extend the session model and service for chapter sessions: Session.kind and Session.chapterId (data-model.md) in `apps/server/src/models/session.ts`; selection from the chapter (C8) and the summary's chapter block in `apps/server/src/services/sessions/index.ts`; update ChapterProgress on completion
 - [ ] T023 [US1] Implement the routes in `apps/server/src/routes/chapters.ts` per contracts/local-api.md "Course structure and chapters" (chapter, parts opened, chapter session)
 - [ ] T024 [P] [US1] Implement `apps/web/src/components/LessonBlocks.tsx` (structured blocks and `{{…}}` language marking, C2), `apps/web/src/components/VocabularyList.tsx` and `apps/web/src/components/LessonText.tsx`
@@ -127,15 +127,17 @@ on its own. Writing the Spanish A1 content is its own phase (Phase 8), after the
 - [ ] T038 [P] [US3] Write unit tests in `apps/server/tests/unit/recall.test.ts`: a vocabulary item becomes a recall exercise "Wat is het Spaans voor …?"; the full term is correct; a noun without its article is almost; other answers incorrect; the exercise view has `type: "recall"` and `isReview: true`
 - [ ] T039 [P] [US3] Write integration tests in `apps/server/tests/integration/vocabulary-review.test.ts` with a controllable clock: opening a chapter's vocabulary creates one card per word, first due one day later (C9); due words fill review slots with due mistakes, most overdue first, only from opened chapters; recall answers update the card with the 001 rating mapping; opening again creates no duplicates
 - [ ] T040 [P] [US3] Write component tests in `apps/web/tests/recall.test.tsx` for the recall exercise (keyboard, accessible name, "Herhaling" mark, Spanish input with `lang`) and the end-to-end test `e2e/us3-mixed-review.spec.ts` covering US3 acceptance scenarios 1–3 and quickstart W6
+- [ ] T041 [P] [US3] Write integration tests in `apps/server/tests/integration/vocabulary-accuracy.test.ts` with a controllable clock: `GET /courses/:courseId/progress` returns `vocabularyFirstReviewAccuracy` = share of vocabulary review items whose first review was correct (SC-004, data-model.md "Derived views"), also per chapter; `null` without reviews; mistake items do not count
 
 ### Implementation for User Story 3
 
-- [ ] T041 [US3] Implement vocabulary cards in `apps/server/src/services/review/index.ts` (ReviewItem.kind `vocabulary`, ReviewItem.itemId = VocabularyItem.id, ReviewItem.chapterId, first due +1 day per data-model.md) and call it from the vocabulary "parts opened" path in `apps/server/src/services/chapters/index.ts`
-- [ ] T042 [US3] Implement recall exercises (generate the view, check the answer with the 001 checker, article rule) in `apps/server/src/services/review/recall.ts` and accept them in the session answer path in `apps/server/src/services/sessions/index.ts`; add `"recall"` to the exercise view type in `packages/shared/src/api/sessions.ts`
-- [ ] T043 [US3] Implement mixed selection from opened chapters (FR-013, FR-015) in `apps/server/src/services/sessions/select.ts` and its provider in `apps/server/src/services/sessions/index.ts`
-- [ ] T044 [P] [US3] Implement the recall exercise component in `apps/web/src/components/exercises/Recall.tsx` and register it in `apps/web/src/components/exercises/Exercise.tsx`
-- [ ] T045 [US3] Pass the chapter's grammar title to the explanation prompt as context in `apps/server/src/services/explain/prompt.ts` (spec assumption; unit test first in `apps/server/tests/unit/explain-prompt.test.ts`)
-- [ ] T046 [US3] Add US3 strings to `apps/web/src/i18n/nl.json` and run `npm test` and `e2e/us3-mixed-review.spec.ts` until they pass
+- [ ] T042 [US3] Implement vocabulary cards in `apps/server/src/services/review/index.ts` (ReviewItem.kind `vocabulary`, ReviewItem.itemId = VocabularyItem.id, ReviewItem.chapterId, first due +1 day per data-model.md) and call it from the vocabulary "parts opened" path in `apps/server/src/services/chapters/index.ts`
+- [ ] T043 [US3] Implement recall exercises (generate the view, check the answer with the 001 checker, article rule) in `apps/server/src/services/review/recall.ts` and accept them in the session answer path in `apps/server/src/services/sessions/index.ts`; add `"recall"` to the exercise view type in `packages/shared/src/api/sessions.ts`
+- [ ] T044 [US3] Implement mixed selection from opened chapters (FR-013, FR-015) in `apps/server/src/services/sessions/select.ts` and its provider in `apps/server/src/services/sessions/index.ts`
+- [ ] T045 [P] [US3] Implement the recall exercise component in `apps/web/src/components/exercises/Recall.tsx` and register it in `apps/web/src/components/exercises/Exercise.tsx`
+- [ ] T046 [US3] Pass the chapter's grammar title to the explanation prompt as context in `apps/server/src/services/explain/prompt.ts` (spec assumption; unit test first in `apps/server/tests/unit/explain-prompt.test.ts`)
+- [ ] T047 [US3] Add `vocabularyFirstReviewAccuracy` to `CourseProgress` in `packages/shared/src/api/progress.ts`, compute it from vocabulary ReviewItem history in `apps/server/src/services/progress/index.ts`, and show it on `apps/web/src/screens/Progress.tsx`
+- [ ] T048 [US3] Add US3 strings to `apps/web/src/i18n/nl.json` and run `npm test` and `e2e/us3-mixed-review.spec.ts` until they pass
 
 **Checkpoint**: US1–US3 work; earlier chapters stay alive
 
@@ -149,16 +151,16 @@ on its own. Writing the Spanish A1 content is its own phase (Phase 8), after the
 
 ### Tests for User Story 4 ⚠️ (write first, must fail)
 
-- [ ] T047 [P] [US4] Write unit tests in `apps/server/tests/unit/placement-probe.test.ts`: a probe block with one placement item per chapter of the recommended level in chapter order (≤ 10, skills rotating); starting chapter = first chapter whose probe item is not correct; all correct → first chapter of the next level (last chapter at C2); 8 level blocks → no probe, chapter 1; levels without chapters → no probe (C10)
-- [ ] T048 [P] [US4] Write integration tests in `apps/server/tests/integration/placement-chapter.test.ts`: the result has `recommendedChapterId`; `POST /placement/:id/choice` with `chapterId` marks earlier chapters `skipped` (not finished) with the test's id and sets the next step; choosing another chapter works; a skipped chapter can still be finished
-- [ ] T049 [P] [US4] Write component tests in `apps/web/tests/placement-chapter.test.tsx` (result shows level and starting chapter, accept or choose another chapter, skipped status in the overview) and the end-to-end test `e2e/us4-placement-chapter.spec.ts` covering US4 scenarios 1–3 and quickstart W7
+- [ ] T049 [P] [US4] Write unit tests in `apps/server/tests/unit/placement-probe.test.ts`: a probe block with one placement item per chapter of the recommended level in chapter order (≤ 10, skills rotating); starting chapter = first chapter whose probe item is not correct; all correct → first chapter of the next level (last chapter at C2); 8 level blocks → no probe, chapter 1; levels without chapters → no probe (C10)
+- [ ] T050 [P] [US4] Write integration tests in `apps/server/tests/integration/placement-chapter.test.ts`: the result has `recommendedChapterId`; `POST /placement/:id/choice` with `chapterId` marks earlier chapters `skipped` (not finished) with the test's id and sets the next step; choosing another chapter works; a skipped chapter can still be finished
+- [ ] T051 [P] [US4] Write component tests in `apps/web/tests/placement-chapter.test.tsx` (result shows level and starting chapter, accept or choose another chapter, skipped status in the overview) and the end-to-end test `e2e/us4-placement-chapter.spec.ts` covering US4 scenarios 1–3 and quickstart W7
 
 ### Implementation for User Story 4
 
-- [ ] T050 [US4] Add PlacementTest.blocks[].kind, PlacementTest.recommendedChapterId and PlacementTest.chosenChapterId (data-model.md) to `apps/server/src/models/placement-test.ts` and the shared placement schemas in `packages/shared/src/api/placement.ts`
-- [ ] T051 [US4] Implement the chapter probe and starting chapter in `apps/server/src/services/placement/engine.ts` and `apps/server/src/services/placement/index.ts`
-- [ ] T052 [US4] Mark skipped chapters on choice (ChapterProgress.status `skipped`, ChapterProgress.skippedByPlacement per data-model.md) in `apps/server/src/services/placement/index.ts` via the chapter service
-- [ ] T053 [US4] Show the starting chapter and a chapter picker in `apps/web/src/screens/PlacementResult.tsx`; add US4 strings to `apps/web/src/i18n/nl.json`; run `npm test` and `e2e/us4-placement-chapter.spec.ts` until they pass
+- [ ] T052 [US4] Add PlacementTest.blocks[].kind, PlacementTest.recommendedChapterId and PlacementTest.chosenChapterId (data-model.md) to `apps/server/src/models/placement-test.ts` and the shared placement schemas in `packages/shared/src/api/placement.ts`
+- [ ] T053 [US4] Implement the chapter probe and starting chapter in `apps/server/src/services/placement/engine.ts` and `apps/server/src/services/placement/index.ts`
+- [ ] T054 [US4] Mark skipped chapters on choice (ChapterProgress.status `skipped`, ChapterProgress.skippedByPlacement per data-model.md) in `apps/server/src/services/placement/index.ts` via the chapter service
+- [ ] T055 [US4] Show the starting chapter and a chapter picker in `apps/web/src/screens/PlacementResult.tsx`; add US4 strings to `apps/web/src/i18n/nl.json`; run `npm test` and `e2e/us4-placement-chapter.spec.ts` until they pass
 
 **Checkpoint**: US1–US4 work
 
@@ -172,23 +174,23 @@ on its own. Writing the Spanish A1 content is its own phase (Phase 8), after the
 
 ### Tests for User Story 5 ⚠️ (write first, must fail)
 
-- [ ] T054 [P] [US5] Write unit tests in `packages/shared/tests/known-words.test.ts`: tokenising Spanish (punctuation, ¿¡, accents, apostrophes, numbers); a word is known through VocabularyItem.forms of this or an earlier chapter, `lexicon.json`, names, or the text's glossary; unknown words are warnings with chapter and item (C3)
-- [ ] T055 [P] [US5] Write tests in `tools/content/stats.test.ts` for targets per level from `targets.json` (data-model.md Course.targets): chapters, words per chapter, exercises per chapter, skill shares (C1–C2 speaking 10%), reviewed count, unknown-word warnings; exit 1 only for levels marked in release
-- [ ] T056 [P] [US5] Write tests in `tools/content/new-chapter.test.ts`: `content:new-chapter -- A1 familie` creates `A1/<nn>-familie.json` with the next number, a valid concept skeleton and placeholders the validator reports
-- [ ] T057 [P] [US5] Write tests in `tools/content/generate-audio.test.ts` (extend) for lesson audio jobs: words, word examples, grammar examples, texts; dialogue lines with a voice per speaker; existing files skipped
-- [ ] T058 [P] [US5] Write integration tests in `apps/server/tests/integration/sources.test.ts` for `GET /courses/:courseId/sources` (content sources with licences and chapters, plus software, voice and model licences) and component tests in `apps/web/tests/sources.test.tsx` for the "Bronnen" screen (no axe violations)
-- [ ] T059 [P] [US5] Write the end-to-end test `e2e/us5-content.spec.ts` covering US5 scenarios 1–4 and quickstart W8–W10 with a temporary content folder
+- [ ] T056 [P] [US5] Write unit tests in `packages/shared/tests/known-words.test.ts`: tokenising Spanish (punctuation, ¿¡, accents, apostrophes, numbers); a word is known through VocabularyItem.forms of this or an earlier chapter, `lexicon.json`, names, or the text's glossary; unknown words are warnings with chapter and item (C3)
+- [ ] T057 [P] [US5] Write tests in `tools/content/stats.test.ts` for targets per level from `targets.json` (data-model.md Course.targets): chapters, words per chapter, exercises per chapter, skill shares (C1–C2 speaking 10%), reviewed count, unknown-word warnings; exit 1 only for levels marked in release
+- [ ] T058 [P] [US5] Write tests in `tools/content/new-chapter.test.ts`: `content:new-chapter -- A1 familie` creates `A1/<nn>-familie.json` with the next number, a valid concept skeleton and placeholders the validator reports
+- [ ] T059 [P] [US5] Write tests in `tools/content/generate-audio.test.ts` (extend) for lesson audio jobs: words, word examples, grammar examples, texts; dialogue lines with a voice per speaker; existing files skipped
+- [ ] T060 [P] [US5] Write integration tests in `apps/server/tests/integration/sources.test.ts` for `GET /courses/:courseId/sources` (content sources with licences and chapters, plus software, voice and model licences) and component tests in `apps/web/tests/sources.test.tsx` for the "Bronnen" screen (no axe violations)
+- [ ] T061 [P] [US5] Write the end-to-end test `e2e/us5-content.spec.ts` covering US5 scenarios 1–4 and quickstart W8–W10 with a temporary content folder
 
 ### Implementation for User Story 5
 
-- [ ] T060 [US5] Implement the known-words check in `packages/shared/src/content/known-words.ts` and report its warnings from `packages/shared/src/content/folder.ts`
-- [ ] T061 [P] [US5] Rewrite `tools/content/stats.ts` for chapters and `targets.json` (C4), keeping format-1 levels in the report
-- [ ] T062 [P] [US5] Implement `tools/content/new-chapter.ts` (C12)
-- [ ] T063 [P] [US5] Extend `tools/content/generate-audio.ts` and `tools/content/tts_batch.py` for lesson audio and dialogue voices (C7); record the voices' licences in `content/nl-es/voices.json`
-- [ ] T064 [US5] Implement `GET /courses/:courseId/sources` in `apps/server/src/routes/sources.ts` (data-model.md Source.name, Source.author, Source.url, Source.licence) with software, voice and model licences from a bundled list in `apps/server/src/config/licences.json`
-- [ ] T065 [P] [US5] Implement the "Bronnen" screen in `apps/web/src/screens/Sources.tsx`, link it from the course overview and the settings screen; add US5 strings to `apps/web/src/i18n/nl.json`
-- [ ] T066 [US5] Show the "Concept" mark on concept chapters (data-model.md Chapter.concept) in `apps/web/src/screens/CourseOverview.tsx` and `apps/web/src/screens/Chapter.tsx`; make `npm run package:linux` fail when a chapter of a level marked in release in `targets.json` is not reviewed
-- [ ] T067 [US5] Run `npm test` and `e2e/us5-content.spec.ts` until they pass
+- [ ] T062 [US5] Implement the known-words check in `packages/shared/src/content/known-words.ts` and report its warnings from `packages/shared/src/content/folder.ts`
+- [ ] T063 [P] [US5] Rewrite `tools/content/stats.ts` for chapters and `targets.json` (C4), keeping format-1 levels in the report
+- [ ] T064 [P] [US5] Implement `tools/content/new-chapter.ts` (C12)
+- [ ] T065 [P] [US5] Extend `tools/content/generate-audio.ts` and `tools/content/tts_batch.py` for lesson audio and dialogue voices (C7); record the voices' licences in `content/nl-es/voices.json`
+- [ ] T066 [US5] Implement `GET /courses/:courseId/sources` in `apps/server/src/routes/sources.ts` (data-model.md Source.name, Source.author, Source.url, Source.licence) with software, voice and model licences from a bundled list in `apps/server/src/config/licences.json`
+- [ ] T067 [P] [US5] Implement the "Bronnen" screen in `apps/web/src/screens/Sources.tsx`, link it from the course overview and the settings screen; add US5 strings to `apps/web/src/i18n/nl.json`
+- [ ] T068 [US5] Show the "Concept" mark on concept chapters (data-model.md Chapter.concept) in `apps/web/src/screens/CourseOverview.tsx` and `apps/web/src/screens/Chapter.tsx`; make `npm run package:linux` fail when a chapter of a level marked in release in `targets.json` is not reviewed
+- [ ] T069 [US5] Run `npm test` and `e2e/us5-content.spec.ts` until they pass
 
 **Checkpoint**: All five stories work; content can be written and checked at scale
 
@@ -198,30 +200,31 @@ on its own. Writing the Spanish A1 content is its own phase (Phase 8), after the
 
 **Purpose**: All of Spanish A1 as reviewed chapters following the Plan Curricular A1 inventories (C12). Each chapter: ≥ 30 words with forms, ≥ 40 exercises (≥ 20% per skill, ≥ 1 placement item), grammar ≤ ~400 words, a text or dialogue, audio, sources. Each task ends with `npm run content:audio`, `npm run content:validate` (0 errors) and `npm run content:stats` for that chapter.
 
-- [ ] T068 [P] Complete chapter 1 `content/nl-es/A1/01-kennismaken.json` (greetings, ser, names, nationalities, numbers 0–10) to the targets
-- [ ] T069 [P] Write chapter 2 `content/nl-es/A1/02-getallen-en-tijd.json` (numbers to 100, days, time, ¿qué hora es?)
-- [ ] T070 [P] Write chapter 3 `content/nl-es/A1/03-familie.json` (family, tener, possessives, age)
-- [ ] T071 [P] Write chapter 4 `content/nl-es/A1/04-wonen.json` (home, rooms, hay, estar for location, prepositions of place)
-- [ ] T072 [P] Write chapter 5 `content/nl-es/A1/05-eten-en-drinken.json` (food, drinks, ordering, querer, gustar with nouns)
-- [ ] T073 [P] Write chapter 6 `content/nl-es/A1/06-dagelijks-leven.json` (daily routine, regular -ar/-er/-ir verbs, reflexive verbs, frequency)
-- [ ] T074 [P] Write chapter 7 `content/nl-es/A1/07-de-stad.json` (places in town, directions, ir a + place, imperative of common verbs)
-- [ ] T075 [P] Write chapter 8 `content/nl-es/A1/08-winkelen.json` (shops, clothes, colours, prices, demonstratives)
-- [ ] T076 [P] Write chapter 9 `content/nl-es/A1/09-vrije-tijd.json` (hobbies, sports, gustar with verbs, también/tampoco)
-- [ ] T077 [P] Write chapter 10 `content/nl-es/A1/10-reizen.json` (transport, weather, ir a + infinitive for plans, tickets)
-- [ ] T078 Remove the 001 sample level file `content/nl-es/A1.json` and its audio, keep A2–C2 sample files; run `npm test` and all e2e tests and update tests that relied on the sample A1 content
-- [ ] T079 Review: a fluent Spanish speaker reviews A1 chapters 1–10 (arranged by the project owner); apply corrections and set each chapter's data-model.md Chapter.review to `reviewed` with reviewer and date
-- [ ] T080 Release gate for SC-002: `npm run content:validate` 0 errors, `npm run content:stats` meets all A1 targets with 10/10 reviewed; record the numbers in `specs/002-course-chapters/validation.md`
+- [ ] T070 [P] Complete chapter 1 `content/nl-es/A1/01-kennismaken.json` (greetings, ser, names, nationalities, numbers 0–10) to the targets
+- [ ] T071 [P] Write chapter 2 `content/nl-es/A1/02-getallen-en-tijd.json` (numbers to 100, days, time, ¿qué hora es?)
+- [ ] T072 [P] Write chapter 3 `content/nl-es/A1/03-familie.json` (family, tener, possessives, age)
+- [ ] T073 [P] Write chapter 4 `content/nl-es/A1/04-wonen.json` (home, rooms, hay, estar for location, prepositions of place)
+- [ ] T074 [P] Write chapter 5 `content/nl-es/A1/05-eten-en-drinken.json` (food, drinks, ordering, querer, gustar with nouns)
+- [ ] T075 [P] Write chapter 6 `content/nl-es/A1/06-dagelijks-leven.json` (daily routine, regular -ar/-er/-ir verbs, reflexive verbs, frequency)
+- [ ] T076 [P] Write chapter 7 `content/nl-es/A1/07-de-stad.json` (places in town, directions, ir a + place, imperative of common verbs)
+- [ ] T077 [P] Write chapter 8 `content/nl-es/A1/08-winkelen.json` (shops, clothes, colours, prices, demonstratives)
+- [ ] T078 [P] Write chapter 9 `content/nl-es/A1/09-vrije-tijd.json` (hobbies, sports, gustar with verbs, también/tampoco)
+- [ ] T079 [P] Write chapter 10 `content/nl-es/A1/10-reizen.json` (transport, weather, ir a + infinitive for plans, tickets)
+- [ ] T080 Remove the 001 sample level file `content/nl-es/A1.json` and its audio, keep A2–C2 sample files; run `npm test` and all e2e tests and update tests that relied on the sample A1 content
+- [ ] T081 Review: a fluent Spanish speaker reviews A1 chapters 1–10 (arranged by the project owner), including that the grammar used in texts and exercises was introduced in this or an earlier chapter (FR-019) and resolving the validator's unknown-word warnings (FR-007); apply corrections and set each chapter's data-model.md Chapter.review to `reviewed` with reviewer and date
+- [ ] T082 Release gate for SC-002: `npm run content:validate` 0 errors, `npm run content:stats` meets all A1 targets with 10/10 reviewed; record the numbers in `specs/002-course-chapters/validation.md`
 
 ---
 
 ## Phase 9: Polish & Cross-Cutting Concerns
 
-- [ ] T081 [P] Extend `e2e/a11y.spec.ts` with the course overview, every chapter tab, the recall exercise and the "Bronnen" screen (axe, keyboard, 200% zoom); verify the language of parts with a screen reader in the manual run
-- [ ] T082 [P] Extend `e2e/offline.spec.ts` with a chapter (all parts and its exercises) and a mixed session with vocabulary review
-- [ ] T083 [P] Measure chapter part opening and the import time of A1 with `tools/eval/perf.ts` and record them against SC-006 and the plan in `specs/002-course-chapters/perf-results.md`
-- [ ] T084 [P] Security check: `ChapterView` and the overview never contain exercise answers, accepted answers or transcripts before answering (contract test); lesson text is never rendered as HTML; update `specs/001-multilingual-learning-core/security-review.md` with the new endpoints
-- [ ] T085 [P] Update `README.md`, `specs/001-multilingual-learning-core/contracts/content-format.md` (pointer to version 2) and the 001 data-model note on review-item keys
-- [ ] T086 Run quickstart.md W1–W12 by hand on the installed app and record the results in `specs/002-course-chapters/validation.md`
+- [ ] T083 [P] Extend `e2e/a11y.spec.ts` with the course overview, every chapter tab, the recall exercise and the "Bronnen" screen (axe, keyboard, 200% zoom); verify the language of parts with a screen reader in the manual run
+- [ ] T084 [P] Extend `e2e/offline.spec.ts` with a chapter (all parts and its exercises) and a mixed session with vocabulary review
+- [ ] T085 [P] Measure chapter part opening and the import time of A1 with `tools/eval/perf.ts` and record them against SC-006 and the plan in `specs/002-course-chapters/perf-results.md`
+- [ ] T086 [P] Security check: `ChapterView` and the overview never contain exercise answers, accepted answers or transcripts before answering (contract test); lesson text is never rendered as HTML; update `specs/001-multilingual-learning-core/security-review.md` with the new endpoints
+- [ ] T087 [P] Update `README.md`, `specs/001-multilingual-learning-core/contracts/content-format.md` (pointer to version 2) and the 001 data-model note on review-item keys
+- [ ] T088 Run the SC-005 placement study: 10 learners whose level a Spanish teacher has assessed (with the chapter they should start at) take the placement test; record recommended versus teacher's chapter and the agreement (target: same or adjacent chapter for ≥ 8) in `specs/002-course-chapters/validation.md`
+- [ ] T089 Run quickstart.md W1–W12 by hand on the installed app and record the results in `specs/002-course-chapters/validation.md`
 
 ---
 
@@ -235,9 +238,9 @@ on its own. Writing the Spanish A1 content is its own phase (Phase 8), after the
 - **US2 (Phase 4)**: after US1 (overview statuses come from chapter progress)
 - **US3 (Phase 5)**: after US1 (vocabulary review starts when the vocabulary part is opened); independent of US2
 - **US4 (Phase 6)**: after US1 and US2 (skipped chapters show in the overview)
-- **US5 (Phase 7)**: after Foundational; independent of US1–US4 except T066 (overview and chapter screens)
-- **Content (Phase 8)**: after US5 tools (T060–T063); chapters are independent of each other; T079 (human review) after all chapters; T080 last
-- **Polish (Phase 9)**: after the stories it extends; T086 last
+- **US5 (Phase 7)**: after Foundational; independent of US1–US4 except T068 (overview and chapter screens)
+- **Content (Phase 8)**: after US5 tools (T062–T065); chapters are independent of each other; T081 (human review) after all chapters; T082 last
+- **Polish (Phase 9)**: after the stories it extends; T089 last
 
 ### Within Each User Story
 
@@ -248,7 +251,7 @@ on its own. Writing the Spanish A1 content is its own phase (Phase 8), after the
 - Phase 2: T004, T006, T008 in parallel; then T005 → T007 → T011
 - US1: T014–T018 in parallel; T019, T020, T024 in parallel
 - US3 and US5 can run alongside US2 after US1
-- Phase 8: the ten chapter tasks T068–T077 are independent of each other
+- Phase 8: the ten chapter tasks T070–T079 are independent of each other
 
 ---
 
@@ -296,5 +299,5 @@ Task: "Write chapter 5 content/nl-es/A1/05-eten-en-drinken.json"
 ### Notes
 
 - Content chapters are drafted with AI assistance in the repository and stay `concept` until the
-  human review (T079); installed apps never show concept chapters (C5)
+  human review (T081); installed apps never show concept chapters (C5)
 - Commit after each phase with all tests passing (constitution)
