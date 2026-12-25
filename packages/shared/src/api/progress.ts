@@ -67,6 +67,8 @@ export const DataExport = z
     sessions: z.array(z.record(z.string(), z.unknown())),
     placementTests: z.array(z.record(z.string(), z.unknown())),
     reviewItems: z.array(z.record(z.string(), z.unknown())),
+    /** Chapter progress (002); missing in exports made before chapters existed. */
+    chapterProgress: z.array(z.record(z.string(), z.unknown())).default([]),
   })
   .strict();
 export type DataExport = z.infer<typeof DataExport>;

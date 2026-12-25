@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router';
 import { Layout } from './components/Layout.js';
 import { Chapter } from './screens/Chapter.js';
 import { CourseSelect } from './screens/CourseSelect.js';
+import { CourseOverview } from './screens/CourseOverview.js';
 import { NotFound } from './screens/NotFound.js';
 import { Placement } from './screens/Placement.js';
 import { Progress } from './screens/Progress.js';
@@ -17,6 +18,7 @@ export function AppRoutes() {
     <Layout>
       <Routes>
         <Route path="/" element={<CourseSelect />} />
+        <Route path="/courses/:courseId" element={<CourseOverview />} />
         <Route path="/chapters/:chapterId" element={<Chapter />} />
         <Route path="/session/:id" element={<Session />} />
         <Route path="/session/:id/summary" element={<Summary />} />

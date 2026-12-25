@@ -25,6 +25,7 @@ import { noReviews, selectExercises, type ReviewProvider } from './select.js';
 import { Chapter } from '../../models/chapter.js';
 import { selectChapterRound } from '../chapters/progress.js';
 import { recordChapterRound } from '../chapters/rounds.js';
+import { chapterLevelUp, levelStatuses } from '../chapters/overview.js';
 import type { ReviewService } from '../review/index.js';
 import { LEVEL_UP_SESSIONS, levelUpSuggestion } from '../progress/level-up.js';
 
@@ -198,6 +199,12 @@ export function createSessionService(deps: SessionServiceDeps) {
       (profile.courses.find((c) => c.courseId === s.courseId)?.currentLevel as Level | null) ??
       (s.level as Level);
     if (current !== s.level) return null;
+    const course = await Course.findById(s.courseId, { levels: 1, chapterLevels: 1 }).lean();
+    const courseLevels = (course?.levels ?? []) as Level[];
+    // Levels with chapters: when every chapter is finished or skipped (002 FR-011).
+    if ((course?.chapterLevels as string[] | undefined)?.includes(current)) {
+      return chapterLevelUp(current, await levelStatuses(s.courseId, current), courseLevels);
+    }
     const recent = await Session.find(
       { courseId: s.courseId, level: s.level, status: 'completed' },
       { score: 1 },
@@ -210,8 +217,7 @@ export function createSessionService(deps: SessionServiceDeps) {
       recent.map((r) => r.score?.overall ?? 0),
     );
     if (!next) return null;
-    const course = await Course.findById(s.courseId, { levels: 1 }).lean();
-    return (course?.levels as string[] | undefined)?.includes(next) ? next : null;
+    return courseLevels.includes(next) ? next : null;
   }
 
   async function exerciseIn(s: SessionDocument, exerciseId: string): Promise<Ex> {
@@ -369,22 +375,26 @@ export function createSessionService(deps: SessionServiceDeps) {
         s.status = 'completed';
         s.completedAt = now();
         await s.save();
-        s.levelUpSuggested = (await levelUpFor(s)) !== null;
-        await s.save();
         recorded = true;
       }
-      const next = s.levelUpSuggested ? await levelUpFor(s) : null;
-      const score = s.score!;
+      // Record the chapter round first: the chapter level-up rule depends on it (FR-011).
       const chapter =
         s.kind === 'chapter' && s.chapterId
           ? await recordChapterRound({
               courseId: s.courseId,
               chapterId: s.chapterId,
-              score: score.overall!,
+              score: s.score!.overall!,
               at: s.completedAt ?? now(),
               record: recorded,
             })
           : null;
+      if (recorded) {
+        s.levelUpSuggested = (await levelUpFor(s)) !== null;
+        await s.save();
+      }
+      const next = s.levelUpSuggested ? await levelUpFor(s) : null;
+      const score = s.score!;
+
       return {
         sessionId: s.id as string,
         score: {

@@ -116,3 +116,24 @@ export const ChapterRoundResult = z
   })
   .strict();
 export type ChapterRoundResult = z.infer<typeof ChapterRoundResult>;
+
+/** The course overview (FR-008, FR-009): every CEFR level with its chapters. */
+export const CourseOverview = z
+  .object({
+    courseId: CourseId,
+    levels: z.array(
+      z
+        .object({
+          level: Level,
+          /** The level has chapters (otherwise "nog niet beschikbaar"). */
+          available: z.boolean(),
+          chapters: z.array(ChapterSummary),
+          finished: z.number().int().min(0),
+        })
+        .strict(),
+    ),
+    /** The recommended next step: the first chapter not finished or skipped. */
+    nextChapterId: z.string().nullable(),
+  })
+  .strict();
+export type CourseOverview = z.infer<typeof CourseOverview>;

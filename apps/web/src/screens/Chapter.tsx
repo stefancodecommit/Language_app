@@ -12,6 +12,7 @@ import { z } from 'zod';
 import {
   ChapterProgressView,
   ChapterView,
+  CourseOverview as CourseOverviewSchema,
   CourseSummary,
   LESSON_PARTS,
   SessionView,
@@ -45,6 +46,12 @@ export function Chapter() {
   const courses = useQuery({
     queryKey: ['courses'],
     queryFn: () => api.get('/courses', z.array(CourseSummary)),
+  });
+  const courseId = chapter.data?.courseId;
+  const overview = useQuery({
+    queryKey: ['chapters', courseId],
+    queryFn: () => api.get(`/courses/${courseId}/chapters`, CourseOverviewSchema),
+    enabled: Boolean(courseId),
   });
 
   const open = useMutation({
@@ -102,6 +109,12 @@ export function Chapter() {
   const audioUrl = (path: string) => contentUrl(api.bridge.apiBase, c.courseId, path);
   const missing = LESSON_PARTS.filter((p) => !c.progress.partsOpened[p]);
   const finished = c.progress.status === 'finished';
+  // Opened ahead of the recommended next step (FR-009): allowed, with a note.
+  const order = overview.data?.levels.flatMap((l) => l.chapters) ?? [];
+  const nextStep = order.find((x) => x.id === overview.data?.nextChapterId);
+  const ahead =
+    nextStep &&
+    order.findIndex((x) => x.id === c.id) > order.findIndex((x) => x.id === nextStep.id);
 
   return (
     <>
@@ -119,6 +132,14 @@ export function Chapter() {
         )}
       </p>
       {c.concept && <p className="concept-mark">{t('chapter.concept')}</p>}
+      {ahead && (
+        <p role="note" className="ahead-note">
+          {t('chapter.ahead', { number: nextStep.number, title: nextStep.title })}{' '}
+          <Link to={`/chapters/${nextStep.id}`}>
+            {t('chapter.toChapter', { number: nextStep.number, title: nextStep.title })}
+          </Link>
+        </p>
+      )}
       <p className="chapter-goal">{c.goal}</p>
 
       <Tabs selectedKey={tab} onSelectionChange={(k: Key) => setTab(k as TabId)}>

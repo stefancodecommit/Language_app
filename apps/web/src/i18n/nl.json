@@ -39,7 +39,9 @@
     "placementOpen": "Je niveautest is nog niet af (blok {{block}}). Je antwoorden zijn bewaard.",
     "resumePlacement": "Verder met de niveautest",
     "restartPlacement": "Niveautest opnieuw beginnen",
-    "retakePlacement": "Niveautest opnieuw doen"
+    "retakePlacement": "Niveautest opnieuw doen",
+    "startChapterOne": "Begin bij hoofdstuk 1",
+    "mixed": "Gemengd oefenen"
   },
   "notFound": {
     "title": "Pagina niet gevonden",
@@ -344,7 +346,9 @@
     "done": "Hoofdstuk afgerond!",
     "notDone": "Nog niet afgerond",
     "needScore": "Je hebt een ronde met minstens 70% nodig. Je beste score is {{percent}}%.",
-    "back": "Terug naar het hoofdstuk"
+    "back": "Terug naar het hoofdstuk",
+    "ahead": "Je bent nog niet zo ver. We raden aan eerst hoofdstuk {{number}}: {{title}} te doen.",
+    "toChapter": "Naar hoofdstuk {{number}}: {{title}}"
   },
   "lesson": {
     "play": "Afspelen",
@@ -363,6 +367,23 @@
       "adverb": "bijwoord",
       "phrase": "uitdrukking",
       "other": "overig"
+    }
+  },
+  "overview": {
+    "title": "{{course}}: cursusoverzicht",
+    "continue": "Verder met hoofdstuk {{number}}: {{title}}",
+    "allDone": "Je hebt alle hoofdstukken afgerond. Blijf herhalen met gemengd oefenen.",
+    "finishedCount": "{{finished}} van {{total}} hoofdstukken afgerond",
+    "notAvailable": "Nog niet beschikbaar",
+    "concept": "concept",
+    "nextStep": "Volgende stap",
+    "link": "Cursusoverzicht",
+    "status": {
+      "finished": "Afgerond ({{percent}}%)",
+      "in-progress": "Bezig",
+      "inProgressScore": "Bezig (beste score {{percent}}%)",
+      "not-started": "Nog niet begonnen",
+      "skipped": "Overgeslagen via de niveautest"
     }
   }
 }

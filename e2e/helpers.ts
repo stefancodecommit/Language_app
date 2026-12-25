@@ -81,3 +81,21 @@ export async function answer(page: Page, how: boolean | { text: string }) {
   await page.getByRole('textbox').fill(text);
   await page.getByRole('textbox').press('Enter');
 }
+
+/**
+ * Starts a mixed practice session at `level` from the home screen. Since 002 a new learner of a
+ * course with chapters is offered "Begin bij hoofdstuk 1"; mixed practice is "Zelf een niveau
+ * kiezen" → level → "Gemengd oefenen". Waits until the course's chapters are loaded, because the
+ * buttons depend on them.
+ */
+export async function startMixed(page: Page, level: 'A1' | 'A2' = 'A1') {
+  await expect(page.getByRole('link', { name: 'Cursusoverzicht' })).toBeVisible();
+  const own = page.getByRole('button', { name: 'Zelf een niveau kiezen' });
+  if (await own.isVisible()) await own.click();
+  const names = { A1: 'A1 – Beginner', A2: 'A2 – Basis' };
+  await page.locator('label.react-aria-Radio').filter({ hasText: names[level] }).click();
+  await page.getByRole('button', { name: 'Gemengd oefenen' }).click();
+}
+
+/** Mixed practice at A1 (the 001 tests). */
+export const startMixedA1 = (page: Page) => startMixed(page, 'A1');

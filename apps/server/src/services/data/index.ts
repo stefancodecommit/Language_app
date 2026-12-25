@@ -8,6 +8,7 @@ import { EXPORT_FORMAT_VERSION, type DataExport } from '@langapp/shared';
 import { LearnerProfile } from '../../models/learner-profile.js';
 import { PlacementTest } from '../../models/placement-test.js';
 import { ReviewItem } from '../../models/review-item.js';
+import { ChapterProgress } from '../../models/chapter-progress.js';
 import { Session } from '../../models/session.js';
 
 /** Plain JSON: ObjectIds and dates become strings. */
@@ -23,11 +24,12 @@ export function createDataService(deps: {
   const now = deps.now ?? (() => new Date());
   return {
     async exportAll(): Promise<DataExport> {
-      const [profile, sessions, placementTests, reviewItems] = await Promise.all([
+      const [profile, sessions, placementTests, reviewItems, chapterProgress] = await Promise.all([
         LearnerProfile.findById('me').lean(),
         Session.find().sort({ startedAt: 1 }).lean(),
         PlacementTest.find().sort({ startedAt: 1 }).lean(),
         ReviewItem.find().sort({ courseId: 1, kind: 1, itemId: 1 }).lean(),
+        ChapterProgress.find().sort({ courseId: 1, chapterId: 1 }).lean(),
       ]);
       return {
         formatVersion: EXPORT_FORMAT_VERSION,
@@ -37,6 +39,7 @@ export function createDataService(deps: {
         sessions: plain(sessions) as unknown as Record<string, unknown>[],
         placementTests: plain(placementTests) as unknown as Record<string, unknown>[],
         reviewItems: plain(reviewItems) as unknown as Record<string, unknown>[],
+        chapterProgress: plain(chapterProgress) as unknown as Record<string, unknown>[],
       };
     },
 
@@ -46,6 +49,7 @@ export function createDataService(deps: {
         Session.deleteMany({}),
         PlacementTest.deleteMany({}),
         ReviewItem.deleteMany({}),
+        ChapterProgress.deleteMany({}),
       ]);
       rmSync(deps.recordingsDir, { recursive: true, force: true });
       rmSync(deps.tmpDir, { recursive: true, force: true });

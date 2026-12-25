@@ -3,6 +3,7 @@
  * microphone (LANGAPP_FAKE_SPEECH=1). Covers acceptance scenarios 1–4 and 6, quickstart V1–V4.
  */
 import type { Page } from '@playwright/test';
+import { startMixedA1 } from './helpers.js';
 import { test, expect } from './fixtures/app.js';
 
 const SKILL_NAMES = ['Lezen', 'Schrijven', 'Luisteren', 'Spreken'];
@@ -77,7 +78,7 @@ test('US1: choose Spanish and a level, practise a mixed session, see the score',
   await expect(levels).toHaveCount(6);
   await expect(page.getByRole('radio', { name: 'A1 – Beginner' })).toBeChecked();
 
-  await page.getByRole('button', { name: 'Start oefensessie' }).click();
+  await page.getByRole('button', { name: 'Gemengd oefenen' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Oefensessie' })).toBeVisible();
 
   // Scenario 2: 10–20 exercises from at least three skills.
@@ -105,7 +106,7 @@ test('US1: choose Spanish and a level, practise a mixed session, see the score',
 
 test('US1: an unfinished session is resumed where the learner left off', async ({ page }) => {
   await skipSetup(page);
-  await page.getByRole('button', { name: 'Begin bij A1' }).click();
+  await startMixedA1(page);
   const progress = page.getByRole('progressbar', { name: 'Voortgang sessie' });
   await expect(progress).toHaveAttribute('aria-valuetext', /^Oefening 1 van/);
 
@@ -128,7 +129,7 @@ test('US1: an unfinished session is resumed where the learner left off', async (
     .getByRole('link', { name: 'Oefenen' })
     .click();
 
-  await page.getByRole('button', { name: 'Start oefensessie' }).click();
+  await page.getByRole('button', { name: 'Gemengd oefenen' }).click();
   await expect(page.getByText('Je gaat verder waar je gebleven was.')).toBeVisible();
   await expect(progress).toHaveAttribute('aria-valuetext', /^Oefening 2 van/);
 });

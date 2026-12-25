@@ -152,7 +152,9 @@ test('every screen passes axe and works at 200% zoom; US1 and US2 by keyboard on
     await expect(page.getByRole('heading', { level: 1, name: 'Oefenen' })).toBeVisible();
     await checkScreen(app, page, 'Oefenen (nieuwe cursus)');
 
-    await tabTo(page, isButton('Begin bij A1'), 'Begin bij A1');
+    await tabTo(page, isButton('Zelf een niveau kiezen'), 'Zelf een niveau kiezen');
+    await page.keyboard.press('Enter');
+    await tabTo(page, isButton('Gemengd oefenen'), 'Gemengd oefenen');
     await page.keyboard.press('Enter');
     const progress = page.getByRole('progressbar', { name: 'Voortgang sessie' });
     await expect(progress).toBeVisible();

@@ -24,6 +24,7 @@ const exported: DataExport = {
   sessions: [{ _id: 's1' }],
   placementTests: [],
   reviewItems: [],
+  chapterProgress: [],
 };
 
 describe('settings screen', () => {

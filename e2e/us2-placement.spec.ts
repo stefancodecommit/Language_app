@@ -16,9 +16,20 @@ async function takePlacement(page: Page, knows: Level | null) {
     const card = page.locator('.exercise-card');
     await expect(card.or(result)).toBeVisible();
     if (await result.isVisible()) return;
-    const position = (await page.locator('.placement-status p').first().textContent()) ?? '';
+    // Right after the last answer the old question can still be visible while the app moves to
+    // the result: then look again.
+    const position = await page
+      .locator('.placement-status p')
+      .first()
+      .textContent({ timeout: 2000 })
+      .catch(() => null);
+    if (position === null) continue;
     expect(position).toMatch(/^Blok \d \(maximaal 8\)/);
-    const level = (await card.getAttribute('data-exercise-id'))!.split('.')[1] as Level;
+    const exerciseId = await card
+      .getAttribute('data-exercise-id', { timeout: 2000 })
+      .catch(() => null);
+    if (exerciseId === null) continue;
+    const level = exerciseId.split('.')[1] as Level;
     await answer(page, knows !== null && levelIndex(level) <= levelIndex(knows));
     const status = page.locator('.feedback-result');
     await expect(status).toBeVisible();
@@ -37,7 +48,7 @@ test('US2/V5: placement right up to B1 recommends B1; accepting opens the course
 }) => {
   await skipSetup(page);
   // Scenario 1: a course not yet started offers the test or a start at A1.
-  await expect(page.getByRole('button', { name: 'Begin bij A1' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Begin bij hoofdstuk 1' })).toBeVisible();
   await expect(page.getByText(/geen tijdslimiet/)).toHaveCount(0);
   await page.getByRole('button', { name: 'Niveautest doen (± 25 minuten)' }).click();
   await expect(page.getByText(/geen tijdslimiet/)).toBeVisible();

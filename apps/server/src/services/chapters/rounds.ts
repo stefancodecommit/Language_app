@@ -3,7 +3,6 @@
  * and recording chapter rounds. Used by the chapter service and the session service.
  */
 import {
-  LEVELS,
   type ChapterProgressView,
   type ChapterRoundResult,
   type Level,
@@ -12,31 +11,18 @@ import {
 import { Chapter } from '../../models/chapter.js';
 import { ChapterProgress } from '../../models/chapter-progress.js';
 import { applyChapterEvent, partsMissing, type ProgressState } from './progress.js';
+import { orderChapters } from './overview.js';
 
 /** All chapter ids of a course in learning order (level, then number). */
 export async function chapterOrder(courseId: string): Promise<string[]> {
   const chapters = await Chapter.find({ courseId }, { level: 1, number: 1 }).lean();
-  return chapters
-    .sort(
-      (a, b) =>
-        LEVELS.indexOf(a.level as Level) - LEVELS.indexOf(b.level as Level) || a.number - b.number,
-    )
-    .map((c) => c._id as string);
+  return orderChapters(
+    chapters.map((c) => ({ id: c._id as string, level: c.level as Level, number: c.number })),
+  ).map((c) => c.id);
 }
 
 /** The first chapter that is neither finished nor skipped (FR-009). */
-export async function nextStepChapterId(courseId: string): Promise<string | null> {
-  const order = await chapterOrder(courseId);
-  const done = new Set(
-    (
-      await ChapterProgress.find(
-        { courseId, status: { $in: ['finished', 'skipped'] } },
-        { chapterId: 1 },
-      ).lean()
-    ).map((p) => p.chapterId),
-  );
-  return order.find((id) => !done.has(id)) ?? null;
-}
+export { nextStep as nextStepChapterId } from './overview.js';
 
 export async function neighbours(courseId: string, chapterId: string) {
   const order = await chapterOrder(courseId);

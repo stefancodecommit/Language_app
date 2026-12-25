@@ -6,7 +6,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect, launchApp } from './fixtures/app.js';
-import { answer, currentItem } from './helpers.js';
+import { answer, currentItem, startMixedA1 } from './helpers.js';
 
 test('works fully offline: session with speaking, placement block, explanation', async ({
   dataDir,
@@ -33,7 +33,7 @@ test('works fully offline: session with speaking, placement block, explanation',
     await expect(page.getByRole('heading', { level: 1, name: 'Oefenen' })).toBeVisible();
 
     // A full practice session, with speaking and one explanation.
-    await page.getByRole('button', { name: 'Begin bij A1' }).click();
+    await startMixedA1(page);
     const progress = page.getByRole('progressbar', { name: 'Voortgang sessie' });
     await expect(progress).toBeVisible();
     const total = Number(/van (\d+)/.exec((await progress.getAttribute('aria-valuetext'))!)![1]);

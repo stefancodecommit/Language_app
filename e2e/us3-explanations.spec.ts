@@ -4,7 +4,7 @@
  */
 import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures/app.js';
-import { answer, currentItem, skipSetup } from './helpers.js';
+import { answer, currentItem, skipSetup, startMixedA1 } from './helpers.js';
 
 const isTyped = (type: string) =>
   type === 'translate' || type === 'text-answer' || type === 'dictation';
@@ -26,7 +26,7 @@ test('US3/V7–V8: explain a mistake in Dutch; also-acceptable answers; explanat
   page,
 }) => {
   await skipSetup(page);
-  await page.getByRole('button', { name: 'Begin bij A1' }).click();
+  await startMixedA1(page);
 
   let explained = false;
   let alternative = false;

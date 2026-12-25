@@ -6,10 +6,11 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Button, Label, Radio, RadioGroup } from 'react-aria-components';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
 import {
+  CourseOverview,
   CourseSummary,
   LearnerProfileView,
   PlacementHistory,
@@ -64,6 +65,33 @@ export function CourseSelect() {
   });
   const openTest = placement.data?.inProgress ?? null;
   const isNew = !entry?.currentLevel;
+
+  // Courses with chapters (002): the next chapter is the main way forward.
+  const overview = useQuery({
+    queryKey: ['chapters', courseId],
+    queryFn: () => api.get(`/courses/${courseId}/chapters`, CourseOverview),
+    enabled: Boolean(courseId),
+    retry: false,
+  });
+  const chapterList = overview.data?.levels.flatMap((l) => l.chapters) ?? [];
+  const hasChapters = chapterList.length > 0;
+  const nextChapter = chapterList.find((c) => c.id === overview.data?.nextChapterId);
+  const firstChapter = chapterList[0];
+  const firstLevel = overview.data?.levels.find((l) => l.available)?.level;
+
+  const startChapterOne = useMutation({
+    mutationFn: async () => {
+      if (!courseId || !firstChapter || !firstLevel) return;
+      await api.put(`/profile/courses/${courseId}/level`, LearnerProfileView, {
+        level: firstLevel,
+      });
+      if (profile.data?.activeCourseId !== courseId) {
+        await api.patch('/profile', LearnerProfileView, { activeCourseId: courseId });
+      }
+      void queryClient.invalidateQueries({ queryKey: ['profile'] });
+      void navigate(`/chapters/${firstChapter.id}`);
+    },
+  });
 
   const startPlacement = useMutation({
     mutationFn: async (opts: { restart: boolean }) => {
@@ -172,16 +200,39 @@ export function CourseSelect() {
                     {t('home.takePlacement')}
                   </Button>
                 )}
-                {course.levels.includes('A1') && (
-                  <Button onPress={() => start.mutate('A1')} isDisabled={start.isPending}>
-                    {t('home.startAtA1')}
+                {hasChapters && firstChapter ? (
+                  <Button
+                    onPress={() => startChapterOne.mutate()}
+                    isDisabled={startChapterOne.isPending}
+                  >
+                    {t('home.startChapterOne')}
                   </Button>
+                ) : (
+                  course.levels.includes('A1') && (
+                    <Button onPress={() => start.mutate('A1')} isDisabled={start.isPending}>
+                      {t('home.startAtA1')}
+                    </Button>
+                  )
                 )}
                 <Button onPress={() => setOwnLevel(true)}>{t('home.chooseOwnLevel')}</Button>
+                {hasChapters && <Link to={`/courses/${courseId}`}>{t('overview.link')}</Link>}
               </div>
             </>
           ) : (
             <>
+              {hasChapters && (
+                <div className="actions">
+                  {nextChapter && (
+                    <Link className="button-link primary" to={`/chapters/${nextChapter.id}`}>
+                      {t('overview.continue', {
+                        number: nextChapter.number,
+                        title: nextChapter.title,
+                      })}
+                    </Link>
+                  )}
+                  <Link to={`/courses/${courseId}`}>{t('overview.link')}</Link>
+                </div>
+              )}
               {course && (
                 <RadioGroup
                   value={chosen ?? null}
@@ -209,10 +260,14 @@ export function CourseSelect() {
               <div className="actions">
                 <Button
                   type="submit"
-                  className="react-aria-Button primary"
+                  className={hasChapters ? 'react-aria-Button' : 'react-aria-Button primary'}
                   isDisabled={!chosen || start.isPending}
                 >
-                  {start.isPending ? t('home.starting') : t('home.start')}
+                  {start.isPending
+                    ? t('home.starting')
+                    : hasChapters
+                      ? t('home.mixed')
+                      : t('home.start')}
                 </Button>
                 {!openTest && !isNew && (
                   <Button

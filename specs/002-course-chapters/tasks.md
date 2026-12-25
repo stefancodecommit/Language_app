@@ -97,19 +97,19 @@ on its own. Writing the Spanish A1 content is its own phase (Phase 8), after the
 
 ### Tests for User Story 2 ⚠️ (write first, must fail)
 
-- [ ] T027 [P] [US2] Write unit tests in `apps/server/tests/unit/next-step.test.ts`: next step is the first chapter not finished or skipped in level and number order; chapters inserted later do not change it for finished ones (stable ids); level-up when every chapter of the current level is finished or skipped (FR-011), never past C2, and the 001 rule only for levels without chapters
-- [ ] T028 [P] [US2] Write integration tests in `apps/server/tests/integration/course-overview.test.ts`: `GET /courses/:courseId/chapters` lists levels with chapters, statuses, finished counts and `nextChapterId`; levels without chapters are `available: false`; progress survives a restart and a content re-import with a renumbered chapter; export contains `chapterProgress` and delete removes it (FR-012)
-- [ ] T029 [P] [US2] Write component tests in `apps/web/tests/course-overview.test.tsx`: statuses as text and icon (not colour only), next step highlighted and focusable, "nog niet beschikbaar" levels, the note when opening a later chapter, the "Verder met hoofdstuk …" action on the home screen; no axe violations
-- [ ] T030 [P] [US2] Write the end-to-end test `e2e/us2-overview.spec.ts` covering US2 acceptance scenarios 1–5 and quickstart W4–W5
+- [X] T027 [P] [US2] Write unit tests in `apps/server/tests/unit/next-step.test.ts`: next step is the first chapter not finished or skipped in level and number order; chapters inserted later do not change it for finished ones (stable ids); level-up when every chapter of the current level is finished or skipped (FR-011), never past C2, and the 001 rule only for levels without chapters
+- [X] T028 [P] [US2] Write integration tests in `apps/server/tests/integration/course-overview.test.ts`: `GET /courses/:courseId/chapters` lists levels with chapters, statuses, finished counts and `nextChapterId`; levels without chapters are `available: false`; progress survives a restart and a content re-import with a renumbered chapter; export contains `chapterProgress` and delete removes it (FR-012)
+- [X] T029 [P] [US2] Write component tests in `apps/web/tests/course-overview.test.tsx`: statuses as text and icon (not colour only), next step highlighted and focusable, "nog niet beschikbaar" levels, the note when opening a later chapter, the "Verder met hoofdstuk …" action on the home screen; no axe violations
+- [X] T030 [P] [US2] Write the end-to-end test `e2e/us2-overview.spec.ts` covering US2 acceptance scenarios 1–5 and quickstart W4–W5
 
 ### Implementation for User Story 2
 
-- [ ] T031 [P] [US2] Define `CourseOverview` in `packages/shared/src/api/chapters.ts` per contracts/local-api.md
-- [ ] T032 [US2] Implement the overview and next-step logic in `apps/server/src/services/chapters/overview.ts` and `GET /courses/:courseId/chapters` in `apps/server/src/routes/chapters.ts`
-- [ ] T033 [US2] Apply the chapter level-up rule (FR-011) in `apps/server/src/services/sessions/index.ts` on completion, keeping `apps/server/src/services/progress/level-up.ts` for levels without chapters
-- [ ] T034 [US2] Include ChapterProgress in export and delete in `apps/server/src/services/data/index.ts` and `DataExport` in `packages/shared/src/api/progress.ts`
-- [ ] T035 [P] [US2] Implement the course overview screen in `apps/web/src/screens/CourseOverview.tsx` and route `/courses/:courseId`; add "Verder met hoofdstuk …", "Gemengd oefenen" and "Cursusoverzicht" to `apps/web/src/screens/CourseSelect.tsx`; the later-chapter note in `apps/web/src/screens/Chapter.tsx`
-- [ ] T036 [US2] Add US2 strings to `apps/web/src/i18n/nl.json` and run `npm test` and `e2e/us2-overview.spec.ts` until they pass
+- [X] T031 [P] [US2] Define `CourseOverview` in `packages/shared/src/api/chapters.ts` per contracts/local-api.md
+- [X] T032 [US2] Implement the overview and next-step logic in `apps/server/src/services/chapters/overview.ts` and `GET /courses/:courseId/chapters` in `apps/server/src/routes/chapters.ts`
+- [X] T033 [US2] Apply the chapter level-up rule (FR-011) in `apps/server/src/services/sessions/index.ts` on completion, keeping `apps/server/src/services/progress/level-up.ts` for levels without chapters
+- [X] T034 [US2] Include ChapterProgress in export and delete in `apps/server/src/services/data/index.ts` and `DataExport` in `packages/shared/src/api/progress.ts`
+- [X] T035 [P] [US2] Implement the course overview screen in `apps/web/src/screens/CourseOverview.tsx` and route `/courses/:courseId`; add "Verder met hoofdstuk …", "Gemengd oefenen" and "Cursusoverzicht" to `apps/web/src/screens/CourseSelect.tsx`; the later-chapter note in `apps/web/src/screens/Chapter.tsx`
+- [X] T036 [US2] Add US2 strings to `apps/web/src/i18n/nl.json` and run `npm test` and `e2e/us2-overview.spec.ts` until they pass
 
 **Checkpoint**: US1 and US2 work; the learner sees and follows the path
 

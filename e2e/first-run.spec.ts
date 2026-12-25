@@ -10,7 +10,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test, expect, launchApp } from './fixtures/app.js';
-import { answer, currentItem } from './helpers.js';
+import { answer, currentItem, startMixedA1 } from './helpers.js';
 
 const MB = 1024 * 1024;
 const files = {
@@ -99,7 +99,7 @@ test('first start: download in the background, practise within 2 minutes', async
     await expect(page.getByRole('progressbar').first()).toBeVisible();
     // Leave right away; the download continues in the background.
     await page.getByRole('button', { name: 'Verder naar oefenen' }).click();
-    await page.getByRole('button', { name: 'Begin bij A1' }).click();
+    await startMixedA1(page);
 
     const progress = page.getByRole('progressbar', { name: 'Voortgang sessie' });
     await expect(progress).toBeVisible();
