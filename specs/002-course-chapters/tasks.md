@@ -218,11 +218,11 @@ on its own. Writing the Spanish A1 content is its own phase (Phase 8), after the
 
 ## Phase 9: Polish & Cross-Cutting Concerns
 
-- [ ] T083 [P] Extend `e2e/a11y.spec.ts` with the course overview, every chapter tab, the recall exercise and the "Bronnen" screen (axe, keyboard, 200% zoom); verify the language of parts with a screen reader in the manual run
-- [ ] T084 [P] Extend `e2e/offline.spec.ts` with a chapter (all parts and its exercises) and a mixed session with vocabulary review
-- [ ] T085 [P] Measure chapter part opening and the import time of A1 with `tools/eval/perf.ts` and record them against SC-006 and the plan in `specs/002-course-chapters/perf-results.md`
-- [ ] T086 [P] Security check: `ChapterView` and the overview never contain exercise answers, accepted answers or transcripts before answering (contract test); lesson text is never rendered as HTML; update `specs/001-multilingual-learning-core/security-review.md` with the new endpoints
-- [ ] T087 [P] Update `README.md`, `specs/001-multilingual-learning-core/contracts/content-format.md` (pointer to version 2) and the 001 data-model note on review-item keys
+- [X] T083 [P] Extend `e2e/a11y.spec.ts` with the course overview, every chapter tab, the recall exercise and the "Bronnen" screen (axe, keyboard, 200% zoom); verify the language of parts with a screen reader in the manual run
+- [X] T084 [P] Extend `e2e/offline.spec.ts` with a chapter (all parts and its exercises) and a mixed session with vocabulary review
+- [X] T085 [P] Measure chapter part opening and the import time of A1 with `tools/eval/perf.ts` and record them against SC-006 and the plan in `specs/002-course-chapters/perf-results.md`
+- [X] T086 [P] Security check: `ChapterView` and the overview never contain exercise answers, accepted answers or transcripts before answering (contract test); lesson text is never rendered as HTML; update `specs/001-multilingual-learning-core/security-review.md` with the new endpoints
+- [X] T087 [P] Update `README.md`, `specs/001-multilingual-learning-core/contracts/content-format.md` (pointer to version 2) and the 001 data-model note on review-item keys
 - [ ] T088 Run the SC-005 placement study: 10 learners whose level a Spanish teacher has assessed (with the chapter they should start at) take the placement test; record recommended versus teacher's chapter and the agreement (target: same or adjacent chapter for ≥ 8) in `specs/002-course-chapters/validation.md`
 - [ ] T089 Run quickstart.md W1–W12 by hand on the installed app and record the results in `specs/002-course-chapters/validation.md`
 

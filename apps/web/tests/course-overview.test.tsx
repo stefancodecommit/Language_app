@@ -115,9 +115,34 @@ describe('home screen with chapters', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
+  it('does not treat a learner who started through the overview as new', async () => {
+    const { client } = fakeApi({
+      'GET /courses': () => courses,
+      // No level was ever chosen, but chapter 1 is finished.
+      'GET /profile': () => profile({ courses: [], activeCourseId: null }),
+      'GET /courses/nl-es/placement': () => ({ results: [], inProgress: null }),
+      'GET /courses/nl-es/chapters': () => overview,
+    });
+    renderRoute('/', client);
+    expect(
+      await screen.findByRole('link', { name: 'Verder met hoofdstuk 2: Getallen' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Gemengd oefenen' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Begin bij hoofdstuk 1' })).toBeNull();
+    expect(screen.queryByText(/Nieuw in deze cursus/)).toBeNull();
+  });
+
   it('starts a new learner at chapter 1', async () => {
     const user = userEvent.setup();
-    const fresh = { ...overview, nextChapterId: 'nl-es.A1.kennismaken' };
+    const fresh: CourseOverview = {
+      ...overview,
+      levels: overview.levels.map((l) => ({
+        ...l,
+        chapters: l.chapters.map((c) => ({ ...c, status: 'not-started', bestScore: null })),
+        finished: 0,
+      })),
+      nextChapterId: 'nl-es.A1.kennismaken',
+    };
     const { client, calls } = fakeApi({
       'GET /courses': () => courses,
       'GET /profile': () => profile({ courses: [], activeCourseId: null }),

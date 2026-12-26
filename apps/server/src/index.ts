@@ -69,7 +69,10 @@ export async function main(): Promise<void> {
   await connectDb(requireEnv('LANGAPP_DB_URI'), {
     credentialsFile: process.env.LANGAPP_DB_CREDENTIALS,
   });
+  const importStart = performance.now();
   const result = await importContent(contentDir);
+  // Read by tools/eval/perf.ts.
+  console.log(`content import: ${Math.round(performance.now() - importStart)} ms`);
   for (const c of result.courses.filter((c) => c.status === 'rejected')) {
     console.error(`content rejected: ${c.courseId}\n  ${c.issues.map((i) => i.text).join('\n  ')}`);
   }

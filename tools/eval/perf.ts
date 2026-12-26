@@ -2,17 +2,20 @@
  * Performance measurement (T122; plan "Performance Goals", SC-003). Launches the built app on a
  * fresh data folder and measures:
  *   - startup: launch until the first screen is shown (goal < 10 s),
+ *   - content import on the first start (part of startup) and when nothing changed,
+ *   - chapters (002 SC-006): opening each part and starting the exercises (goal < 2 s),
  *   - answer feedback: time per answer request (goal p95 < 2 s),
  *   - explanation: first text and completion (goal p95 < 2 s / < 10 s) — needs the real model,
  *   - speech recognition of a 5 s answer (goal < 3 s) — needs the real speech model.
  * Usage: npm run build && npm run eval:perf [-- --models <folder with downloaded models>]
- * Prints JSON; record the numbers in specs/001-multilingual-learning-core/perf-results.md.
+ * Prints JSON; record the numbers in specs/001-multilingual-learning-core/perf-results.md
+ * and specs/002-course-chapters/perf-results.md.
  */
 import { cpSync, existsSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { cpus, totalmem, tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { _electron as electron } from '@playwright/test';
+import { _electron as electron, type ElectronApplication, type Page } from '@playwright/test';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const root = resolve(here, '../..');
@@ -25,6 +28,58 @@ export function p95(values: number[]): number {
 
 type InPage = { langapp: { apiBase: string; token: string } };
 
+/** The import time that the server logs while the app starts. */
+function importTime(app: ElectronApplication): Promise<number> {
+  return new Promise((done) => {
+    let text = '';
+    app.process().stdout!.on('data', (d: Buffer) => {
+      text += d.toString();
+      const m = /content import: (\d+) ms/.exec(text);
+      if (m) done(Number(m[1]));
+    });
+  });
+}
+
+/** Opens every chapter as a learner does; milliseconds from click until the content shows. */
+async function measureChapters(page: Page) {
+  const origin = new URL(page.url()).origin;
+  const times = {
+    grammar: [] as number[],
+    vocabulary: [] as number[],
+    text: [] as number[],
+    exercises: [] as number[],
+  };
+  const timed = async (into: number[], action: () => Promise<unknown>, shown: string) => {
+    const start = performance.now();
+    await action();
+    await page.locator(shown).first().waitFor();
+    into.push(performance.now() - start);
+  };
+  const links = page.locator('.chapter-list a');
+  // The first start shows the setup screen until it is finished or skipped.
+  await page.getByRole('button', { name: 'Nu overslaan' }).click();
+  await page.getByRole('link', { name: 'Cursusoverzicht' }).click();
+  await links.first().waitFor();
+  const count = await links.count();
+  for (let i = 0; i < count; i++) {
+    await page.goto(`${origin}/courses/nl-es`);
+    await links.nth(i).waitFor();
+    const tab = (name: string) => page.getByRole('tab', { name }).click();
+    await timed(times.grammar, () => links.nth(i).click(), '.lesson-blocks');
+    await timed(times.vocabulary, () => tab('Woorden'), '.vocabulary li');
+    await timed(times.text, () => tab('Tekst'), 'button[aria-label="Tekst afspelen"]');
+    await tab('Oefenen');
+    const start = page.getByRole('button', { name: 'Start oefenen' });
+    await timed(times.exercises, () => start.click(), '.exercise-card');
+  }
+  return Object.fromEntries(
+    Object.entries(times).map(([part, t]) => [
+      part,
+      { samples: t.length, p95Ms: p95(t), maxMs: Math.round(Math.max(...t)) },
+    ]),
+  );
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const modelsArg = args.includes('--models') ? args[args.indexOf('--models') + 1] : undefined;
@@ -35,10 +90,18 @@ async function main() {
   }
 
   const t0 = performance.now();
-  const app = await electron.launch({
-    args: [join(root, 'apps/desktop')],
-    env: { ...process.env, LANGAPP_DATA_DIR: dataDir, LANGAPP_TEST_WINDOW: '1' },
-  });
+  const launch = () =>
+    electron.launch({
+      args: [join(root, 'apps/desktop')],
+      env: {
+        ...process.env,
+        LANGAPP_DATA_DIR: dataDir,
+        LANGAPP_TEST_WINDOW: '1',
+        LANGAPP_INCLUDE_CONCEPT: '1',
+      },
+    });
+  const app = await launch();
+  const firstImport = importTime(app);
   const page = await app.firstWindow();
   await page.getByRole('heading', { level: 1 }).waitFor({ timeout: 60_000 });
   const startupMs = Math.round(performance.now() - t0);
@@ -144,7 +207,14 @@ async function main() {
       return { firstTextMs, totalMs };
     });
   }
+  const chapters = await measureChapters(page);
   await app.close();
+
+  // A second start, with the same content.
+  const again = await launch();
+  const unchangedMs = await importTime(again);
+  await (await again.firstWindow()).getByRole('heading', { level: 1 }).waitFor();
+  await again.close();
   rmSync(dataDir, { recursive: true, force: true });
 
   // Speech recognition of a 5 s answer, if the real speech model was given.
@@ -176,6 +246,8 @@ async function main() {
       memoryGb: Math.round(totalmem() / 1024 ** 3),
     },
     startupMs,
+    contentImport: { firstStartMs: await firstImport, unchangedMs },
+    chapters,
     feedback: {
       samples: feedbackMs.length,
       p95Ms: p95(feedbackMs),

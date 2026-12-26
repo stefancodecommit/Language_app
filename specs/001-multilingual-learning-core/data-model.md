@@ -115,6 +115,10 @@ Older placement tests are kept for history (US2 scenario 4).
 
 ### ReviewItem
 
+> **Changed in 002**: the key is `{ courseId, kind, itemId }` instead of `{ courseId, exerciseId }`.
+> `kind` is `exercise` or `vocabulary`; for exercises `itemId` is the former `exerciseId` (migrated
+> when the app starts). See [002 data-model.md](../002-course-chapters/data-model.md#reviewitem-changed).
+
 | Field | Type | Rules |
 |---|---|---|
 | `_id` | ObjectId | |

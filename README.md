@@ -7,13 +7,20 @@ progress never leaves your machine.
 **First release:** Dutch → Spanish, levels A1–C2. Portuguese, French, Hungarian and Japanese
 follow later as content-only additions.
 
+**Content status:** Spanish A1 is written as ten chapters that a fluent speaker still has to review;
+A2–C2 have 20 sample exercises each. Unreviewed chapters are marked "Concept" and are left out of the
+installed app.
+
 ## What it does
 
-- **Mixed practice sessions** with reading, writing, listening and speaking exercises, instant
+- **Courses in chapters**: a grammar explanation in Dutch, new words and a text or dialogue with
+  audio, and exercises. The course overview shows what is finished and what comes next.
+- **Mixed practice sessions** from the chapters you have opened, with reading, writing, listening and speaking exercises, instant
   feedback and a score per skill.
-- **Placement test** that adapts to your answers and recommends a starting level.
+- **Placement test** that adapts to your answers and recommends a starting level
+  and chapter.
 - **Mistake explanations** in Dutch from an AI model that runs locally.
-- **Progress tracking** with spaced-repetition review of earlier mistakes.
+- **Progress tracking** with spaced-repetition review of earlier mistakes and learned words.
 
 ## Prerequisites
 
@@ -41,13 +48,15 @@ npm run content:stats       # chapters, words and exercises per level, against t
 npm run content:new-chapter -- A1 familie   # start the next chapter, with TODO placeholders
 npm run eval:explanations   # 50 real mistakes through the local AI → review sheet (SC-003, SC-004)
 npm run eval:speech         # labelled recordings through speech recognition (SC-008)
-npm run eval:perf           # startup, feedback, explanation and speech timings
+npm run eval:perf           # startup, chapter, feedback, explanation and speech timings
 npm run package:linux       # AppImage and .deb in apps/desktop/release/
                             # (fails until every chapter of a level in release is reviewed)
 ```
 
 Full setup, test commands and validation scenarios:
-[specs/001-multilingual-learning-core/quickstart.md](specs/001-multilingual-learning-core/quickstart.md).
+[specs/001-multilingual-learning-core/quickstart.md](specs/001-multilingual-learning-core/quickstart.md)
+and, for chapters, [specs/002-course-chapters/quickstart.md](specs/002-course-chapters/quickstart.md).
+How to write a chapter: [specs/002-course-chapters/contracts/content-format.md](specs/002-course-chapters/contracts/content-format.md).
 
 ## How this project is built
 

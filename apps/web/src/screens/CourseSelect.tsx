@@ -64,7 +64,6 @@ export function CourseSelect() {
     enabled: Boolean(courseId),
   });
   const openTest = placement.data?.inProgress ?? null;
-  const isNew = !entry?.currentLevel;
 
   // Courses with chapters (002): the next chapter is the main way forward.
   const overview = useQuery({
@@ -75,6 +74,8 @@ export function CourseSelect() {
   });
   const chapterList = overview.data?.levels.flatMap((l) => l.chapters) ?? [];
   const hasChapters = chapterList.length > 0;
+  // Without a chosen level a course is new, unless the learner started through the overview.
+  const isNew = !entry?.currentLevel && chapterList.every((c) => c.status === 'not-started');
   const nextChapter = chapterList.find((c) => c.id === overview.data?.nextChapterId);
   const firstChapter = chapterList[0];
   const firstLevel = overview.data?.levels.find((l) => l.available)?.level;
@@ -184,7 +185,9 @@ export function CourseSelect() {
             </div>
           )}
 
-          {isNew && !ownLevel && course ? (
+          {!entry?.currentLevel && overview.isLoading ? (
+            <p>{t('app.loading')}</p>
+          ) : isNew && !ownLevel && course ? (
             <>
               <p>{t('home.newCourseIntro', { course: course.name })}</p>
               {(start.error ?? startPlacement.error) && (
@@ -251,7 +254,7 @@ export function CourseSelect() {
               <p id="level-help" className="hint">
                 {entry?.currentLevel
                   ? t('home.currentLevel', { level: entry.currentLevel })
-                  : t('home.newCourse')}
+                  : isNew && t('home.newCourse')}
               </p>
 
               {(start.error ?? startPlacement.error) && (

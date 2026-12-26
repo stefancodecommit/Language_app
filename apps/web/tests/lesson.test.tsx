@@ -232,4 +232,39 @@ describe('chapter screen', () => {
     expect(await screen.findByText(/Concept: nog niet nagekeken/)).toBeInTheDocument();
     expect(screen.getByText(/Afgerond/)).toBeInTheDocument();
   });
+
+  it('shows HTML in any lesson text as plain text (002 T086)', async () => {
+    const html = '<img src="x" onerror="alert(1)">';
+    const c = chapter();
+    c.title = html;
+    c.goal = html;
+    c.lesson.grammar = {
+      title: html,
+      blocks: [
+        { type: 'p', text: `${html} {{${html}}}` },
+        { type: 'list', items: [html] },
+        { type: 'table', head: [html], rows: [[html]] },
+        { type: 'example', target: html, translation: html },
+        { type: 'tip', text: html },
+      ],
+    };
+    Object.assign(c.lesson.vocabulary[0]!, { term: html, meaning: html });
+    c.lesson.vocabulary[0]!.example.text = html;
+    c.lesson.text.title = html;
+    c.lesson.text.lines = [{ speaker: html, text: html, translation: html }];
+    const user = userEvent.setup();
+    const { client } = fakeApi({
+      [`GET /chapters/${ID}`]: () => c,
+      'GET /courses': () => courses,
+      [`POST /chapters/${ID}/parts/grammar/opened`]: () => progress(),
+      [`POST /chapters/${ID}/parts/vocabulary/opened`]: () => progress(),
+      [`POST /chapters/${ID}/parts/text/opened`]: () => progress(),
+    });
+    const { container } = renderRoute(`/chapters/${ID}`, client);
+    for (const tab of ['Uitleg', 'Woorden', 'Tekst']) {
+      await user.click(await screen.findByRole('tab', { name: tab }));
+      expect(screen.getByRole('tabpanel').textContent).toContain(html);
+      expect(container.querySelector('img')).toBeNull();
+    }
+  });
 });

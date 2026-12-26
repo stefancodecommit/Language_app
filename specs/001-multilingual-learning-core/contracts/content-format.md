@@ -7,6 +7,11 @@ added by creating a folder that follows this format — no code change. The auth
 is the Zod schema in `packages/shared/src/content/schema.ts`, also exported as
 `content/schema.json`.
 
+> **Version 2**: chapters (lessons, vocabulary, texts, sources, review status) are described in
+> [002 content-format.md](../../002-course-chapters/contracts/content-format.md). This document
+> (version 1) still applies to level files such as `A2.json` and to the manifest; a level folder with
+> chapters (`A1/`) takes the place of its level file.
+
 ## Folder layout
 
 ```text

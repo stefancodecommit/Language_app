@@ -216,6 +216,18 @@ describe('course folder warnings and errors (rules 13–14)', () => {
       (dir) => rmSync(join(dir, 'nl-es/audio/A1/familie/v002.ogg')),
     ));
 
+  it.each(['javascript:alert(1)', 'http://example.org', 'tatoeba'])(
+    'refuses %s as the address of a source',
+    (url) =>
+      withCourse(
+        (c) => (c.sources[0].url = url),
+        (dir) =>
+          expect(read(dir).chapterIssues.map(formatIssue)).toEqual([
+            'nl-es/A1/02-familie.json › t1 › sources.0.url: must be an https:// address',
+          ]),
+      ),
+  );
+
   it('names the word when one of its fields is missing', () =>
     withCourse(
       (c) => delete c.lesson.vocabulary[1].audio,

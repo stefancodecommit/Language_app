@@ -26,6 +26,19 @@ model handling Â· **Basis**: constitution I (local-first, private), research R1â
 | S3 | The server sent no security headers. | Every response: CSP (incl. `frame-ancestors 'none'`), `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, COOP/CORP `same-origin`; `/api` responses `Cache-Control: no-store`. | `security.test.ts` |
 | S4 | Test-only switches (`LANGAPP_TEST_WINDOW`, `LANGAPP_E2E_SAVE_DIR`, `LANGAPP_FAKE_*`, `LANGAPP_CLOCK_OFFSET_MS`) would also work in an installed app. | Ignored when `app.isPackaged`. | review of `main.ts` |
 
+## Update for 002-course-chapters (2026-12-26)
+
+| Area | Check | Where |
+|---|---|---|
+| New endpoints | `/courses/:id/chapters`, `/chapters/:id` (and `/parts/:part/opened`, `/sessions`) and `/courses/:id/sources` are under `/api/v1`: same token, `Host` check and headers; ids and part names are checked against a pattern or enum before any query | `routes/chapters.ts`, `routes/sources.ts` |
+| Answers | The overview, chapter, sources and opened-part responses, chapter rounds and mixed sessions never contain answers, accepted answers or transcripts; a chapter only gives the number of exercises; a recall exercise does not contain its word | `chapters.contract.test.ts` |
+| Lesson text | Structured data, never HTML: markup in any field is shown as plain text, and no code uses `dangerouslySetInnerHTML` | `lesson.test.tsx` |
+| Source links | **Found and fixed**: the validator accepted any URL scheme for a source, also `javascript:`. Now only `https://`, which is also all the desktop shell passes on to the system browser | `known-words.test.ts`, `main.ts` |
+| Test switches | `LANGAPP_INCLUDE_CONCEPT` and `LANGAPP_CONTENT_DIR` are ignored in an installed app | `main.ts`, `paths.ts` |
+
+A word that a learner recalls can be looked up in the chapter itself, as in any textbook; that is
+intended.
+
 ## Accepted risks
 
 - **Speaking model audio** is served by URL before answering (it is the spoken answer). The UI only

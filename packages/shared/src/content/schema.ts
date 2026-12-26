@@ -249,7 +249,8 @@ export const SourceSchema = z.object({
   id: nonEmpty,
   name: nonEmpty,
   author: nonEmpty.optional(),
-  url: z.url(),
+  /** Shown as a link, which the desktop shell only opens for https. */
+  url: z.url({ protocol: /^https$/, error: 'must be an https:// address' }),
   licence: z.enum(ALLOWED_LICENCES),
 });
 export type Source = z.infer<typeof SourceSchema>;
