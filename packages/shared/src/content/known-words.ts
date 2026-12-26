@@ -1,7 +1,7 @@
 /**
  * "Only known words" check (002 T062; FR-007, FR-019, research C3): lists the target-language
  * words of a chapter that the learner has not met yet. A word is known when it is in the lexicon,
- * in the vocabulary (term or forms) of this or an earlier chapter, a name, or — for the text —
+ * in the vocabulary (term or forms) or grammar forms of this or an earlier chapter, a name, or — for the text —
  * explained in the glossary. A pure function; the folder validator reports the result as warnings.
  */
 import type { ExerciseType, Skill } from '../enums.js';
@@ -10,7 +10,7 @@ import type { LessonBlock } from './schema.js';
 export type KnownWordsChapter = {
   id: string;
   lesson: {
-    grammar: { blocks: LessonBlock[] };
+    grammar: { blocks: LessonBlock[]; forms?: string[] };
     vocabulary: { id: string; term: string; forms: string[]; example: { text: string } }[];
     text: {
       lines: { speaker?: string | undefined; text: string }[];
@@ -102,6 +102,7 @@ export function unknownWords(chapters: KnownWordsChapter[], lexicon: string[]): 
   for (const c of chapters) {
     for (const v of c.lesson.vocabulary)
       for (const w of [v.term, ...v.forms].flatMap(tokenise)) known.add(w);
+    for (const w of (c.lesson.grammar.forms ?? []).flatMap(tokenise)) known.add(w);
     const all = items(c);
     for (const l of c.lesson.text.lines) for (const w of tokenise(l.speaker ?? '')) known.add(w);
     for (const i of all) for (const t of scan(i.text)) if (t.name) known.add(t.word);

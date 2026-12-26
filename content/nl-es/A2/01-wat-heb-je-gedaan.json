@@ -1,0 +1,1296 @@
+{
+  "formatVersion": 2,
+  "id": "nl-es.A2.wat-heb-je-gedaan",
+  "courseId": "nl-es",
+  "level": "A2",
+  "number": 1,
+  "title": "Wat heb je gedaan?",
+  "goal": "Je kunt vertellen wat je vandaag of deze week hebt gedaan, wat al klaar is en wat je nog nooit hebt gedaan.",
+  "cefr": "A2 Productie: vertellen over recente bezigheden en persoonlijke ervaringen",
+  "curriculum": [
+    "PCIC A2 Gramática 9.1 (pretérito perfecto)",
+    "PCIC A2 Gramática 9.4 (participio)",
+    "PCIC A2 Funciones 1.3 (dar información)",
+    "PCIC A2 Nociones generales 4.2 (localización en el tiempo)",
+    "PCIC A2 Nociones específicas 7.3 (actividad laboral)"
+  ],
+  "review": {
+    "status": "concept",
+    "aiDrafted": true
+  },
+  "sources": [],
+  "lesson": {
+    "grammar": {
+      "title": "De voltooide tijd: he comido, he hecho",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Met {{haber}} en een voltooid deelwoord vertel je wat je hebt gedaan. Anders dan in het Nederlands gebruik je altijd {{haber}}, ook waar wij \"zijn\" zeggen: {{he llegado}} is \"ik ben aangekomen\"."
+        },
+        {
+          "type": "table",
+          "head": ["", "haber", "voltooid deelwoord"],
+          "rows": [
+            ["ik", "{{he}}", "{{trabajado}}"],
+            ["jij", "{{has}}", "{{comido}}"],
+            ["hij, zij, u", "{{ha}}", "{{salido}}"],
+            ["wij", "{{hemos}}", "{{llegado}}"],
+            ["jullie", "{{habéis}}", "{{bebido}}"],
+            ["zij, u (meervoud)", "{{han}}", "{{vivido}}"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Het deelwoord maak je zo: {{-ar}} wordt {{-ado}}, {{-er}} en {{-ir}} worden {{-ido}}. Na {{haber}} verandert het nooit: {{ella ha llegado}}, {{ellos han llegado}}."
+        },
+        {
+          "type": "example",
+          "target": "Hoy he trabajado mucho y he comido tarde.",
+          "translation": "Vandaag heb ik veel gewerkt en laat gegeten.",
+          "audio": "audio/A2/wat-heb-je-gedaan/g01.ogg"
+        },
+        {
+          "type": "p",
+          "text": "Deze deelwoorden zijn onregelmatig:"
+        },
+        {
+          "type": "table",
+          "head": ["werkwoord", "deelwoord", "werkwoord", "deelwoord"],
+          "rows": [
+            ["{{hacer}}", "{{hecho}}", "{{abrir}}", "{{abierto}}"],
+            ["{{ver}}", "{{visto}}", "{{romper}}", "{{roto}}"],
+            ["{{escribir}}", "{{escrito}}", "{{volver}}", "{{vuelto}}"],
+            ["{{decir}}", "{{dicho}}", "{{poner}}", "{{puesto}}"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tussen {{haber}} en het deelwoord komt nooit een ander woord. {{No}} en {{me}}, {{te}}, {{se}} staan ervoor: {{no me he duchado}}."
+        },
+        {
+          "type": "example",
+          "target": "¿Has hecho la cena? No, todavía no.",
+          "translation": "Heb je het avondeten gemaakt? Nee, nog niet.",
+          "audio": "audio/A2/wat-heb-je-gedaan/g02.ogg"
+        },
+        {
+          "type": "list",
+          "items": [
+            "{{ya}}: al",
+            "{{todavía no}}: nog niet",
+            "{{alguna vez}}: ooit, wel eens",
+            "{{nunca}}: nog nooit",
+            "{{esta mañana}}, {{esta semana}}: vanochtend, deze week"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "In Spanje gebruik je deze tijd vooral voor een periode die nog niet voorbij is, zoals {{hoy}} en {{esta semana}}. In veel landen van Latijns-Amerika hoor je dan vaak een andere verleden tijd. Die leer je in het volgende hoofdstuk."
+        }
+      ],
+      "forms": [
+        "comido",
+        "trabajado",
+        "llegado",
+        "desayunado",
+        "cenado",
+        "bebido",
+        "estudiado",
+        "hablado",
+        "leído",
+        "escrito",
+        "escuchado",
+        "cocinado",
+        "limpiado",
+        "terminado",
+        "levantado",
+        "duchado",
+        "acostado",
+        "comprado",
+        "pagado",
+        "visitado",
+        "viajado",
+        "estado",
+        "tenido",
+        "sido",
+        "ido",
+        "hecho",
+        "visto",
+        "dormido",
+        "salido",
+        "jugado",
+        "gustado",
+        "vivido",
+        "reservado",
+        "descansado",
+        "querido",
+        "nadado",
+        "llevado",
+        "paseado"
+      ]
+    },
+    "vocabulary": [
+      {
+        "id": "nl-es.A2.wat-heb-je-gedaan.v.001",
+        "term": "haber",
+        "partOfSpeech": "verb",
+        "meaning": "hebben, zijn (hulpwerkwoord)",
+        "forms": ["haber", "he", "has", "ha", "hemos", "habéis", "han"],
+        "audio": "audio/A2/wat-heb-je-gedaan/v001.ogg",
+        "example": {
+          "text": "¿Has comido?",
+          "translation": "Heb je gegeten?",
+          "audio": "audio/A2/wat-heb-je-gedaan/v001-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.wat-heb-je-gedaan.v.002",
+        "term": "abrir",
+        "partOfSpeech": "verb",
+        "meaning": "openen, opendoen",
+        "forms": ["abrir", "abro", "abres", "abre", "abrimos", "abrís", "abren", "abierto"],
+        "audio": "audio/A2/wat-heb-je-gedaan/v002.ogg",
+        "example": {
+          "text": "He abierto la ventana.",
+          "translation": "Ik heb het raam opengedaan.",
+          "audio": "audio/A2/wat-heb-je-gedaan/v002-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.wat-heb-je-gedaan.v.003",
+        "term": "romper",
+        "partOfSpeech": "verb",
+        "meaning": "breken, kapotmaken",
+        "forms": ["romper", "rompo", "rompes", "rompe", "rompemos", "rompéis", "rompen", "roto"],
+        "audio": "audio/A2/wat-heb-je-gedaan/v003.ogg",
+        "example": {
+          "text": "El niño ha roto un vaso.",
+          "translation": "De jongen heeft een glas gebroken.",
+          "audio": "audio/A2/wat-heb-je-gedaan/v003-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.wat-heb-je-gedaan.v.004",
+        "term": "volver",
+        "partOfSpeech": "verb",
+        "meaning": "teruggaan, terugkomen",
+        "forms": [
+          "volver",
+          "vuelvo",
+          "vuelves",
+          "vuelve",
+          "volvemos",
+          "volvéis",
+          "vuelven",
+          "vuelto"
+        ],
+        "audio": "audio/A2/wat-heb-je-gedaan/v004.ogg",
+        "example": {
+          "text": "Mis padres han vuelto a casa.",
+          "translation": "Mijn ouders zijn weer thuisgekomen.",
+          "audio": "audio/A2/wat-heb-je-gedaan/v004-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.wat-heb-je-gedaan.v.005",
+        "term": "decir",
+        "partOfSpeech": "verb",
+        "meaning": "zeggen",
+        "forms": ["decir", "digo", "dices", "dice", "decimos", "decís", "dicen", "dicho"],
+        "audio": "audio/A2/wat-heb-je-gedaan/v005.ogg",
+        "example": {
+          "text": "¿Qué has dicho?",
+          "translation": "Wat heb je gezegd?",
+          "audio": "audio/A2/wat-heb-je-gedaan/v005-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.wat-heb-je-gedaan.v.006",
+        "term": "poner",
+        "partOfSpeech": "verb",
+        "meaning": "zetten, leggen",
+        "forms": ["poner", "pongo", "pones", "pone", "ponemos", "ponéis", "ponen", "puesto"],
+        "audio": "audio/A2/wat-heb-je-gedaan/v006.ogg",
+        "example": {
+          "text": "He puesto la leche en la nevera.",
+          "translation": "Ik heb de melk in de koelkast gezet.",
+          "audio": "audio/A2/wat-heb-je-gedaan/v006-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.wat-heb-je-gedaan.v.007",
+        "term": "perder",
+        "partOfSpeech": "verb",
+        "meaning": "verliezen, missen (vervoer)",
+        "forms": [
+          "perder",
+          "pierdo",
+          "pierdes",
+          "pierde",
+          "perdemos",
+          "perdéis",
+          "pierden",
+          "perdido"
+        ],
+        "audio": "audio/A2/wat-heb-je-gedaan/v007.ogg",
+        "example": {
+          "text": "Hemos perdido el autobús.",
+          "translation": "We hebben de bus gemist.",
+          "audio": "audio/A2/wat-heb-je-gedaan/v007-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.wat-heb-je-gedaan.v.008",
+        "term": "encontrar",
+        "partOfSpeech": "verb",
+        "meaning": "vinden",
+        "forms": [
+          "encontrar",
+          "encuentro",
+          "encuentras",
+          "encuentra",
+          "encontramos",
+          "encontráis",
+          "encuentran",
+          "encontrado"
+        ],
+        "audio": "audio/A2/wat-heb-je-gedaan/v008.ogg",
+        "example": {
+          "text": "No he encontrado mi pasaporte.",
+          "translation": "Ik heb mijn paspoort niet gevonden.",
+          "audio": "audio/A2/wat-heb-je-gedaan/v008-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.wat-heb-je-gedaan.v.009",
+        "term": "olvidar",
+        "partOfSpeech": "verb",
+        "meaning": "vergeten",
+        "forms": [
+          "olvidar",
+          "olvido",
+          "olvidas",
+          "olvida",
+          "olvidamos",
+          "olvidáis",
+          "olvidan",
+          "olvidado"
+        ],
+        "audio": "audio/A2/wat-heb-je-gedaan/v009.ogg",
+        "example": {
+          "text": "He olvidado tu número.",
+          "translation": "Ik ben je nummer vergeten.",
+          "audio": "audio/A2/wat-heb-je-gedaan/v009-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.wat-heb-je-gedaan.v.010",
+        "term": "buscar",
+        "partOfSpeech": "verb",
+        "meaning": "zoeken",
+        "forms": ["buscar", "busco", "buscas", "busca", "buscamos", "buscáis", "buscan", "buscado"],
+        "audio": "audio/A2/wat-heb-je-gedaan/v010.ogg",
+        "example": {
+          "text": "Busco mis llaves.",
+          "translation": "Ik zoek mijn sleutels.",
+          "audio": "audio/A2/wat-heb-je-gedaan/v010-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.wat-heb-je-gedaan.v.011",
+        "term": "llamar",
+        "partOfSpeech": "verb",
+        "meaning": "bellen, roepen",
+        "forms": ["llamar", "llamo", "llamas", "llama", "llamamos", "llamáis", "llaman", "llamado"],
+        "audio": "audio/A2/wat-heb-je-gedaan/v011.ogg",
+        "example": {
+          "text": "Mi jefa ha llamado dos veces.",
+          "translation": "Mijn cheffin heeft twee keer gebeld.",
+          "audio": "audio/A2/wat-heb-je-gedaan/v011-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.wat-heb-je-gedaan.v.012",
+        "term": "enviar",
+        "partOfSpeech": "verb",
+        "meaning": "sturen",
+        "forms": ["enviar", "envío", "envías", "envía", "enviamos", "enviáis", "envían", "enviado"],
+        "audio": "audio/A2/wat-heb-je-gedaan/v012.ogg",
+        "example": {
+          "text": "Ya he enviado el correo.",
+          "translation": "Ik heb de e-mail al gestuurd.",
+          "audio": "audio/A2/wat-heb-je-gedaan/v012-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.wat-heb-je-gedaan.v.013",
+        "term": "recibir",
+        "partOfSpeech": "verb",
+        "meaning": "krijgen, ontvangen",
+        "forms": [
+          "recibir",
+          "recibo",
+          "recibes",
+          "recibe",
+          "recibimos",
+          "recibís",
+          "reciben",
+          "recibido"
+        ],
+        "audio": "audio/A2/wat-heb-je-gedaan/v013.ogg",
+        "example": {
+          "text": "Hemos recibido un paquete.",
+          "translation": "We hebben een pakje gekregen.",
+          "audio": "audio/A2/wat-heb-je-gedaan/v013-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.wat-heb-je-gedaan.v.014",
+        "term": "probar",
+        "partOfSpeech": "verb",
+        "meaning": "proberen, proeven",
+        "forms": [
+          "probar",
+          "pruebo",
+          "pruebas",
+          "prueba",
+          "probamos",
+          "probáis",
+          "prueban",
+          "probado"
+        ],
+        "audio": "audio/A2/wat-heb-je-gedaan/v014.ogg",
+        "example": {
+          "text": "¿Has probado la tortilla?",
+          "translation": "Heb je de omelet geproefd?",
+          "audio": "audio/A2/wat-heb-je-gedaan/v014-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.wat-heb-je-gedaan.v.015",
+        "term": "ayudar",
+        "partOfSpeech": "verb",
+        "meaning": "helpen",
+        "forms": ["ayudar", "ayudo", "ayudas", "ayuda", "ayudamos", "ayudáis", "ayudan", "ayudado"],
+        "audio": "audio/A2/wat-heb-je-gedaan/v015.ogg",
+        "example": {
+          "text": "Mi vecino ha ayudado mucho.",
+          "translation": "Mijn buurman heeft veel geholpen.",
+          "audio": "audio/A2/wat-heb-je-gedaan/v015-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.wat-heb-je-gedaan.v.016",
+        "term": "la llave",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de sleutel",
+        "forms": ["llave", "llaves"],
+        "audio": "audio/A2/wat-heb-je-gedaan/v016.ogg",
+        "example": {
+          "text": "La llave está en la puerta.",
+          "translation": "De sleutel zit in de deur.",
+          "audio": "audio/A2/wat-heb-je-gedaan/v016-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.wat-heb-je-gedaan.v.017",
+        "term": "el móvil",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de mobiele telefoon",
+        "forms": ["móvil", "móviles"],
+        "audio": "audio/A2/wat-heb-je-gedaan/v017.ogg",
+        "example": {
+          "text": "He perdido mi móvil.",
+          "translation": "Ik heb mijn mobiel verloren.",
+          "audio": "audio/A2/wat-heb-je-gedaan/v017-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.wat-heb-je-gedaan.v.018",
+        "term": "el mensaje",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het bericht",
+        "forms": ["mensaje", "mensajes"],
+        "audio": "audio/A2/wat-heb-je-gedaan/v018.ogg",
+        "example": {
+          "text": "Has recibido tres mensajes.",
+          "translation": "Je hebt drie berichten gekregen.",
+          "audio": "audio/A2/wat-heb-je-gedaan/v018-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.wat-heb-je-gedaan.v.019",
+        "term": "la reunión",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de vergadering",
+        "forms": ["reunión", "reuniones"],
+        "audio": "audio/A2/wat-heb-je-gedaan/v019.ogg",
+        "example": {
+          "text": "La reunión ha terminado tarde.",
+          "translation": "De vergadering is laat afgelopen.",
+          "audio": "audio/A2/wat-heb-je-gedaan/v019-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.wat-heb-je-gedaan.v.020",
+        "term": "el jefe",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de baas, de chef",
+        "forms": ["jefe", "jefa", "jefes", "jefas"],
+        "audio": "audio/A2/wat-heb-je-gedaan/v020.ogg",
+        "example": {
+          "text": "Mi jefe es muy simpático.",
+          "translation": "Mijn baas is heel aardig.",
+          "audio": "audio/A2/wat-heb-je-gedaan/v020-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.wat-heb-je-gedaan.v.021",
+        "term": "el vecino",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de buurman",
+        "forms": ["vecino", "vecina", "vecinos", "vecinas"],
+        "audio": "audio/A2/wat-heb-je-gedaan/v021.ogg",
+        "example": {
+          "text": "Los vecinos han comprado un perro.",
+          "translation": "De buren hebben een hond gekocht.",
+          "audio": "audio/A2/wat-heb-je-gedaan/v021-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.wat-heb-je-gedaan.v.022",
+        "term": "el paquete",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het pakje",
+        "forms": ["paquete", "paquetes"],
+        "audio": "audio/A2/wat-heb-je-gedaan/v022.ogg",
+        "example": {
+          "text": "El paquete ha llegado esta mañana.",
+          "translation": "Het pakje is vanochtend aangekomen.",
+          "audio": "audio/A2/wat-heb-je-gedaan/v022-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.wat-heb-je-gedaan.v.023",
+        "term": "el problema",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het probleem",
+        "forms": ["problema", "problemas"],
+        "audio": "audio/A2/wat-heb-je-gedaan/v023.ogg",
+        "example": {
+          "text": "Hemos tenido un problema con el coche.",
+          "translation": "We hebben een probleem gehad met de auto.",
+          "audio": "audio/A2/wat-heb-je-gedaan/v023-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.wat-heb-je-gedaan.v.024",
+        "term": "la cosa",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "het ding",
+        "forms": ["cosa", "cosas"],
+        "audio": "audio/A2/wat-heb-je-gedaan/v024.ogg",
+        "example": {
+          "text": "Hoy he hecho muchas cosas.",
+          "translation": "Vandaag heb ik veel dingen gedaan.",
+          "audio": "audio/A2/wat-heb-je-gedaan/v024-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.wat-heb-je-gedaan.v.025",
+        "term": "la vez",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de keer",
+        "forms": ["vez", "veces"],
+        "audio": "audio/A2/wat-heb-je-gedaan/v025.ogg",
+        "example": {
+          "text": "He estado en Sevilla una vez.",
+          "translation": "Ik ben één keer in Sevilla geweest.",
+          "audio": "audio/A2/wat-heb-je-gedaan/v025-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.wat-heb-je-gedaan.v.026",
+        "term": "alguna vez",
+        "partOfSpeech": "phrase",
+        "meaning": "ooit, wel eens",
+        "forms": ["alguna", "vez"],
+        "audio": "audio/A2/wat-heb-je-gedaan/v026.ogg",
+        "example": {
+          "text": "¿Has comido paella alguna vez?",
+          "translation": "Heb je wel eens paella gegeten?",
+          "audio": "audio/A2/wat-heb-je-gedaan/v026-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.wat-heb-je-gedaan.v.027",
+        "term": "la paella",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de paella",
+        "forms": ["paella", "paellas"],
+        "audio": "audio/A2/wat-heb-je-gedaan/v027.ogg",
+        "example": {
+          "text": "La paella está muy rica.",
+          "translation": "De paella is heel lekker.",
+          "audio": "audio/A2/wat-heb-je-gedaan/v027-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.wat-heb-je-gedaan.v.028",
+        "term": "ya",
+        "partOfSpeech": "adverb",
+        "meaning": "al",
+        "forms": ["ya"],
+        "audio": "audio/A2/wat-heb-je-gedaan/v028.ogg",
+        "example": {
+          "text": "Ya hemos cenado.",
+          "translation": "We hebben al gegeten (avondeten).",
+          "audio": "audio/A2/wat-heb-je-gedaan/v028-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.wat-heb-je-gedaan.v.029",
+        "term": "todavía no",
+        "partOfSpeech": "phrase",
+        "meaning": "nog niet",
+        "forms": ["todavía", "no"],
+        "audio": "audio/A2/wat-heb-je-gedaan/v029.ogg",
+        "example": {
+          "text": "El tren todavía no ha llegado.",
+          "translation": "De trein is nog niet aangekomen.",
+          "audio": "audio/A2/wat-heb-je-gedaan/v029-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.wat-heb-je-gedaan.v.030",
+        "term": "esta mañana",
+        "partOfSpeech": "phrase",
+        "meaning": "vanochtend",
+        "forms": ["esta", "mañana"],
+        "audio": "audio/A2/wat-heb-je-gedaan/v030.ogg",
+        "example": {
+          "text": "Esta mañana he leído el periódico.",
+          "translation": "Vanochtend heb ik de krant gelezen.",
+          "audio": "audio/A2/wat-heb-je-gedaan/v030-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.wat-heb-je-gedaan.v.031",
+        "term": "esta semana",
+        "partOfSpeech": "phrase",
+        "meaning": "deze week",
+        "forms": ["esta", "semana"],
+        "audio": "audio/A2/wat-heb-je-gedaan/v031.ogg",
+        "example": {
+          "text": "Esta semana he trabajado mucho.",
+          "translation": "Deze week heb ik veel gewerkt.",
+          "audio": "audio/A2/wat-heb-je-gedaan/v031-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.wat-heb-je-gedaan.v.032",
+        "term": "cansado",
+        "partOfSpeech": "adjective",
+        "meaning": "moe",
+        "forms": ["cansado", "cansada", "cansados", "cansadas"],
+        "audio": "audio/A2/wat-heb-je-gedaan/v032.ogg",
+        "example": {
+          "text": "Estoy muy cansada.",
+          "translation": "Ik ben heel moe.",
+          "audio": "audio/A2/wat-heb-je-gedaan/v032-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.wat-heb-je-gedaan.v.033",
+        "term": "contento",
+        "partOfSpeech": "adjective",
+        "meaning": "blij, tevreden",
+        "forms": ["contento", "contenta", "contentos", "contentas"],
+        "audio": "audio/A2/wat-heb-je-gedaan/v033.ogg",
+        "example": {
+          "text": "Mi jefe está contento.",
+          "translation": "Mijn baas is tevreden.",
+          "audio": "audio/A2/wat-heb-je-gedaan/v033-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.wat-heb-je-gedaan.v.034",
+        "term": "ocupado",
+        "partOfSpeech": "adjective",
+        "meaning": "bezet, druk (met iets)",
+        "forms": ["ocupado", "ocupada", "ocupados", "ocupadas"],
+        "audio": "audio/A2/wat-heb-je-gedaan/v034.ogg",
+        "example": {
+          "text": "Esta semana estoy muy ocupado.",
+          "translation": "Deze week heb ik het heel druk.",
+          "audio": "audio/A2/wat-heb-je-gedaan/v034-ex.ogg"
+        }
+      }
+    ],
+    "text": {
+      "kind": "dialogue",
+      "title": "¡Qué día!",
+      "audio": "audio/A2/wat-heb-je-gedaan/text.ogg",
+      "lines": [
+        {
+          "speaker": "Marta",
+          "text": "¡Hola, Luis! Ya estoy en casa.",
+          "translation": "Hoi Luis! Ik ben al thuis."
+        },
+        {
+          "speaker": "Luis",
+          "text": "Hola, Marta. ¿Qué tal el día?",
+          "translation": "Hoi Marta. Hoe was je dag?"
+        },
+        {
+          "speaker": "Marta",
+          "text": "Estoy muy cansada. Esta mañana he perdido el autobús y he llegado tarde a la reunión.",
+          "translation": "Ik ben heel moe. Vanochtend heb ik de bus gemist en ben ik te laat op de vergadering gekomen."
+        },
+        {
+          "speaker": "Luis",
+          "text": "¡Vaya! ¿Y qué ha dicho tu jefa?",
+          "translation": "Jeetje! En wat heeft je cheffin gezegd?"
+        },
+        {
+          "speaker": "Marta",
+          "text": "No ha dicho nada. ¡Ella también ha llegado tarde!",
+          "translation": "Ze heeft niets gezegd. Zij is ook te laat gekomen!"
+        },
+        {
+          "speaker": "Luis",
+          "text": "¡Qué suerte! ¿Has comido bien?",
+          "translation": "Wat een geluk! Heb je goed gegeten?"
+        },
+        {
+          "speaker": "Marta",
+          "text": "No, solo he comido un bocadillo. ¿Y tú? ¿Qué has hecho?",
+          "translation": "Nee, ik heb alleen een belegd broodje gegeten. En jij? Wat heb jij gedaan?"
+        },
+        {
+          "speaker": "Luis",
+          "text": "He limpiado la cocina y he hecho la cena.",
+          "translation": "Ik heb de keuken schoongemaakt en het avondeten gemaakt."
+        },
+        {
+          "speaker": "Marta",
+          "text": "¡Qué bien! ¿Ha llegado el paquete de mi madre?",
+          "translation": "Wat fijn! Is het pakje van mijn moeder aangekomen?"
+        },
+        {
+          "speaker": "Luis",
+          "text": "No, todavía no. Pero tu madre ha llamado dos veces.",
+          "translation": "Nee, nog niet. Maar je moeder heeft twee keer gebeld."
+        },
+        {
+          "speaker": "Marta",
+          "text": "¿Dos veces? ¡He olvidado su cumpleaños!",
+          "translation": "Twee keer? Ik ben haar verjaardag vergeten!"
+        }
+      ],
+      "glossary": [
+        {
+          "word": "¡vaya!",
+          "meaning": "jeetje!, tjonge!"
+        },
+        {
+          "word": "la suerte",
+          "meaning": "het geluk"
+        },
+        {
+          "word": "solo",
+          "meaning": "alleen, maar"
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.r.001",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Hoy Elena se ha levantado a las siete. Ha desayunado con sus hijos y ha ido a la oficina en bicicleta. Ha tenido dos reuniones y ha escrito muchos correos.",
+        "text": "Hoe is Elena naar kantoor gegaan?"
+      },
+      "choices": ["met de auto", "met de bus", "met de fiets"],
+      "answers": ["met de fiets"],
+      "grammarTags": ["perfect", "travel"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.r.002",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Hoy Elena se ha levantado a las siete. Ha desayunado con sus hijos y ha ido a la oficina en bicicleta. Ha tenido dos reuniones y ha escrito muchos correos.",
+        "text": "Wat heeft Elena op haar werk gedaan?"
+      },
+      "choices": ["vergaderd en gemaild", "gebeld en vergaderd", "boeken gelezen"],
+      "answers": ["vergaderd en gemaild"],
+      "grammarTags": ["perfect", "work"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.r.003",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "¡Hola, Ana! Ya hemos llegado al hotel. Es muy bonito, pero hace frío. Todavía no hemos visto el mar. Hemos comido una paella muy rica en la plaza. ¡Hasta luego!",
+        "text": "Wat hebben ze nog niet gedaan?"
+      },
+      "choices": ["het hotel gevonden", "paella gegeten", "de zee gezien"],
+      "answers": ["de zee gezien"],
+      "grammarTags": ["perfect", "ya-todavia"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.r.004",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "—¿Has encontrado las llaves?\n—Sí, están en mi chaqueta. ¡He buscado en toda la casa!",
+        "text": "Waar zijn de sleutels?"
+      },
+      "choices": ["in een tas", "in een jasje", "in de deur"],
+      "answers": ["in een jasje"],
+      "grammarTags": ["perfect"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.r.005",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "—¿Has estado alguna vez en México?\n—No, nunca. Pero mi hermana ha estado allí tres veces.",
+        "text": "Wie is er in Mexico geweest?"
+      },
+      "choices": ["allebei", "niemand", "de zus"],
+      "answers": ["de zus"],
+      "grammarTags": ["perfect", "frequency"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.r.006",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Mi vecino es muy simpático. Esta semana ha ayudado a mi padre con el jardín y ha llevado a mis hijos a la escuela.",
+        "text": "Wat heeft de buurman voor de kinderen gedaan?"
+      },
+      "choices": ["met ze gespeeld", "ze Engels geleerd", "ze naar school gebracht"],
+      "answers": ["ze naar school gebracht"],
+      "grammarTags": ["perfect"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.r.007",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "El tren para Valencia todavía no ha salido. El tren para Toledo ya ha salido.",
+        "text": "Welke trein kun je nog halen?"
+      },
+      "choices": ["de trein naar Valencia", "de trein naar Toledo", "geen van beide"],
+      "answers": ["de trein naar Valencia"],
+      "grammarTags": ["perfect", "ya-todavia", "travel"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.r.008",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Hoy no he trabajado. Me he levantado tarde, he leído un libro y he paseado por el parque. ¡Estoy muy contento!",
+        "text": "Wat voor dag heeft deze persoon gehad?"
+      },
+      "choices": ["een reisdag", "een drukke werkdag", "een vrije dag"],
+      "answers": ["een vrije dag"],
+      "grammarTags": ["perfect", "leisure"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.r.009",
+      "skill": "reading",
+      "type": "text-answer",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Ana ha roto dos vasos, Pablo ha roto una lámpara y Luis no ha roto nada.",
+        "text": "Wie heeft niets gebroken? Antwoord met één naam."
+      },
+      "answers": ["Luis"],
+      "acceptAlso": [],
+      "grammarTags": ["perfect"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.r.010",
+      "skill": "reading",
+      "type": "text-answer",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Esta mañana he recibido seis mensajes: dos de mi jefe y cuatro de mis amigos.",
+        "text": "Hoeveel berichten kwamen er van vrienden? Antwoord met een getal in cijfers."
+      },
+      "answers": ["4"],
+      "acceptAlso": ["vier", "4 berichten"],
+      "grammarTags": ["perfect", "numbers"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.w.001",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Vandaag heb ik veel gewerkt."
+      },
+      "answers": ["Hoy he trabajado mucho."],
+      "acceptAlso": ["He trabajado mucho hoy.", "Hoy yo he trabajado mucho."],
+      "grammarTags": ["perfect"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.w.002",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Heb je al gegeten?"
+      },
+      "answers": ["¿Ya has comido?"],
+      "acceptAlso": ["¿Has comido ya?", "¿Tú ya has comido?", "¿Ya comiste?"],
+      "grammarTags": ["perfect", "ya-todavia"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.w.003",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "De trein is nog niet aangekomen."
+      },
+      "answers": ["El tren todavía no ha llegado."],
+      "acceptAlso": [
+        "Todavía no ha llegado el tren.",
+        "El tren no ha llegado todavía.",
+        "El tren aún no ha llegado."
+      ],
+      "grammarTags": ["perfect", "ya-todavia"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.w.004",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Wij hebben een pakje gekregen."
+      },
+      "answers": ["Hemos recibido un paquete."],
+      "acceptAlso": ["Nosotros hemos recibido un paquete.", "Nosotras hemos recibido un paquete."],
+      "grammarTags": ["perfect"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.w.005",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Wat heb je vandaag gedaan?"
+      },
+      "answers": ["¿Qué has hecho hoy?"],
+      "acceptAlso": ["¿Hoy qué has hecho?", "¿Qué hiciste hoy?"],
+      "grammarTags": ["perfect", "questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.w.006",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik ben nog nooit in Madrid geweest."
+      },
+      "answers": ["Nunca he estado en Madrid."],
+      "acceptAlso": [
+        "No he estado nunca en Madrid.",
+        "Yo nunca he estado en Madrid.",
+        "No he estado en Madrid nunca."
+      ],
+      "grammarTags": ["perfect", "frequency"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.w.007",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul de juiste vorm van haber in.",
+      "prompt": {
+        "text": "Mis padres ___ vuelto a casa."
+      },
+      "answers": ["han"],
+      "acceptAlso": [],
+      "grammarTags": ["perfect"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.w.008",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul het voltooid deelwoord van ver in.",
+      "prompt": {
+        "text": "¿Has ___ mi móvil?"
+      },
+      "answers": ["visto"],
+      "acceptAlso": [],
+      "grammarTags": ["perfect"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.w.009",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul het voltooid deelwoord van abrir in.",
+      "prompt": {
+        "text": "Laura ha ___ la puerta."
+      },
+      "answers": ["abierto"],
+      "acceptAlso": [],
+      "grammarTags": ["perfect"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.w.010",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul de juiste vorm van haber in.",
+      "prompt": {
+        "text": "¿Tú ___ llamado a Carmen?"
+      },
+      "answers": ["has"],
+      "acceptAlso": [],
+      "grammarTags": ["perfect"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.l.001",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat is de vrouw kwijt?",
+      "prompt": {
+        "audio": "audio/A2/wat-heb-je-gedaan/l001.ogg"
+      },
+      "choices": ["haar mobiel", "haar sleutels", "haar tas"],
+      "transcript": "He perdido mis llaves. He buscado en el bolso, pero no están allí.",
+      "answers": ["haar sleutels"],
+      "grammarTags": ["perfect"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.l.002",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat heeft de man vanochtend gedaan?",
+      "prompt": {
+        "audio": "audio/A2/wat-heb-je-gedaan/l002.ogg"
+      },
+      "choices": ["gewerkt", "uitgeslapen", "schoongemaakt"],
+      "transcript": "Esta mañana he limpiado la casa y después he ido al mercado.",
+      "answers": ["schoongemaakt"],
+      "grammarTags": ["perfect"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.l.003",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Is de vergadering afgelopen?",
+      "prompt": {
+        "audio": "audio/A2/wat-heb-je-gedaan/l003.ogg"
+      },
+      "choices": ["ja, net", "ja, al een uur", "nee, nog niet"],
+      "transcript": "No, la reunión todavía no ha terminado.",
+      "answers": ["nee, nog niet"],
+      "grammarTags": ["perfect", "ya-todavia"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.l.004",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Hoe vaak is de vrouw in Granada geweest?",
+      "prompt": {
+        "audio": "audio/A2/wat-heb-je-gedaan/l004.ogg"
+      },
+      "choices": ["één keer", "nooit", "vaak"],
+      "transcript": "He estado en Granada muchas veces, pero nunca he visitado el museo.",
+      "answers": ["vaak"],
+      "grammarTags": ["perfect", "frequency"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.l.005",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Waarom is de man blij?",
+      "prompt": {
+        "audio": "audio/A2/wat-heb-je-gedaan/l005.ogg"
+      },
+      "choices": [
+        "hij heeft een nieuwe baan",
+        "hij heeft een pakje gekregen",
+        "zijn zoon is klaar met zijn studie"
+      ],
+      "transcript": "Estoy muy contento. Mi hijo ha terminado la universidad.",
+      "answers": ["zijn zoon is klaar met zijn studie"],
+      "grammarTags": ["perfect", "family"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.l.006",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat heeft Pablo gekocht?",
+      "prompt": {
+        "audio": "audio/A2/wat-heb-je-gedaan/l006.ogg"
+      },
+      "choices": ["kaas en melk", "brood en kaas", "brood en melk"],
+      "transcript": "Pablo ha comprado pan y queso, pero ha olvidado la leche.",
+      "answers": ["brood en kaas"],
+      "grammarTags": ["perfect", "food"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.l.007",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A2/wat-heb-je-gedaan/l007.ogg"
+      },
+      "transcript": "¿Qué has hecho hoy?",
+      "answers": ["¿Qué has hecho hoy?"],
+      "grammarTags": ["perfect", "questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.l.008",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A2/wat-heb-je-gedaan/l008.ogg"
+      },
+      "transcript": "Todavía no hemos cenado.",
+      "answers": ["Todavía no hemos cenado."],
+      "grammarTags": ["perfect", "ya-todavia"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.l.009",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A2/wat-heb-je-gedaan/l009.ogg"
+      },
+      "transcript": "He puesto las llaves en la mesa.",
+      "answers": ["He puesto las llaves en la mesa."],
+      "grammarTags": ["perfect"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.l.010",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A2/wat-heb-je-gedaan/l010.ogg"
+      },
+      "transcript": "Mi hermano ha escrito un libro.",
+      "answers": ["Mi hermano ha escrito un libro."],
+      "grammarTags": ["perfect"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.s.001",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik heb al gegeten.",
+      "prompt": {
+        "text": "Ik heb al gegeten.",
+        "audio": "audio/A2/wat-heb-je-gedaan/s001.ogg"
+      },
+      "transcript": "Ya he comido.",
+      "answers": ["Ya he comido."],
+      "acceptAlso": ["He comido ya.", "Yo ya he comido.", "Ya comí."],
+      "grammarTags": ["perfect", "ya-todavia"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.s.002",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Wat heb je gezegd?",
+      "prompt": {
+        "text": "Wat heb je gezegd?",
+        "audio": "audio/A2/wat-heb-je-gedaan/s002.ogg"
+      },
+      "transcript": "¿Qué has dicho?",
+      "answers": ["¿Qué has dicho?"],
+      "acceptAlso": ["¿Qué dijiste?"],
+      "grammarTags": ["perfect", "questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.s.003",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik ben mijn mobiel vergeten.",
+      "prompt": {
+        "text": "Ik ben mijn mobiel vergeten.",
+        "audio": "audio/A2/wat-heb-je-gedaan/s003.ogg"
+      },
+      "transcript": "He olvidado mi móvil.",
+      "answers": ["He olvidado mi móvil."],
+      "acceptAlso": [
+        "He olvidado el móvil.",
+        "Me he olvidado el móvil.",
+        "Yo he olvidado mi móvil."
+      ],
+      "grammarTags": ["perfect"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.s.004",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Heb je wel eens paella gegeten?",
+      "prompt": {
+        "text": "Heb je wel eens paella gegeten?",
+        "audio": "audio/A2/wat-heb-je-gedaan/s004.ogg"
+      },
+      "transcript": "¿Has comido paella alguna vez?",
+      "answers": ["¿Has comido paella alguna vez?"],
+      "acceptAlso": [
+        "¿Alguna vez has comido paella?",
+        "¿Has comido alguna vez paella?",
+        "¿Has probado la paella alguna vez?"
+      ],
+      "grammarTags": ["perfect", "frequency"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.s.005",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: We hebben de bus gemist.",
+      "prompt": {
+        "text": "We hebben de bus gemist.",
+        "audio": "audio/A2/wat-heb-je-gedaan/s005.ogg"
+      },
+      "transcript": "Hemos perdido el autobús.",
+      "answers": ["Hemos perdido el autobús."],
+      "acceptAlso": ["Nosotros hemos perdido el autobús.", "Nosotras hemos perdido el autobús."],
+      "grammarTags": ["perfect", "travel"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.s.006",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Mijn moeder heeft twee keer gebeld.",
+      "prompt": {
+        "text": "Mijn moeder heeft twee keer gebeld.",
+        "audio": "audio/A2/wat-heb-je-gedaan/s006.ogg"
+      },
+      "transcript": "Mi madre ha llamado dos veces.",
+      "answers": ["Mi madre ha llamado dos veces."],
+      "acceptAlso": ["Ha llamado mi madre dos veces."],
+      "grammarTags": ["perfect", "frequency"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.s.007",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik ben vandaag om zes uur opgestaan.",
+      "prompt": {
+        "text": "Ik ben vandaag om zes uur opgestaan.",
+        "audio": "audio/A2/wat-heb-je-gedaan/s007.ogg"
+      },
+      "transcript": "Hoy me he levantado a las seis.",
+      "answers": ["Hoy me he levantado a las seis."],
+      "acceptAlso": ["Me he levantado hoy a las seis.", "Me he levantado a las seis hoy."],
+      "grammarTags": ["perfect", "reflexive"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.s.008",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Nog niet.",
+      "prompt": {
+        "text": "Nog niet.",
+        "audio": "audio/A2/wat-heb-je-gedaan/s008.ogg"
+      },
+      "transcript": "Todavía no.",
+      "answers": ["Todavía no."],
+      "acceptAlso": ["Aún no."],
+      "grammarTags": ["ya-todavia"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.s.009",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Heb je mijn sleutels gezien?",
+      "prompt": {
+        "text": "Heb je mijn sleutels gezien?",
+        "audio": "audio/A2/wat-heb-je-gedaan/s009.ogg"
+      },
+      "transcript": "¿Has visto mis llaves?",
+      "answers": ["¿Has visto mis llaves?"],
+      "acceptAlso": ["¿Tú has visto mis llaves?"],
+      "grammarTags": ["perfect", "questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.wat-heb-je-gedaan.s.010",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik ben moe. (Je bent een man.)",
+      "prompt": {
+        "text": "Ik ben moe. (Je bent een man.)",
+        "audio": "audio/A2/wat-heb-je-gedaan/s010.ogg"
+      },
+      "transcript": "Estoy cansado.",
+      "answers": ["Estoy cansado."],
+      "acceptAlso": ["Yo estoy cansado."],
+      "grammarTags": ["estar"],
+      "placement": false
+    }
+  ]
+}

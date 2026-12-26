@@ -344,7 +344,12 @@ export const ChapterFileSchema = z.object({
   review: ReviewStatusSchema,
   sources: z.array(SourceSchema).default([]),
   lesson: z.object({
-    grammar: z.object({ title: nonEmpty, blocks: z.array(LessonBlock).min(1) }),
+    grammar: z.object({
+      title: nonEmpty,
+      blocks: z.array(LessonBlock).min(1),
+      /** New forms of words from earlier chapters, e.g. "comido"; known from here on (rule 13). */
+      forms: z.array(nonEmpty).default([]),
+    }),
     vocabulary: z.array(VocabularyItemSchema).min(1, 'needs at least one word'),
     text: LessonTextSchema,
   }),

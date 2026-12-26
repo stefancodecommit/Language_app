@@ -1,0 +1,1451 @@
+{
+  "formatVersion": 2,
+  "id": "nl-es.A2.mijn-weekend",
+  "courseId": "nl-es",
+  "level": "A2",
+  "number": 2,
+  "title": "Mijn weekend",
+  "goal": "Je kunt vertellen wat je gisteren, afgelopen weekend of vorige week hebt gedaan.",
+  "cefr": "A2 Productie: een korte, eenvoudige beschrijving geven van gebeurtenissen in het verleden",
+  "curriculum": [
+    "PCIC A2 Gramática 9.1 (pretérito indefinido)",
+    "PCIC A2 Funciones 1.3 (dar información)",
+    "PCIC A2 Nociones generales 4.2 (localización en el tiempo: pasado)",
+    "PCIC A2 Nociones específicas 8 (ocio)"
+  ],
+  "review": {
+    "status": "concept",
+    "aiDrafted": true
+  },
+  "sources": [],
+  "lesson": {
+    "grammar": {
+      "title": "De verleden tijd: comí, salí, fui",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Vertel je over iets wat voorbij is, zoals gisteren of vorige week, dan gebruik je deze verleden tijd. In het Nederlands zeg je meestal \"ik heb gegeten\"; in het Spaans is het één woord: {{comí}}."
+        },
+        {
+          "type": "table",
+          "head": ["", "trabajar", "comer", "salir"],
+          "rows": [
+            ["ik", "{{trabajé}}", "{{comí}}", "{{salí}}"],
+            ["jij", "{{trabajaste}}", "{{comiste}}", "{{saliste}}"],
+            ["hij, zij, u", "{{trabajó}}", "{{comió}}", "{{salió}}"],
+            ["wij", "{{trabajamos}}", "{{comimos}}", "{{salimos}}"],
+            ["jullie", "{{trabajasteis}}", "{{comisteis}}", "{{salisteis}}"],
+            ["zij, u (meervoud)", "{{trabajaron}}", "{{comieron}}", "{{salieron}}"]
+          ]
+        },
+        {
+          "type": "example",
+          "target": "Ayer trabajé hasta las seis y después salí con mis amigos.",
+          "translation": "Gisteren werkte ik tot zes uur en daarna ging ik uit met mijn vrienden.",
+          "audio": "audio/A2/mijn-weekend/g01.ogg"
+        },
+        {
+          "type": "tip",
+          "text": "Het accent maakt verschil: {{trabajo}} is \"ik werk\", {{trabajó}} is \"hij werkte\". Bij {{nosotros}} zijn {{-ar}} en {{-ir}} gelijk aan de tegenwoordige tijd: {{trabajamos}} is \"wij werken\" of \"wij werkten\"."
+        },
+        {
+          "type": "p",
+          "text": "{{Ir}} (gaan) en {{ser}} (zijn) hebben precies dezelfde vormen. Uit de zin blijkt wat je bedoelt."
+        },
+        {
+          "type": "table",
+          "head": ["", "ir en ser"],
+          "rows": [
+            ["ik", "{{fui}}"],
+            ["jij", "{{fuiste}}"],
+            ["hij, zij, u", "{{fue}}"],
+            ["wij", "{{fuimos}}"],
+            ["jullie", "{{fuisteis}}"],
+            ["zij, u (meervoud)", "{{fueron}}"]
+          ]
+        },
+        {
+          "type": "example",
+          "target": "El sábado fuimos al teatro. La obra fue muy divertida.",
+          "translation": "Zaterdag gingen we naar het theater. Het stuk was heel leuk.",
+          "audio": "audio/A2/mijn-weekend/g02.ogg"
+        },
+        {
+          "type": "p",
+          "text": "Bij {{yo}} verandert soms de spelling, zodat de klank gelijk blijft: {{llegar}}, {{llegué}}; {{jugar}}, {{jugué}}; {{buscar}}, {{busqué}}; {{empezar}}, {{empecé}}. {{Ver}} heeft geen accenten: {{vi}}, {{viste}}, {{vio}}."
+        },
+        {
+          "type": "list",
+          "items": [
+            "{{ayer}}: gisteren",
+            "{{anoche}}: gisteravond, vannacht",
+            "{{la semana pasada}}: vorige week",
+            "{{hace dos días}}: twee dagen geleden"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Vergelijk: {{hoy he comido}} (vandaag is nog niet voorbij) en {{ayer comí}} (gisteren is voorbij)."
+        }
+      ],
+      "forms": [
+        "trabajé",
+        "trabajaste",
+        "trabajó",
+        "trabajamos",
+        "trabajasteis",
+        "trabajaron",
+        "comí",
+        "comiste",
+        "comió",
+        "comimos",
+        "comisteis",
+        "comieron",
+        "salí",
+        "saliste",
+        "salió",
+        "salimos",
+        "salisteis",
+        "salieron",
+        "fui",
+        "fuiste",
+        "fue",
+        "fuimos",
+        "fuisteis",
+        "fueron",
+        "compré",
+        "compraste",
+        "compró",
+        "compramos",
+        "compraron",
+        "cené",
+        "cenó",
+        "cenamos",
+        "cenaron",
+        "visité",
+        "visitaste",
+        "visitó",
+        "visitamos",
+        "visitaron",
+        "bailé",
+        "bailaste",
+        "bailó",
+        "bailamos",
+        "bailaron",
+        "llegué",
+        "llegaste",
+        "llegó",
+        "llegamos",
+        "llegaron",
+        "jugué",
+        "jugaste",
+        "jugó",
+        "jugamos",
+        "jugaron",
+        "vi",
+        "viste",
+        "vio",
+        "vimos",
+        "vieron",
+        "volví",
+        "volviste",
+        "volvió",
+        "volvimos",
+        "volvieron",
+        "escribí",
+        "escribió",
+        "leí",
+        "leíste",
+        "leyó",
+        "perdí",
+        "perdió",
+        "perdimos",
+        "perdieron",
+        "conocí",
+        "conociste",
+        "me",
+        "levanté",
+        "levantaste",
+        "levantó",
+        "levantamos",
+        "levantaron",
+        "acosté",
+        "acostaste",
+        "acostó",
+        "descansé",
+        "descansaste",
+        "descansó",
+        "descansamos",
+        "cociné",
+        "cocinó",
+        "cocinamos",
+        "llamé",
+        "llamaste",
+        "llamó",
+        "limpié",
+        "limpió",
+        "escuché",
+        "escuchó",
+        "escuchamos",
+        "recibí",
+        "recibió",
+        "abrí",
+        "abrió",
+        "paseé",
+        "paseamos",
+        "paseó",
+        "nadé",
+        "nadó",
+        "nadamos",
+        "viajé",
+        "viajó",
+        "viajamos",
+        "viajaron",
+        "pagué",
+        "pagó",
+        "pagamos",
+        "terminó",
+        "terminé",
+        "encontré",
+        "encontró",
+        "estudié",
+        "estudió",
+        "desayuné",
+        "desayunó",
+        "desayunamos",
+        "tomé",
+        "tomó",
+        "tomamos",
+        "canté",
+        "cantó",
+        "cantaron",
+        "gustó",
+        "gustaron",
+        "bebí",
+        "bebiste",
+        "bebió",
+        "bebimos",
+        "vivió",
+        "viví",
+        "olvidé",
+        "olvidó",
+        "busqué",
+        "buscaste",
+        "buscó"
+      ]
+    },
+    "vocabulary": [
+      {
+        "id": "nl-es.A2.mijn-weekend.v.001",
+        "term": "ayer",
+        "partOfSpeech": "adverb",
+        "meaning": "gisteren",
+        "forms": ["ayer"],
+        "audio": "audio/A2/mijn-weekend/v001.ogg",
+        "example": {
+          "text": "Ayer fui al cine.",
+          "translation": "Gisteren ging ik naar de bioscoop.",
+          "audio": "audio/A2/mijn-weekend/v001-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.mijn-weekend.v.002",
+        "term": "anoche",
+        "partOfSpeech": "adverb",
+        "meaning": "gisteravond, vannacht",
+        "forms": ["anoche"],
+        "audio": "audio/A2/mijn-weekend/v002.ogg",
+        "example": {
+          "text": "Anoche cenamos en un restaurante.",
+          "translation": "Gisteravond aten we in een restaurant.",
+          "audio": "audio/A2/mijn-weekend/v002-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.mijn-weekend.v.003",
+        "term": "pasado",
+        "partOfSpeech": "adjective",
+        "meaning": "vorig, afgelopen",
+        "forms": ["pasado", "pasada", "pasados", "pasadas"],
+        "audio": "audio/A2/mijn-weekend/v003.ogg",
+        "example": {
+          "text": "El mes pasado viajé a Granada.",
+          "translation": "Vorige maand reisde ik naar Granada.",
+          "audio": "audio/A2/mijn-weekend/v003-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.mijn-weekend.v.004",
+        "term": "el fin de semana pasado",
+        "partOfSpeech": "phrase",
+        "meaning": "afgelopen weekend",
+        "forms": ["fin", "semana", "pasado"],
+        "audio": "audio/A2/mijn-weekend/v004.ogg",
+        "example": {
+          "text": "El fin de semana pasado descansé en casa.",
+          "translation": "Afgelopen weekend rustte ik thuis uit.",
+          "audio": "audio/A2/mijn-weekend/v004-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.mijn-weekend.v.005",
+        "term": "hace",
+        "partOfSpeech": "phrase",
+        "meaning": "geleden",
+        "forms": ["hace"],
+        "audio": "audio/A2/mijn-weekend/v005.ogg",
+        "example": {
+          "text": "Compré esta casa hace dos años.",
+          "translation": "Ik kocht dit huis twee jaar geleden.",
+          "audio": "audio/A2/mijn-weekend/v005-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.mijn-weekend.v.006",
+        "term": "conocer",
+        "partOfSpeech": "verb",
+        "meaning": "leren kennen, kennen",
+        "forms": [
+          "conocer",
+          "conozco",
+          "conoces",
+          "conoce",
+          "conocemos",
+          "conocéis",
+          "conocen",
+          "conocí",
+          "conociste",
+          "conoció",
+          "conocimos",
+          "conocieron",
+          "conocido"
+        ],
+        "audio": "audio/A2/mijn-weekend/v006.ogg",
+        "example": {
+          "text": "Conocí a mi marido en una fiesta.",
+          "translation": "Ik leerde mijn man kennen op een feest.",
+          "audio": "audio/A2/mijn-weekend/v006-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.mijn-weekend.v.007",
+        "term": "empezar",
+        "partOfSpeech": "verb",
+        "meaning": "beginnen",
+        "forms": [
+          "empezar",
+          "empiezo",
+          "empiezas",
+          "empieza",
+          "empezamos",
+          "empezáis",
+          "empiezan",
+          "empecé",
+          "empezaste",
+          "empezó",
+          "empezaron",
+          "empezado"
+        ],
+        "audio": "audio/A2/mijn-weekend/v007.ogg",
+        "example": {
+          "text": "La película empezó a las nueve.",
+          "translation": "De film begon om negen uur.",
+          "audio": "audio/A2/mijn-weekend/v007-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.mijn-weekend.v.008",
+        "term": "invitar",
+        "partOfSpeech": "verb",
+        "meaning": "uitnodigen",
+        "forms": [
+          "invitar",
+          "invito",
+          "invitas",
+          "invita",
+          "invitamos",
+          "invitáis",
+          "invitan",
+          "invité",
+          "invitaste",
+          "invitó",
+          "invitaron",
+          "invitado"
+        ],
+        "audio": "audio/A2/mijn-weekend/v008.ogg",
+        "example": {
+          "text": "Ana invitó a todos sus amigos.",
+          "translation": "Ana nodigde al haar vrienden uit.",
+          "audio": "audio/A2/mijn-weekend/v008-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.mijn-weekend.v.009",
+        "term": "celebrar",
+        "partOfSpeech": "verb",
+        "meaning": "vieren",
+        "forms": [
+          "celebrar",
+          "celebro",
+          "celebras",
+          "celebra",
+          "celebramos",
+          "celebráis",
+          "celebran",
+          "celebré",
+          "celebraste",
+          "celebró",
+          "celebraron",
+          "celebrado"
+        ],
+        "audio": "audio/A2/mijn-weekend/v009.ogg",
+        "example": {
+          "text": "Ayer celebramos mi cumpleaños.",
+          "translation": "Gisteren vierden we mijn verjaardag.",
+          "audio": "audio/A2/mijn-weekend/v009-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.mijn-weekend.v.010",
+        "term": "ganar",
+        "partOfSpeech": "verb",
+        "meaning": "winnen, verdienen",
+        "forms": [
+          "ganar",
+          "gano",
+          "ganas",
+          "gana",
+          "ganamos",
+          "ganáis",
+          "ganan",
+          "gané",
+          "ganaste",
+          "ganó",
+          "ganaron",
+          "ganado"
+        ],
+        "audio": "audio/A2/mijn-weekend/v010.ogg",
+        "example": {
+          "text": "Mi equipo ganó el partido.",
+          "translation": "Mijn team won de wedstrijd.",
+          "audio": "audio/A2/mijn-weekend/v010-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.mijn-weekend.v.011",
+        "term": "quedarse",
+        "partOfSpeech": "verb",
+        "meaning": "blijven",
+        "forms": [
+          "quedarse",
+          "quedar",
+          "quedo",
+          "quedas",
+          "queda",
+          "quedamos",
+          "quedáis",
+          "quedan",
+          "quedé",
+          "quedaste",
+          "quedó",
+          "quedaron",
+          "quedado"
+        ],
+        "audio": "audio/A2/mijn-weekend/v011.ogg",
+        "example": {
+          "text": "El domingo me quedé en casa.",
+          "translation": "Zondag bleef ik thuis.",
+          "audio": "audio/A2/mijn-weekend/v011-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.mijn-weekend.v.012",
+        "term": "pasar",
+        "partOfSpeech": "verb",
+        "meaning": "doorbrengen, gebeuren",
+        "forms": [
+          "pasar",
+          "paso",
+          "pasas",
+          "pasa",
+          "pasamos",
+          "pasáis",
+          "pasan",
+          "pasé",
+          "pasaste",
+          "pasó",
+          "pasaron",
+          "pasado"
+        ],
+        "audio": "audio/A2/mijn-weekend/v012.ogg",
+        "example": {
+          "text": "Pasamos el día en la playa.",
+          "translation": "We brachten de dag door op het strand.",
+          "audio": "audio/A2/mijn-weekend/v012-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.mijn-weekend.v.013",
+        "term": "subir",
+        "partOfSpeech": "verb",
+        "meaning": "omhooggaan, beklimmen",
+        "forms": [
+          "subir",
+          "subo",
+          "subes",
+          "sube",
+          "subimos",
+          "subís",
+          "suben",
+          "subí",
+          "subiste",
+          "subió",
+          "subieron",
+          "subido"
+        ],
+        "audio": "audio/A2/mijn-weekend/v013.ogg",
+        "example": {
+          "text": "Subimos a la montaña a pie.",
+          "translation": "We gingen te voet de berg op.",
+          "audio": "audio/A2/mijn-weekend/v013-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.mijn-weekend.v.014",
+        "term": "gastar",
+        "partOfSpeech": "verb",
+        "meaning": "uitgeven (geld)",
+        "forms": [
+          "gastar",
+          "gasto",
+          "gastas",
+          "gasta",
+          "gastamos",
+          "gastáis",
+          "gastan",
+          "gasté",
+          "gastaste",
+          "gastó",
+          "gastaron",
+          "gastado"
+        ],
+        "audio": "audio/A2/mijn-weekend/v014.ogg",
+        "example": {
+          "text": "Gasté mucho dinero en ropa.",
+          "translation": "Ik gaf veel geld uit aan kleding.",
+          "audio": "audio/A2/mijn-weekend/v014-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.mijn-weekend.v.015",
+        "term": "llorar",
+        "partOfSpeech": "verb",
+        "meaning": "huilen",
+        "forms": [
+          "llorar",
+          "lloro",
+          "lloras",
+          "llora",
+          "lloramos",
+          "lloráis",
+          "lloran",
+          "lloré",
+          "lloraste",
+          "lloró",
+          "lloraron",
+          "llorado"
+        ],
+        "audio": "audio/A2/mijn-weekend/v015.ogg",
+        "example": {
+          "text": "Mi madre lloró en el cine.",
+          "translation": "Mijn moeder huilde in de bioscoop.",
+          "audio": "audio/A2/mijn-weekend/v015-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.mijn-weekend.v.016",
+        "term": "la excursión",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "het uitstapje",
+        "forms": ["excursión", "excursiones"],
+        "audio": "audio/A2/mijn-weekend/v016.ogg",
+        "example": {
+          "text": "La excursión fue muy larga.",
+          "translation": "Het uitstapje duurde heel lang.",
+          "audio": "audio/A2/mijn-weekend/v016-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.mijn-weekend.v.017",
+        "term": "el teatro",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het theater",
+        "forms": ["teatro", "teatros"],
+        "audio": "audio/A2/mijn-weekend/v017.ogg",
+        "example": {
+          "text": "Fuimos al teatro el viernes.",
+          "translation": "Vrijdag gingen we naar het theater.",
+          "audio": "audio/A2/mijn-weekend/v017-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.mijn-weekend.v.018",
+        "term": "la obra",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "het (toneel)stuk, het werk",
+        "forms": ["obra", "obras"],
+        "audio": "audio/A2/mijn-weekend/v018.ogg",
+        "example": {
+          "text": "La obra empezó tarde.",
+          "translation": "Het stuk begon laat.",
+          "audio": "audio/A2/mijn-weekend/v018-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.mijn-weekend.v.019",
+        "term": "la exposición",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de tentoonstelling",
+        "forms": ["exposición", "exposiciones"],
+        "audio": "audio/A2/mijn-weekend/v019.ogg",
+        "example": {
+          "text": "Vimos una exposición de fotos.",
+          "translation": "We zagen een fototentoonstelling.",
+          "audio": "audio/A2/mijn-weekend/v019-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.mijn-weekend.v.020",
+        "term": "la entrada",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "het toegangskaartje, de ingang",
+        "forms": ["entrada", "entradas"],
+        "audio": "audio/A2/mijn-weekend/v020.ogg",
+        "example": {
+          "text": "Compré dos entradas para el concierto.",
+          "translation": "Ik kocht twee kaartjes voor het concert.",
+          "audio": "audio/A2/mijn-weekend/v020-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.mijn-weekend.v.021",
+        "term": "el regalo",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het cadeau",
+        "forms": ["regalo", "regalos"],
+        "audio": "audio/A2/mijn-weekend/v021.ogg",
+        "example": {
+          "text": "Recibí muchos regalos.",
+          "translation": "Ik kreeg veel cadeaus.",
+          "audio": "audio/A2/mijn-weekend/v021-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.mijn-weekend.v.022",
+        "term": "la tarta",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de taart",
+        "forms": ["tarta", "tartas"],
+        "audio": "audio/A2/mijn-weekend/v022.ogg",
+        "example": {
+          "text": "Mi abuela hace tartas muy ricas.",
+          "translation": "Mijn oma maakt heel lekkere taarten.",
+          "audio": "audio/A2/mijn-weekend/v022-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.mijn-weekend.v.023",
+        "term": "la cita",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de afspraak, het afspraakje",
+        "forms": ["cita", "citas"],
+        "audio": "audio/A2/mijn-weekend/v023.ogg",
+        "example": {
+          "text": "El lunes tengo una cita con el médico.",
+          "translation": "Maandag heb ik een afspraak met de dokter.",
+          "audio": "audio/A2/mijn-weekend/v023-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.mijn-weekend.v.024",
+        "term": "la suerte",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "het geluk",
+        "forms": ["suerte"],
+        "audio": "audio/A2/mijn-weekend/v024.ogg",
+        "example": {
+          "text": "¡Qué suerte!",
+          "translation": "Wat een geluk!",
+          "audio": "audio/A2/mijn-weekend/v024-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.mijn-weekend.v.025",
+        "term": "la lluvia",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de regen",
+        "forms": ["lluvia", "lluvias"],
+        "audio": "audio/A2/mijn-weekend/v025.ogg",
+        "example": {
+          "text": "No salimos por la lluvia.",
+          "translation": "We gingen niet naar buiten vanwege de regen.",
+          "audio": "audio/A2/mijn-weekend/v025-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.mijn-weekend.v.026",
+        "term": "el bar",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het café, de bar",
+        "forms": ["bar", "bares"],
+        "audio": "audio/A2/mijn-weekend/v026.ogg",
+        "example": {
+          "text": "Tomamos algo en un bar.",
+          "translation": "We dronken iets in een café.",
+          "audio": "audio/A2/mijn-weekend/v026-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.mijn-weekend.v.027",
+        "term": "la gente",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de mensen",
+        "forms": ["gente"],
+        "audio": "audio/A2/mijn-weekend/v027.ogg",
+        "example": {
+          "text": "En la fiesta conocí a mucha gente.",
+          "translation": "Op het feest leerde ik veel mensen kennen.",
+          "audio": "audio/A2/mijn-weekend/v027-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.mijn-weekend.v.028",
+        "term": "el lugar",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de plaats, de plek",
+        "forms": ["lugar", "lugares"],
+        "audio": "audio/A2/mijn-weekend/v028.ogg",
+        "example": {
+          "text": "Es un lugar muy bonito.",
+          "translation": "Het is een heel mooie plek.",
+          "audio": "audio/A2/mijn-weekend/v028-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.mijn-weekend.v.029",
+        "term": "la hierba",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "het gras",
+        "forms": ["hierba", "hierbas"],
+        "audio": "audio/A2/mijn-weekend/v029.ogg",
+        "example": {
+          "text": "Los niños jugaron en la hierba.",
+          "translation": "De kinderen speelden op het gras.",
+          "audio": "audio/A2/mijn-weekend/v029-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.mijn-weekend.v.030",
+        "term": "primero",
+        "partOfSpeech": "adverb",
+        "meaning": "eerst",
+        "forms": ["primero"],
+        "audio": "audio/A2/mijn-weekend/v030.ogg",
+        "example": {
+          "text": "Primero comimos y después fuimos al museo.",
+          "translation": "Eerst aten we en daarna gingen we naar het museum.",
+          "audio": "audio/A2/mijn-weekend/v030-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.mijn-weekend.v.031",
+        "term": "luego",
+        "partOfSpeech": "adverb",
+        "meaning": "daarna, later",
+        "forms": ["luego"],
+        "audio": "audio/A2/mijn-weekend/v031.ogg",
+        "example": {
+          "text": "Luego volvimos a casa.",
+          "translation": "Daarna gingen we terug naar huis.",
+          "audio": "audio/A2/mijn-weekend/v031-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.mijn-weekend.v.032",
+        "term": "genial",
+        "partOfSpeech": "adjective",
+        "meaning": "geweldig",
+        "forms": ["genial", "geniales"],
+        "audio": "audio/A2/mijn-weekend/v032.ogg",
+        "example": {
+          "text": "El concierto fue genial.",
+          "translation": "Het concert was geweldig.",
+          "audio": "audio/A2/mijn-weekend/v032-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.mijn-weekend.v.033",
+        "term": "increíble",
+        "partOfSpeech": "adjective",
+        "meaning": "ongelofelijk",
+        "forms": ["increíble", "increíbles"],
+        "audio": "audio/A2/mijn-weekend/v033.ogg",
+        "example": {
+          "text": "Fue un día increíble.",
+          "translation": "Het was een ongelofelijke dag.",
+          "audio": "audio/A2/mijn-weekend/v033-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A2.mijn-weekend.v.034",
+        "term": "solo",
+        "partOfSpeech": "adjective",
+        "meaning": "alleen",
+        "forms": ["solo", "sola", "solos", "solas"],
+        "audio": "audio/A2/mijn-weekend/v034.ogg",
+        "example": {
+          "text": "Mi abuelo vive solo.",
+          "translation": "Mijn opa woont alleen.",
+          "audio": "audio/A2/mijn-weekend/v034-ex.ogg"
+        }
+      }
+    ],
+    "text": {
+      "kind": "text",
+      "title": "Un fin de semana genial",
+      "audio": "audio/A2/mijn-weekend/text.ogg",
+      "lines": [
+        {
+          "text": "El fin de semana pasado fue el cumpleaños de mi amiga Clara.",
+          "translation": "Afgelopen weekend was mijn vriendin Clara jarig."
+        },
+        {
+          "text": "El sábado por la mañana compré un regalo y una tarta.",
+          "translation": "Zaterdagochtend kocht ik een cadeau en een taart."
+        },
+        {
+          "text": "Después fui en tren al pueblo de sus padres.",
+          "translation": "Daarna ging ik met de trein naar het dorp van haar ouders."
+        },
+        {
+          "text": "Clara invitó a diez amigos y comimos todos juntos en el jardín.",
+          "translation": "Clara nodigde tien vrienden uit en we aten allemaal samen in de tuin."
+        },
+        {
+          "text": "Su padre cocinó una paella increíble.",
+          "translation": "Haar vader maakte een ongelofelijke paella."
+        },
+        {
+          "text": "Por la noche salimos a un bar y bailamos hasta las tres.",
+          "translation": "'s Avonds gingen we uit naar een café en dansten we tot drie uur."
+        },
+        {
+          "text": "Allí conocí a Marcos, un compañero de trabajo de Clara.",
+          "translation": "Daar leerde ik Marcos kennen, een collega van Clara."
+        },
+        {
+          "text": "El domingo nos levantamos muy tarde.",
+          "translation": "Zondag stonden we heel laat op."
+        },
+        {
+          "text": "Primero desayunamos en la plaza y luego paseamos por la montaña.",
+          "translation": "Eerst ontbeten we op het plein en daarna wandelden we door de bergen."
+        },
+        {
+          "text": "Volví a casa a las nueve, cansado, pero muy contento.",
+          "translation": "Ik kwam om negen uur thuis, moe, maar heel tevreden."
+        },
+        {
+          "text": "¿Y tú? ¿Qué tal el fin de semana?",
+          "translation": "En jij? Hoe was je weekend?"
+        }
+      ],
+      "glossary": []
+    }
+  },
+  "exercises": [
+    {
+      "id": "nl-es.A2.mijn-weekend.r.001",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "El sábado fui al teatro con mi hermana. La obra empezó a las ocho y terminó a las diez. Después tomamos algo en un bar y volvimos a casa a pie.",
+        "text": "Wat deden ze na het toneelstuk?"
+      },
+      "choices": ["uit eten gaan", "iets drinken in een café", "meteen naar huis gaan"],
+      "answers": ["iets drinken in een café"],
+      "grammarTags": ["preterite", "leisure"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.r.002",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "El sábado fui al teatro con mi hermana. La obra empezó a las ocho y terminó a las diez. Después tomamos algo en un bar y volvimos a casa a pie.",
+        "text": "Hoe laat was het stuk afgelopen?"
+      },
+      "choices": ["om tien uur", "om acht uur", "om negen uur"],
+      "answers": ["om tien uur"],
+      "grammarTags": ["preterite", "time"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.r.003",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Ayer no salí. Por la mañana limpié la casa y por la tarde vi una película. Me acosté a las diez.",
+        "text": "Wat deed deze persoon gistermiddag?"
+      },
+      "choices": ["het huis schoonmaken", "een film kijken", "slapen"],
+      "answers": ["een film kijken"],
+      "grammarTags": ["preterite"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.r.004",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "—¿Quién ganó el partido?\n—Nosotros no. ¡Perdimos otra vez!",
+        "text": "Wat klopt?"
+      },
+      "choices": ["Hun team verloor.", "De wedstrijd ging niet door.", "Hun team won."],
+      "answers": ["Hun team verloor."],
+      "grammarTags": ["preterite", "leisure"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.r.005",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Conocí a mi mujer hace diez años en una exposición. Ella trabajó un año en el museo.",
+        "text": "Waar leerden ze elkaar kennen?"
+      },
+      "choices": ["in een theater", "op een tentoonstelling", "op een feest"],
+      "answers": ["op een tentoonstelling"],
+      "grammarTags": ["preterite"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.r.006",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "La semana pasada mis tíos viajaron a Mallorca. Pasaron cinco días en la playa y visitaron la ciudad un día.",
+        "text": "Hoeveel dagen waren ze op het strand?"
+      },
+      "choices": ["vijf", "één", "zes"],
+      "answers": ["vijf"],
+      "grammarTags": ["preterite", "travel"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.r.007",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Hoy he comido en casa, pero ayer comí en un restaurante con mi jefa.",
+        "text": "Wanneer at deze persoon met de cheffin?"
+      },
+      "choices": ["vandaag", "vorige week", "gisteren"],
+      "answers": ["gisteren"],
+      "grammarTags": ["preterite", "perfect"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.r.008",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Mi hermano compró un móvil nuevo y gastó todo su dinero. Esta semana no sale con sus amigos.",
+        "text": "Waarom gaat de broer niet uit?"
+      },
+      "choices": ["hij moet werken", "hij is ziek", "zijn geld is op"],
+      "answers": ["zijn geld is op"],
+      "grammarTags": ["preterite", "shopping"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.r.009",
+      "skill": "reading",
+      "type": "text-answer",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Ana invitó a veinte amigos a su fiesta, pero cinco se quedaron en casa por la lluvia.",
+        "text": "Hoeveel vrienden kwamen er? Antwoord met een getal in cijfers."
+      },
+      "answers": ["15"],
+      "acceptAlso": ["vijftien", "15 vrienden"],
+      "grammarTags": ["preterite", "numbers"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.r.010",
+      "skill": "reading",
+      "type": "text-answer",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "El viernes Pablo salió con sus amigos, Marta fue al cine y Luis se quedó en casa.",
+        "text": "Wie bleef thuis? Antwoord met één naam."
+      },
+      "answers": ["Luis"],
+      "acceptAlso": [],
+      "grammarTags": ["preterite"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.w.001",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Gisteren ging ik naar de bioscoop."
+      },
+      "answers": ["Ayer fui al cine."],
+      "acceptAlso": ["Fui al cine ayer.", "Ayer yo fui al cine."],
+      "grammarTags": ["preterite"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.w.002",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Gisteravond aten we in een restaurant."
+      },
+      "answers": ["Anoche cenamos en un restaurante."],
+      "acceptAlso": [
+        "Cenamos en un restaurante anoche.",
+        "Anoche comimos en un restaurante.",
+        "Ayer por la noche cenamos en un restaurante."
+      ],
+      "grammarTags": ["preterite"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.w.003",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Mijn zus kocht een cadeau."
+      },
+      "answers": ["Mi hermana compró un regalo."],
+      "acceptAlso": [],
+      "grammarTags": ["preterite", "shopping"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.w.004",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Vorige week werkte ik veel."
+      },
+      "answers": ["La semana pasada trabajé mucho."],
+      "acceptAlso": ["Trabajé mucho la semana pasada."],
+      "grammarTags": ["preterite", "work"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.w.005",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Hoe laat begon de film?"
+      },
+      "answers": ["¿A qué hora empezó la película?"],
+      "acceptAlso": [],
+      "grammarTags": ["preterite", "questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.w.006",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "De kinderen speelden in het park."
+      },
+      "answers": ["Los niños jugaron en el parque."],
+      "acceptAlso": [],
+      "grammarTags": ["preterite"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.w.007",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul de juiste vorm van salir in (verleden tijd).",
+      "prompt": {
+        "text": "Ayer Carmen ___ con sus amigas."
+      },
+      "answers": ["salió"],
+      "acceptAlso": [],
+      "grammarTags": ["preterite"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.w.008",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul de juiste vorm van ir in (verleden tijd).",
+      "prompt": {
+        "text": "El lunes mis padres ___ a la playa."
+      },
+      "answers": ["fueron"],
+      "acceptAlso": [],
+      "grammarTags": ["preterite"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.w.009",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul de juiste vorm van beber in (verleden tijd).",
+      "prompt": {
+        "text": "¿Tú ___ café ayer?"
+      },
+      "answers": ["bebiste"],
+      "acceptAlso": [],
+      "grammarTags": ["preterite"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.w.010",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul de juiste vorm van llegar in (verleden tijd).",
+      "prompt": {
+        "text": "Anoche yo ___ a casa a las doce."
+      },
+      "answers": ["llegué"],
+      "acceptAlso": [],
+      "grammarTags": ["preterite"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.l.001",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Waar ging de vrouw zaterdag heen?",
+      "prompt": {
+        "audio": "audio/A2/mijn-weekend/l001.ogg"
+      },
+      "choices": ["naar de stad", "naar het strand", "naar de bergen"],
+      "transcript": "El sábado fui a la montaña con mi marido. Subimos a pie.",
+      "answers": ["naar de bergen"],
+      "grammarTags": ["preterite", "leisure"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.l.002",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wanneer kocht de man de kaartjes?",
+      "prompt": {
+        "audio": "audio/A2/mijn-weekend/l002.ogg"
+      },
+      "choices": ["gisteren", "een maand geleden", "een week geleden"],
+      "transcript": "Compré las entradas hace una semana.",
+      "answers": ["een week geleden"],
+      "grammarTags": ["preterite", "time"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.l.003",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Hoe was het concert?",
+      "prompt": {
+        "audio": "audio/A2/mijn-weekend/l003.ogg"
+      },
+      "choices": ["saai", "geweldig", "te kort"],
+      "transcript": "El concierto fue genial, pero terminó muy tarde.",
+      "answers": ["geweldig"],
+      "grammarTags": ["preterite"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.l.004",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat deed de vrouw gisteravond?",
+      "prompt": {
+        "audio": "audio/A2/mijn-weekend/l004.ogg"
+      },
+      "choices": ["uitgaan", "koken", "lezen"],
+      "transcript": "Anoche no salí. Me quedé en casa y leí un libro.",
+      "answers": ["lezen"],
+      "grammarTags": ["preterite"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.l.005",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat kreeg Pablo voor zijn verjaardag?",
+      "prompt": {
+        "audio": "audio/A2/mijn-weekend/l005.ogg"
+      },
+      "choices": ["een fiets en boeken", "een gitaar en kleding", "een gitaar en boeken"],
+      "transcript": "Pablo recibió una guitarra y dos libros. ¡Qué suerte!",
+      "answers": ["een gitaar en boeken"],
+      "grammarTags": ["preterite"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.l.006",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Met wie ging Marta op vakantie?",
+      "prompt": {
+        "audio": "audio/A2/mijn-weekend/l006.ogg"
+      },
+      "choices": ["met haar broer", "alleen", "met haar nicht"],
+      "transcript": "El verano pasado Marta viajó a Francia con su prima.",
+      "answers": ["met haar nicht"],
+      "grammarTags": ["preterite", "travel"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.l.007",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A2/mijn-weekend/l007.ogg"
+      },
+      "transcript": "Ayer trabajé hasta las ocho.",
+      "answers": ["Ayer trabajé hasta las ocho."],
+      "grammarTags": ["preterite"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.l.008",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A2/mijn-weekend/l008.ogg"
+      },
+      "transcript": "¿Qué viste en el museo?",
+      "answers": ["¿Qué viste en el museo?"],
+      "grammarTags": ["preterite", "questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.l.009",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A2/mijn-weekend/l009.ogg"
+      },
+      "transcript": "Mis amigos llegaron muy tarde.",
+      "answers": ["Mis amigos llegaron muy tarde."],
+      "grammarTags": ["preterite"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.l.010",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A2/mijn-weekend/l010.ogg"
+      },
+      "transcript": "El sábado bailamos toda la noche.",
+      "answers": ["El sábado bailamos toda la noche."],
+      "grammarTags": ["preterite"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.s.001",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Gisteren bleef ik thuis.",
+      "prompt": {
+        "text": "Gisteren bleef ik thuis.",
+        "audio": "audio/A2/mijn-weekend/s001.ogg"
+      },
+      "transcript": "Ayer me quedé en casa.",
+      "answers": ["Ayer me quedé en casa."],
+      "acceptAlso": ["Me quedé en casa ayer."],
+      "grammarTags": ["preterite", "reflexive"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.s.002",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Waar ging je heen?",
+      "prompt": {
+        "text": "Waar ging je heen?",
+        "audio": "audio/A2/mijn-weekend/s002.ogg"
+      },
+      "transcript": "¿Adónde fuiste?",
+      "answers": ["¿Adónde fuiste?"],
+      "acceptAlso": ["¿A dónde fuiste?", "¿Dónde fuiste?"],
+      "grammarTags": ["preterite", "questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.s.003",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Het feest was geweldig.",
+      "prompt": {
+        "text": "Het feest was geweldig.",
+        "audio": "audio/A2/mijn-weekend/s003.ogg"
+      },
+      "transcript": "La fiesta fue genial.",
+      "answers": ["La fiesta fue genial."],
+      "acceptAlso": ["La fiesta fue increíble.", "La fiesta fue estupenda."],
+      "grammarTags": ["preterite"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.s.004",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: We dansten tot twee uur.",
+      "prompt": {
+        "text": "We dansten tot twee uur.",
+        "audio": "audio/A2/mijn-weekend/s004.ogg"
+      },
+      "transcript": "Bailamos hasta las dos.",
+      "answers": ["Bailamos hasta las dos."],
+      "acceptAlso": ["Nosotros bailamos hasta las dos.", "Nosotras bailamos hasta las dos."],
+      "grammarTags": ["preterite", "time"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.s.005",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik leerde veel mensen kennen.",
+      "prompt": {
+        "text": "Ik leerde veel mensen kennen.",
+        "audio": "audio/A2/mijn-weekend/s005.ogg"
+      },
+      "transcript": "Conocí a mucha gente.",
+      "answers": ["Conocí a mucha gente."],
+      "acceptAlso": ["Yo conocí a mucha gente.", "Conocí a muchas personas."],
+      "grammarTags": ["preterite"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.s.006",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Mijn team won de wedstrijd.",
+      "prompt": {
+        "text": "Mijn team won de wedstrijd.",
+        "audio": "audio/A2/mijn-weekend/s006.ogg"
+      },
+      "transcript": "Mi equipo ganó el partido.",
+      "answers": ["Mi equipo ganó el partido."],
+      "acceptAlso": [],
+      "grammarTags": ["preterite", "leisure"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.s.007",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Twee jaar geleden reisde ik naar Mexico.",
+      "prompt": {
+        "text": "Twee jaar geleden reisde ik naar Mexico.",
+        "audio": "audio/A2/mijn-weekend/s007.ogg"
+      },
+      "transcript": "Hace dos años viajé a México.",
+      "answers": ["Hace dos años viajé a México."],
+      "acceptAlso": [
+        "Viajé a México hace dos años.",
+        "Hace dos años fui a México.",
+        "Fui a México hace dos años."
+      ],
+      "grammarTags": ["preterite", "travel"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.s.008",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Hoe was je weekend?",
+      "prompt": {
+        "text": "Hoe was je weekend?",
+        "audio": "audio/A2/mijn-weekend/s008.ogg"
+      },
+      "transcript": "¿Qué tal el fin de semana?",
+      "answers": ["¿Qué tal el fin de semana?"],
+      "acceptAlso": [
+        "¿Cómo fue el fin de semana?",
+        "¿Cómo fue tu fin de semana?",
+        "¿Qué tal tu fin de semana?",
+        "¿Qué tal fue el fin de semana?"
+      ],
+      "grammarTags": ["questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.s.009",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Eerst aten we en daarna gingen we naar het museum.",
+      "prompt": {
+        "text": "Eerst aten we en daarna gingen we naar het museum.",
+        "audio": "audio/A2/mijn-weekend/s009.ogg"
+      },
+      "transcript": "Primero comimos y después fuimos al museo.",
+      "answers": ["Primero comimos y después fuimos al museo."],
+      "acceptAlso": ["Primero comimos y luego fuimos al museo."],
+      "grammarTags": ["preterite"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A2.mijn-weekend.s.010",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Wat een geluk!",
+      "prompt": {
+        "text": "Wat een geluk!",
+        "audio": "audio/A2/mijn-weekend/s010.ogg"
+      },
+      "transcript": "¡Qué suerte!",
+      "answers": ["¡Qué suerte!"],
+      "acceptAlso": [],
+      "grammarTags": ["preterite"],
+      "placement": false
+    }
+  ]
+}

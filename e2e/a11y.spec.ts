@@ -4,8 +4,9 @@
  *   2. US1 and US2 done with the keyboard only,
  *   3. every screen at 200% zoom without horizontal scrolling or clipped content.
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import type { ElectronApplication, Page } from '@playwright/test';
+import { LEVELS } from '@langapp/shared';
 import { test, expect, launchApp } from './fixtures/app.js';
 import { currentItem, skipSetup } from './helpers.js';
 
@@ -322,6 +323,10 @@ test('002: overview, a chapter and a recall exercise pass axe, 200% zoom and key
   }
 });
 
+const chapterCount = LEVELS.map((l) => `content/nl-es/${l}`)
+  .filter((dir) => existsSync(dir))
+  .reduce((n, dir) => n + readdirSync(dir).filter((f) => f.endsWith('.json')).length, 0);
+
 test('002: every tab of every chapter passes axe and works at 200% zoom', async ({ dataDir }) => {
   test.setTimeout(240_000);
   const app = await launchApp(dataDir);
@@ -330,7 +335,7 @@ test('002: every tab of every chapter passes axe and works at 200% zoom', async 
     await skipSetup(page);
     await page.getByRole('link', { name: 'Cursusoverzicht' }).click();
     const links = page.locator('.chapter-list').getByRole('link');
-    await expect(links).toHaveCount(10);
+    await expect(links).toHaveCount(chapterCount);
     const hrefs = await links.evaluateAll((all) => all.map((a) => (a as HTMLAnchorElement).href));
     for (const href of hrefs) {
       await page.goto(href);

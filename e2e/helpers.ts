@@ -97,11 +97,11 @@ export async function answer(page: Page, how: boolean | { text: string }) {
  * kiezen" → level → "Gemengd oefenen". Waits until the course's chapters are loaded, because the
  * buttons depend on them.
  */
-export async function startMixed(page: Page, level: 'A1' | 'A2' = 'A1') {
+export async function startMixed(page: Page, level: 'A1' | 'B1' = 'A1') {
   await expect(page.getByRole('link', { name: 'Cursusoverzicht' })).toBeVisible();
   const own = page.getByRole('button', { name: 'Zelf een niveau kiezen' });
   if (await own.isVisible()) await own.click();
-  const names = { A1: 'A1 – Beginner', A2: 'A2 – Basis' };
+  const names = { A1: 'A1 – Beginner', B1: 'B1 – Gemiddeld' };
   await page.locator('label.react-aria-Radio').filter({ hasText: names[level] }).click();
   await page.getByRole('button', { name: 'Gemengd oefenen' }).click();
 }

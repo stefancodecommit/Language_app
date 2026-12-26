@@ -51,8 +51,8 @@ test('US4/V9–V10: review on later days, level-up, progress after restart, expo
     // Day 0: everything wrong.
     let page = await open(0);
     await skipSetup(page);
-    // The 001 level-up rule (five sessions ≥ 80%) applies to levels without chapters: A2.
-    await startMixed(page, 'A2');
+    // The 001 level-up rule (five sessions ≥ 80%) applies to levels without chapters: B1.
+    await startMixed(page, 'B1');
     await practise(page, false);
 
     // Two days later (app restarted): the mistakes come back as review items (scenario 2).
@@ -66,14 +66,14 @@ test('US4/V9–V10: review on later days, level-up, progress after restart, expo
     // Three more good sessions: the last five (0, 100, 100, 100, 100) average 80% → level-up
     // suggestion (scenario 3); with fewer than five sessions there is none.
     for (let i = 0; i < 3; i++) {
-      await expect(page.getByRole('region', { name: 'Klaar voor B1?' })).toHaveCount(0);
+      await expect(page.getByRole('region', { name: 'Klaar voor B2?' })).toHaveCount(0);
       await page.getByRole('button', { name: 'Nieuwe sessie' }).click();
       await practise(page, true);
     }
-    const prompt = page.getByRole('region', { name: 'Klaar voor B1?' });
+    const prompt = page.getByRole('region', { name: 'Klaar voor B2?' });
     await expect(prompt).toBeVisible();
-    await prompt.getByRole('button', { name: 'Naar B1' }).click();
-    await expect(page.getByText('Je niveau is nu B1.')).toBeVisible();
+    await prompt.getByRole('button', { name: 'Naar B2' }).click();
+    await expect(page.getByText('Je niveau is nu B2.')).toBeVisible();
 
     // A week later, after another restart: everything is still there (scenario 4, SC-005).
     page = await open(7);
@@ -81,7 +81,7 @@ test('US4/V9–V10: review on later days, level-up, progress after restart, expo
       .getByRole('navigation', { name: 'Hoofdmenu' })
       .getByRole('link', { name: 'Voortgang' })
       .click();
-    await expect(page.getByText('Huidig niveau: B1 – Gemiddeld')).toBeVisible();
+    await expect(page.getByText('Huidig niveau: B2 – Gevorderd')).toBeVisible();
     const table = page.getByRole('table', { name: 'Scores per sessie' });
     await expect(table.getByRole('row')).toHaveCount(6);
     await expect(table.getByRole('row').nth(1)).toContainText('0%');
@@ -109,7 +109,7 @@ test('US4/V9–V10: review on later days, level-up, progress after restart, expo
     expect(exported.formatVersion).toBe(1);
     expect(exported.sessions.filter((s) => s.status === 'completed')).toHaveLength(5);
     expect(exported.reviewItems.length).toBeGreaterThan(0);
-    expect(exported.profile.courses[0]!.currentLevel).toBe('B1');
+    expect(exported.profile.courses[0]!.currentLevel).toBe('B2');
 
     // Delete everything, with explicit confirmation; progress is empty afterwards.
     await page.getByRole('button', { name: 'Alle gegevens verwijderen' }).click();

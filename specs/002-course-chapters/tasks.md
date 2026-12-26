@@ -215,6 +215,24 @@ on its own. Writing the Spanish A1 content is its own phase (Phase 8), after the
 - [X] T081a AI check of A1 chapters 1–10 for personal use (FR-022, changed 2026-12-26): status `ai-checked` in the schema, importer, API, UI and tools; corrections applied; T081 stays open and is needed before the app is shared with others
 - [ ] T082 Release gate for SC-002: `npm run content:validate` 0 errors, `npm run content:stats` meets all A1 targets with 10/10 reviewed; record the numbers in `specs/002-course-chapters/validation.md`
 
+## Phase 8b: Spanish A2 content (after this feature's release)
+
+**Purpose**: Spanish A2 as twelve chapters with the same targets as A1. Chapters stay `concept` (installed apps keep the A2 samples) until all twelve are written and AI-checked.
+
+- [X] T090 Write chapter 1 `content/nl-es/A2/01-wat-heb-je-gedaan.json` (pretérito perfecto, ya / todavía no)
+- [X] T091 Write chapter 2 `content/nl-es/A2/02-mijn-weekend.json` (pretérito indefinido: regular, ir, ser)
+- [ ] T092 Write chapter 3 `content/nl-es/A2/03-terug-van-vakantie.json` (pretérito indefinido: irregular verbs)
+- [ ] T093 Write chapter 4 `content/nl-es/A2/04-vroeger.json` (pretérito imperfecto)
+- [ ] T094 Write chapter 5 `content/nl-es/A2/05-mensen-beschrijven.json` (comparatives, ser/estar)
+- [ ] T095 Write chapter 6 `content/nl-es/A2/06-gezondheid.json` (doler, tener que, giving advice)
+- [ ] T096 Write chapter 7 `content/nl-es/A2/07-koken-en-boodschappen.json` (direct object pronouns, quantities)
+- [ ] T097 Write chapter 8 `content/nl-es/A2/08-werk-en-studie.json` (estar + gerundio, desde hace)
+- [ ] T098 Write chapter 9 `content/nl-es/A2/09-afspreken.json` (poder, quedar, conmigo)
+- [ ] T099 Write chapter 10 `content/nl-es/A2/10-huis-en-klusjes.json` (indirect object pronouns, instructions)
+- [ ] T100 Write chapter 11 `content/nl-es/A2/11-natuur-en-plannen.json` (futuro simple)
+- [ ] T101 Write chapter 12 `content/nl-es/A2/12-verhalen-vertellen.json` (the past tenses together)
+- [ ] T102 AI check of A2 chapters 1–12, set `ai-checked`, remove `content/nl-es/A2.json` and its audio
+
 ---
 
 ## Phase 9: Polish & Cross-Cutting Concerns

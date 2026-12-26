@@ -11,6 +11,7 @@ type Over = {
   words?: { term: string; forms?: string[]; example?: string }[];
   lines?: { speaker?: string; text: string }[];
   glossary?: { word: string; meaning: string }[];
+  forms?: string[];
   blocks?: KnownWordsChapter['lesson']['grammar']['blocks'];
   exercises?: Partial<KnownWordsChapter['exercises'][number]>[];
 };
@@ -19,7 +20,7 @@ const chapter = (o: Over = {}): KnownWordsChapter => {
   return {
     id,
     lesson: {
-      grammar: { blocks: o.blocks ?? [] },
+      grammar: { blocks: o.blocks ?? [], forms: o.forms ?? [] },
       vocabulary: (o.words ?? []).map((w, i) => ({
         id: `${id}.v.00${i + 1}`,
         term: w.term,
@@ -78,6 +79,14 @@ describe('unknownWords', () => {
     });
     expect(words([one, two], ['las'])).toEqual([]);
     expect(words([two, one], ['las'])).toEqual(['casas']);
+  });
+
+  it('knows the grammar forms of this and earlier chapters, not of later ones', () => {
+    const uses = { exercises: [{ answers: ['He comido.'] }] };
+    const introduces = { ...uses, id: 'nl-es.A2.twee', forms: ['comido'] };
+    const later = { ...uses, id: 'nl-es.A2.drie' };
+    const found = unknownWords([uses, introduces, later].map(chapter), ['he']);
+    expect(found.map((u) => [u.chapterId, u.word])).toEqual([['nl-es.A1.een', 'comido']]);
   });
 
   it('knows the lexicon and the glossary of the text, but the glossary only in the text', () => {

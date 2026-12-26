@@ -115,7 +115,8 @@ Exercise fields are those of version 1 (001 contract), with ids `<chapterId>.<r|
     "AI-gecontroleerd".
 12. Every `sourceId` refers to a source of the chapter; every source has an allowed licence.
 13. **Warnings** (reported, do not fail the import): target-language words not known from this or
-    an earlier chapter's vocabulary `forms`, the course `lexicon.json` or the text's `glossary`
+    an earlier chapter's vocabulary `forms` or `lesson.grammar.forms` (optional: new forms of
+    earlier words, such as "comido"), the course `lexicon.json` or the text's `glossary`
     (C3); a chapter without a placement item; a chapter below its level's targets.
 14. Errors are reported as in rule 7, with chapter and item, e.g.
     `nl-es/A1/03-familie.json › nl-es.A1.familie.v.001 › audio: file not found`. A chapter with an
