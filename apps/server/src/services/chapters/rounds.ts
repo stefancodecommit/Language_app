@@ -9,6 +9,7 @@ import {
   type Level,
   type LessonPart,
 } from '@langapp/shared';
+import type { mongoose } from '../../db.js';
 import { Chapter } from '../../models/chapter.js';
 import { ChapterProgress } from '../../models/chapter-progress.js';
 import { applyChapterEvent, partsMissing, type ProgressState } from './progress.js';
@@ -153,4 +154,55 @@ export async function openedChapters(courseId: string): Promise<OpenedChapter[]>
         b.openedAt - a.openedAt || levelIndex(b.level) - levelIndex(a.level) || b.number - a.number,
     )
     .map(({ id, level, vocabularyOpened, wordIds }) => ({ id, level, vocabularyOpened, wordIds }));
+}
+
+/**
+ * Starts the course at a chapter, or at a level's first chapter when `chapterId` is null (002
+ * FR-017). Everything before it that is not finished becomes skipped by this placement test;
+ * chapters from there on that an earlier choice skipped are open again.
+ */
+export async function startCourseAt(input: {
+  courseId: string;
+  level: Level;
+  chapterId: string | null;
+  placementId: mongoose.Types.ObjectId;
+  at: Date;
+}): Promise<void> {
+  const { courseId, level, chapterId, placementId, at } = input;
+  const chapters = await Chapter.find({ courseId }, { level: 1, number: 1 }).lean();
+  const start = chapters.find((c) => c._id === chapterId)?.number ?? 0;
+  const isBefore = (c: { level: string; number: number }) =>
+    levelIndex(c.level as Level) < levelIndex(level) || (c.level === level && c.number < start);
+  const before = chapters.filter(isBefore).map((c) => c._id as string);
+  const after = chapters.filter((c) => !isBefore(c)).map((c) => c._id as string);
+
+  if (before.length) {
+    // Already skipped or finished chapters stay as they are.
+    await ChapterProgress.updateMany(
+      { courseId, chapterId: { $in: before }, status: 'in-progress' },
+      { $set: { status: 'skipped', skippedByPlacement: placementId } },
+    );
+    await ChapterProgress.bulkWrite(
+      before.map((id) => ({
+        updateOne: {
+          filter: { courseId, chapterId: id },
+          update: {
+            $setOnInsert: { status: 'skipped', skippedByPlacement: placementId, startedAt: at },
+          },
+          upsert: true,
+        },
+      })),
+    );
+  }
+  const reopened = { courseId, chapterId: { $in: after }, status: 'skipped' as const };
+  await ChapterProgress.deleteMany({
+    ...reopened,
+    sessions: 0,
+    'partsOpened.grammar': null,
+    'partsOpened.vocabulary': null,
+    'partsOpened.text': null,
+  });
+  await ChapterProgress.updateMany(reopened, {
+    $set: { status: 'in-progress', skippedByPlacement: null },
+  });
 }

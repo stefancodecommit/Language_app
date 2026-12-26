@@ -56,6 +56,8 @@ const placement: PlacementHistory = {
       perSkill: { reading: 80, writing: 60, listening: 70, speaking: null },
       completedAt: '2026-11-30T10:00:00.000Z',
       chosenLevel: 'A1',
+      recommendedChapterId: null,
+      chosenChapterId: null,
       elapsedMs: 600000,
     },
   ],

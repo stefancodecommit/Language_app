@@ -60,8 +60,8 @@ export function placementRouter(placement: PlacementService): Router {
   });
 
   r.post('/placement/:id/choice', async (req, res) => {
-    const { level } = PlacementChoiceBody.parse(req.body);
-    res.json(await placement.choose(id(req), level));
+    const { level, chapterId } = PlacementChoiceBody.parse(req.body);
+    res.json(await placement.choose(id(req), level, chapterId));
   });
 
   r.delete('/placement/:id', async (req, res) => {

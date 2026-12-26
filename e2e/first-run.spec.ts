@@ -131,6 +131,13 @@ test('first start: download in the background, practise within 2 minutes', async
             { timeout: 60_000 },
           )
           .toBe('on');
+      } else if (
+        item.type === 'speak' &&
+        recordedAfter &&
+        (await page.getByRole('button', { name: 'Oefening overslaan' }).isVisible())
+      ) {
+        // The fake model failed on the previous recording, so the app now offers to skip.
+        await page.getByRole('button', { name: 'Oefening overslaan' }).click();
       } else if (item.type === 'speak') {
         // Same session: the record button is there now (the screen re-checked).
         await expect(page.getByRole('button', { name: 'Opname starten' })).toBeVisible({

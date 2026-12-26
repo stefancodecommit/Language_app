@@ -5,43 +5,13 @@
 import type { Page } from '@playwright/test';
 import { levelIndex, type Level } from '@langapp/shared';
 import { test, expect, launchApp } from './fixtures/app.js';
-import { answer, skipSetup } from './helpers.js';
+import { answer, skipSetup, takePlacement as takeTest } from './helpers.js';
 
-/** Takes the whole test, right up to `knows` (null: everything wrong). */
-async function takePlacement(page: Page, knows: Level | null) {
-  await expect(page.getByRole('heading', { level: 1, name: 'Niveautest' })).toBeVisible();
-  for (let guard = 0; guard < 60; guard++) {
-    // After the last answer the app moves to the result: wait for whichever comes first.
-    const result = page.getByRole('heading', { level: 1, name: 'Uitslag niveautest' });
-    const card = page.locator('.exercise-card');
-    await expect(card.or(result)).toBeVisible();
-    if (await result.isVisible()) return;
-    // Right after the last answer the old question can still be visible while the app moves to
-    // the result: then look again.
-    const position = await page
-      .locator('.placement-status p')
-      .first()
-      .textContent({ timeout: 2000 })
-      .catch(() => null);
-    if (position === null) continue;
-    expect(position).toMatch(/^Blok \d \(maximaal 8\)/);
-    const exerciseId = await card
-      .getAttribute('data-exercise-id', { timeout: 2000 })
-      .catch(() => null);
-    if (exerciseId === null) continue;
-    const level = exerciseId.split('.')[1] as Level;
-    await answer(page, knows !== null && levelIndex(level) <= levelIndex(knows));
-    const status = page.locator('.feedback-result');
-    await expect(status).toBeVisible();
-    await expect(status).toHaveText(/^.\s*(Goed|Bijna goed|Niet goed|Overgeslagen)$/);
-    await expect(page.getByText('Juiste antwoord:')).toHaveCount(0);
-    const next = page.getByRole('button', { name: 'Volgende vraag' });
-    await expect(next).toBeFocused();
-    await next.press('Enter');
-    await page.waitForURL(/\/placement\//);
-  }
-  throw new Error('placement did not finish');
-}
+const takePlacement = (page: Page, knows: Level | null) =>
+  takeTest(
+    page,
+    (id) => knows !== null && levelIndex(id.split('.')[1] as Level) <= levelIndex(knows),
+  );
 
 test('US2/V5: placement right up to B1 recommends B1; accepting opens the course at B1', async ({
   page,

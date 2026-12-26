@@ -1,7 +1,8 @@
 /**
  * Placement service (T081; US2, FR-012–FR-015). Items come from exercises marked
  * `placement: true`; the test is saved after every answer so it can be resumed; answers are
- * checked with the same checker and speech services as practice.
+ * checked with the same checker and speech services as practice. For a level with chapters the test
+ * ends with a chapter probe that finds the starting chapter (002 US4, research C10).
  */
 import {
   LEVELS,
@@ -19,6 +20,7 @@ import {
 } from '@langapp/shared';
 import { AppError, invalid, notFound } from '../../errors.js';
 import { mongoose } from '../../db.js';
+import { Chapter } from '../../models/chapter.js';
 import { Course } from '../../models/course.js';
 import { Exercise } from '../../models/exercise.js';
 import { getOrCreateProfile } from '../../models/learner-profile.js';
@@ -26,14 +28,20 @@ import { PlacementTest, type PlacementTestDocument } from '../../models/placemen
 import { checkAnswer, type CheckResult } from '../checker/index.js';
 import { pointsFor } from '../scoring/index.js';
 import { learnerFeatures, loadExercises, toExerciseView, type Ex } from '../sessions/index.js';
+import { orderChapters } from '../chapters/overview.js';
+import { startCourseAt } from '../chapters/rounds.js';
 import { assessRecognition, type SpeechRecogniser } from '../speech/index.js';
 import {
   START_LEVEL,
+  mayProbe,
   nextStep,
   pickBlock,
+  pickProbe,
   placementPerSkill,
   recommendLevel,
+  startingChapter,
   type BlockOutcome,
+  type ScoredAttempt,
 } from './engine.js';
 
 /** One item never adds more than this to the elapsed time (e.g. a forgotten open window). */
@@ -46,21 +54,33 @@ export type PlacementServiceDeps = { recogniser: SpeechRecogniser; random?: () =
 
 type Block = PlacementTestDocument['blocks'][number];
 
-function outcomes(t: PlacementTestDocument): BlockOutcome[] {
-  return t.blocks.map((b) => ({
-    level: b.level as Level,
-    attempts: b.attempts.map((a) => ({
-      skill: a.skill as Skill,
-      result: a.result as Result,
-      points: a.points,
-    })),
-  }));
+const scored = (a: Block['attempts'][number]): ScoredAttempt => ({
+  skill: a.skill as Skill,
+  result: a.result as Result,
+  points: a.points,
+});
+const isProbe = (b: Block) => b.kind === 'chapter-probe';
+
+function outcomes(blocks: Block[]): BlockOutcome[] {
+  return blocks.map((b) => ({ level: b.level as Level, attempts: b.attempts.map(scored) }));
+}
+/** The staircase blocks: the chapter probe does not decide the level. */
+const levelOutcomes = (t: PlacementTestDocument) => outcomes(t.blocks.filter((b) => !isProbe(b)));
+
+/** The chapters of a level, in order. */
+async function chaptersAt(courseId: string, level: Level | undefined): Promise<string[]> {
+  if (!level) return [];
+  const found = await Chapter.find({ courseId, level }, { number: 1 }).lean();
+  return orderChapters(found.map((c) => ({ id: c._id as string, level, number: c.number }))).map(
+    (c) => c.id,
+  );
 }
 
 export function toPlacementResult(t: PlacementTestDocument): PlacementResult {
   return {
     testId: t.id as string,
     recommendedLevel: t.recommendedLevel as Level,
+    recommendedChapterId: t.recommendedChapterId ?? null,
     perSkill: {
       reading: t.perSkill?.reading ?? null,
       writing: t.perSkill?.writing ?? null,
@@ -69,6 +89,7 @@ export function toPlacementResult(t: PlacementTestDocument): PlacementResult {
     },
     completedAt: t.completedAt!.toISOString(),
     chosenLevel: (t.chosenLevel as Level | null) ?? null,
+    chosenChapterId: t.chosenChapterId ?? null,
     elapsedMs: Math.round(t.elapsedMs),
   };
 }
@@ -90,6 +111,7 @@ export function createPlacementService(deps: PlacementServiceDeps) {
     return {
       number: index + 1,
       level: b.level as Level,
+      kind: isProbe(b) ? 'chapter-probe' : 'level',
       exercises: b.exerciseIds
         .filter((id) => exercises.has(id))
         .map((id) => toExerciseView(exercises.get(id)!, false)),
@@ -135,10 +157,63 @@ export function createPlacementService(deps: PlacementServiceDeps) {
     return true;
   }
 
-  function finish(t: PlacementTestDocument, recommended: Level) {
+  /** Adds the chapter probe for the recommended level, if it has one and there is room for it. */
+  async function addProbe(t: PlacementTestDocument, level: Level): Promise<boolean> {
+    const chapters = await chaptersAt(t.courseId, level);
+    if (!mayProbe({ levelBlocks: t.blocks.length, chapters: chapters.length })) return false;
+    const items = await Exercise.find(
+      { courseId: t.courseId, chapterId: { $in: chapters }, placement: true },
+      { skill: 1, chapterId: 1 },
+    ).lean();
+    const { speech } = await learnerFeatures();
+    const ids = pickProbe({
+      chapters,
+      pool: items.map((e) => ({
+        id: e._id as string,
+        skill: e.skill as Skill,
+        chapterId: e.chapterId!,
+      })),
+      used: usedIds(t),
+      ...(speech ? {} : { avoid: 'speaking' as const }),
+      ...(deps.random ? { random: deps.random } : {}),
+    });
+    if (!ids.length) return false;
+    t.blocks.push({ level, kind: 'chapter-probe', exerciseIds: ids, attempts: [] });
+    t.currentLevel = level;
+    return true;
+  }
+
+  /**
+   * The starting chapter from the probe; for a chapter without a scored probe question the
+   * answers in the level blocks count. Without room for a probe: the level's first chapter.
+   */
+  async function recommendChapter(t: PlacementTestDocument, level: Level): Promise<string | null> {
+    const chapters = await chaptersAt(t.courseId, level);
+    const levelBlocks = t.blocks.filter((b) => !isProbe(b));
+    if (!mayProbe({ levelBlocks: levelBlocks.length, chapters: chapters.length }))
+      return chapters[0] ?? null;
+    const exercises = await loadExercises([...usedIds(t)]);
+    const evidence = new Map<string, ScoredAttempt[]>();
+    const probeFirst = [...t.blocks.filter(isProbe), ...levelBlocks];
+    const fromProbe = new Set<string>();
+    for (const b of probeFirst) {
+      for (const a of b.attempts) {
+        const chapterId = exercises.get(a.exerciseId)?.chapterId;
+        if (!chapterId || a.result === 'skipped' || (!isProbe(b) && fromProbe.has(chapterId)))
+          continue;
+        if (isProbe(b)) fromProbe.add(chapterId);
+        evidence.set(chapterId, [...(evidence.get(chapterId) ?? []), scored(a)]);
+      }
+    }
+    const nextLevel = await chaptersAt(t.courseId, LEVELS[levelIndex(level) + 1]);
+    return startingChapter({ chapters, nextLevel, evidence });
+  }
+
+  async function finish(t: PlacementTestDocument, recommended: Level) {
     t.status = 'completed';
     t.recommendedLevel = recommended;
-    t.set('perSkill', placementPerSkill(outcomes(t)));
+    t.recommendedChapterId = await recommendChapter(t, recommended);
+    t.set('perSkill', placementPerSkill(outcomes([...t.blocks])));
     t.completedAt = new Date();
     t.set('speechTries', []);
   }
@@ -189,22 +264,34 @@ export function createPlacementService(deps: PlacementServiceDeps) {
     t.elapsedMs += Math.min(a.activeMs ?? 0, MAX_ACTIVE_MS_PER_ITEM);
 
     let next: PlacementAnswerResponse['next'] = { kind: 'same-block' };
-    if (block.attempts.length >= block.exerciseIds.length) {
+    const showBlock = async () => ({
+      kind: 'block' as const,
+      block: await blockView(t, t.blocks.at(-1)!, t.blocks.length - 1),
+    });
+    if (block.attempts.length >= block.exerciseIds.length && isProbe(block)) {
+      await finish(t, recommendLevel(levelOutcomes(t)));
+      next = { kind: 'completed', result: toPlacementResult(t) };
+    } else if (block.attempts.length >= block.exerciseIds.length) {
       const used = usedIds(t);
       const remaining = new Map<Level, number>();
       for (const l of LEVELS) {
         remaining.set(l, (await poolAt(t.courseId, l)).filter((p) => !used.has(p.id)).length);
       }
-      const step = nextStep(outcomes(t), {
+      const step = nextStep(levelOutcomes(t), {
         elapsedMs: t.elapsedMs,
         available: (l) => (remaining.get(l) ?? 0) > 0,
       });
       if (step.kind === 'continue' && (await addBlock(t, step.level))) {
-        next = { kind: 'block', block: await blockView(t, t.blocks.at(-1)!, t.blocks.length - 1) };
+        next = await showBlock();
       } else {
         // Done, or no unused items left at the next level: recommend from what we have.
-        finish(t, step.kind === 'done' ? step.recommendedLevel : recommendLevel(outcomes(t)));
-        next = { kind: 'completed', result: toPlacementResult(t) };
+        const level = recommendLevel(levelOutcomes(t));
+        if (await addProbe(t, level)) {
+          next = await showBlock();
+        } else {
+          await finish(t, level);
+          next = { kind: 'completed', result: toPlacementResult(t) };
+        }
       }
     }
     await t.save();
@@ -325,8 +412,11 @@ export function createPlacementService(deps: PlacementServiceDeps) {
       await t.save();
     },
 
-    /** Accept the recommendation or pick another level (FR-014); sets the course level. */
-    async choose(id: string, level: Level): Promise<PlacementResult> {
+    /**
+     * Accept the recommendation or pick another level (FR-014) and, for a level with chapters, the
+     * starting chapter (002 FR-017). Sets the course level; earlier chapters become skipped.
+     */
+    async choose(id: string, level: Level, chapterId?: string): Promise<PlacementResult> {
       const t = await findTest(id);
       if (t.status !== 'completed') {
         throw new AppError('conflict', 'Rond eerst de niveautest af.');
@@ -335,8 +425,22 @@ export function createPlacementService(deps: PlacementServiceDeps) {
       if (!course || !(course.levels as string[]).includes(level)) {
         throw invalid(`Voor niveau ${level} is nog geen lesmateriaal.`);
       }
+      if (
+        chapterId !== undefined &&
+        !(await Chapter.exists({ _id: chapterId, courseId: t.courseId, level }))
+      ) {
+        throw invalid(`Dit hoofdstuk bestaat niet op niveau ${level}.`);
+      }
       t.chosenLevel = level;
+      t.chosenChapterId = chapterId ?? null;
       await t.save();
+      await startCourseAt({
+        courseId: t.courseId,
+        level,
+        chapterId: chapterId ?? null,
+        placementId: t._id,
+        at: new Date(),
+      });
       const profile = (await getOrCreateProfile())!;
       const entry = profile.courses.find((c) => c.courseId === t.courseId);
       if (entry) entry.currentLevel = level;

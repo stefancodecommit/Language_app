@@ -29,8 +29,8 @@ sessions, finishedAt }`.
 |---|---|
 | `POST /courses/:courseId/sessions` (mixed) | Selection from opened chapters (FR-013, FR-015); review items may be vocabulary recall exercises (`ExerciseView.type: "recall"`, `isReview: true`) |
 | `POST /sessions/:id/complete` | `SessionSummary` gains `chapter?: { chapterId, bestScore, finished, nextChapterId }` and, for chapter levels, `levelUpSuggested` follows FR-011 |
-| `GET /placement/:id`, history, `PlacementResult` | add `recommendedChapterId`, `chosenChapterId` |
-| `POST /placement/:id/choice` | body `{ level, chapterId? }`; marks earlier chapters `skipped` (FR-017) |
+| `GET /placement/:id`, history, `PlacementResult` | add `recommendedChapterId`, `chosenChapterId`; a block has `kind: "level" \| "chapter-probe"` |
+| `POST /placement/:id/choice` | body `{ level, chapterId? }`; marks earlier chapters `skipped` (FR-017); without `chapterId` the start is the level itself, so chapters of lower levels are skipped |
 | `GET /data/export`, `DELETE /data` | include `chapterProgress` |
 | `GET /courses/:courseId/progress` | `CourseProgress` gains `vocabularyFirstReviewAccuracy: % \| null` (SC-004) and `vocabularyByChapter: { chapterId, number, title, accuracy }[]` (reviewed chapters only) |
 

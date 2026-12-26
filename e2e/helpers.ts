@@ -108,3 +108,38 @@ export async function startMixed(page: Page, level: 'A1' | 'A2' = 'A1') {
 
 /** Mixed practice at A1 (the 001 tests). */
 export const startMixedA1 = (page: Page) => startMixed(page, 'A1');
+
+/** Takes the whole placement test; `knows` decides per exercise id whether to answer right. */
+export async function takePlacement(page: Page, knows: (exerciseId: string) => boolean) {
+  await expect(page.getByRole('heading', { level: 1, name: 'Niveautest' })).toBeVisible();
+  for (let guard = 0; guard < 60; guard++) {
+    // After the last answer the app moves to the result: wait for whichever comes first.
+    const result = page.getByRole('heading', { level: 1, name: 'Uitslag niveautest' });
+    const card = page.locator('.exercise-card');
+    await expect(card.or(result)).toBeVisible();
+    if (await result.isVisible()) return;
+    // Right after the last answer the old question can still be visible while the app moves to
+    // the result: then look again.
+    const position = await page
+      .locator('.placement-status p')
+      .first()
+      .textContent({ timeout: 2000 })
+      .catch(() => null);
+    if (position === null) continue;
+    expect(position).toMatch(/^Blok \d \(maximaal 8\)/);
+    const exerciseId = await card
+      .getAttribute('data-exercise-id', { timeout: 2000 })
+      .catch(() => null);
+    if (exerciseId === null) continue;
+    await answer(page, knows(exerciseId));
+    const status = page.locator('.feedback-result');
+    await expect(status).toBeVisible();
+    await expect(status).toHaveText(/^.\s*(Goed|Bijna goed|Niet goed|Overgeslagen)$/);
+    await expect(page.getByText('Juiste antwoord:')).toHaveCount(0);
+    const next = page.getByRole('button', { name: 'Volgende vraag' });
+    await expect(next).toBeFocused();
+    await next.press('Enter');
+    await page.waitForURL(/\/placement\//);
+  }
+  throw new Error('placement did not finish');
+}

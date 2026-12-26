@@ -151,16 +151,16 @@ on its own. Writing the Spanish A1 content is its own phase (Phase 8), after the
 
 ### Tests for User Story 4 ⚠️ (write first, must fail)
 
-- [ ] T049 [P] [US4] Write unit tests in `apps/server/tests/unit/placement-probe.test.ts`: a probe block with one placement item per chapter of the recommended level in chapter order (≤ 10, skills rotating); starting chapter = first chapter whose probe item is not correct; all correct → first chapter of the next level (last chapter at C2); 8 level blocks → no probe, chapter 1; levels without chapters → no probe (C10)
-- [ ] T050 [P] [US4] Write integration tests in `apps/server/tests/integration/placement-chapter.test.ts`: the result has `recommendedChapterId`; `POST /placement/:id/choice` with `chapterId` marks earlier chapters `skipped` (not finished) with the test's id and sets the next step; choosing another chapter works; a skipped chapter can still be finished
-- [ ] T051 [P] [US4] Write component tests in `apps/web/tests/placement-chapter.test.tsx` (result shows level and starting chapter, accept or choose another chapter, skipped status in the overview) and the end-to-end test `e2e/us4-placement-chapter.spec.ts` covering US4 scenarios 1–3 and quickstart W7
+- [X] T049 [P] [US4] Write unit tests in `apps/server/tests/unit/placement-probe.test.ts`: a probe block with one placement item per chapter of the recommended level in chapter order (≤ 10, skills rotating); starting chapter = first chapter whose probe item is not correct; all correct → first chapter of the next level (last chapter at C2); 8 level blocks → no probe, chapter 1; levels without chapters → no probe (C10)
+- [X] T050 [P] [US4] Write integration tests in `apps/server/tests/integration/placement-chapter.test.ts`: the result has `recommendedChapterId`; `POST /placement/:id/choice` with `chapterId` marks earlier chapters `skipped` (not finished) with the test's id and sets the next step; choosing another chapter works; a skipped chapter can still be finished
+- [X] T051 [P] [US4] Write component tests in `apps/web/tests/placement-chapter.test.tsx` (result shows level and starting chapter, accept or choose another chapter, skipped status in the overview) and the end-to-end test `e2e/us4-placement-chapter.spec.ts` covering US4 scenarios 1–3 and quickstart W7
 
 ### Implementation for User Story 4
 
-- [ ] T052 [US4] Add PlacementTest.blocks[].kind, PlacementTest.recommendedChapterId and PlacementTest.chosenChapterId (data-model.md) to `apps/server/src/models/placement-test.ts` and the shared placement schemas in `packages/shared/src/api/placement.ts`
-- [ ] T053 [US4] Implement the chapter probe and starting chapter in `apps/server/src/services/placement/engine.ts` and `apps/server/src/services/placement/index.ts`
-- [ ] T054 [US4] Mark skipped chapters on choice (ChapterProgress.status `skipped`, ChapterProgress.skippedByPlacement per data-model.md) in `apps/server/src/services/placement/index.ts` via the chapter service
-- [ ] T055 [US4] Show the starting chapter and a chapter picker in `apps/web/src/screens/PlacementResult.tsx`; add US4 strings to `apps/web/src/i18n/nl.json`; run `npm test` and `e2e/us4-placement-chapter.spec.ts` until they pass
+- [X] T052 [US4] Add PlacementTest.blocks[].kind, PlacementTest.recommendedChapterId and PlacementTest.chosenChapterId (data-model.md) to `apps/server/src/models/placement-test.ts` and the shared placement schemas in `packages/shared/src/api/placement.ts`
+- [X] T053 [US4] Implement the chapter probe and starting chapter in `apps/server/src/services/placement/engine.ts` and `apps/server/src/services/placement/index.ts`
+- [X] T054 [US4] Mark skipped chapters on choice (ChapterProgress.status `skipped`, ChapterProgress.skippedByPlacement per data-model.md) in `apps/server/src/services/placement/index.ts` via the chapter service
+- [X] T055 [US4] Show the starting chapter and a chapter picker in `apps/web/src/screens/PlacementResult.tsx`; add US4 strings to `apps/web/src/i18n/nl.json`; run `npm test` and `e2e/us4-placement-chapter.spec.ts` until they pass
 
 **Checkpoint**: US1–US4 work
 

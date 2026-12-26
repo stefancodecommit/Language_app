@@ -212,6 +212,7 @@ export function Placement() {
               total: currentBlock.exercises.length,
             })}
           </p>
+          {currentBlock.kind === 'chapter-probe' && <p>{t('placement.chapterProbe')}</p>}
           <p className="hint">
             {t('placement.elapsed', { time: formatDuration(data.elapsedMs + sinceLoadMs) })}
           </p>

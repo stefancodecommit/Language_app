@@ -48,6 +48,8 @@ const result = (over: Partial<PlacementResult> = {}): PlacementResult => ({
   perSkill: { reading: 83, writing: 67, listening: 100, speaking: null },
   completedAt: '2026-12-20T10:00:00.000Z',
   chosenLevel: null,
+  recommendedChapterId: null,
+  chosenChapterId: null,
   elapsedMs: 14 * 60_000,
   ...over,
 });

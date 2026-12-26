@@ -1,5 +1,6 @@
 /** Seeds a course and exercises directly into the test database. */
 import { SKILL_CODE, type Level, type Skill } from '@langapp/shared';
+import { Chapter } from '../../src/models/chapter.js';
 import { Course } from '../../src/models/course.js';
 import { Exercise } from '../../src/models/exercise.js';
 import { LearnerProfile } from '../../src/models/learner-profile.js';
@@ -101,4 +102,55 @@ export async function setFeatures(features: { speech?: string; explanations?: st
     },
     { upsert: true },
   );
+}
+
+export const chapterIdOf = (courseId: string, level: Level, n: number) =>
+  `${courseId}.${level}.c${n}`;
+
+/**
+ * Seeds numbered chapters with placement items (reading, writing, listening) at a level of an
+ * existing course; answers are the same as in `seedCourse`.
+ */
+export async function seedChapters(opts: {
+  courseId?: string;
+  level: Level;
+  chapters: number;
+  perSkill?: number;
+}) {
+  const courseId = opts.courseId ?? 'nl-es';
+  const { level } = opts;
+  await Course.updateOne(
+    { _id: courseId },
+    { $addToSet: { levels: level, chapterLevels: level }, $set: { formatVersion: 2 } },
+  );
+  await Exercise.deleteMany({ courseId, level, chapterId: null });
+  for (let n = 1; n <= opts.chapters; n++) {
+    const id = chapterIdOf(courseId, level, n);
+    await Chapter.create({
+      _id: id,
+      courseId,
+      level,
+      number: n,
+      title: `Hoofdstuk ${n}`,
+      goal: 'Doel',
+      cefr: level,
+      review: { status: 'reviewed' },
+      lesson: {
+        grammar: { title: 'Grammatica', blocks: [] },
+        vocabulary: [],
+        text: { kind: 'text', title: 'Tekst', audio: 'a.ogg', lines: [] },
+      },
+      concept: false,
+    });
+    await Exercise.insertMany(
+      (['reading', 'writing', 'listening'] as const).flatMap((skill) =>
+        Array.from({ length: opts.perSkill ?? 2 }, (_, i) => ({
+          ...make(courseId, level, skill, i + 1),
+          _id: `${id}.${SKILL_CODE[skill]}.00${i + 1}`,
+          chapterId: id,
+          placement: true,
+        })),
+      ),
+    );
+  }
 }
