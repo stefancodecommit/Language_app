@@ -74,6 +74,8 @@ export const ChapterView = z
     title: z.string(),
     goal: z.string(),
     concept: z.boolean(),
+    /** Checked by AI only, not by a person (002 FR-022). */
+    aiChecked: z.boolean(),
     lesson: z
       .object({
         grammar: z.object({ title: z.string(), blocks: z.array(LessonBlock) }).strict(),
@@ -100,6 +102,8 @@ export const ChapterSummary = z
     status: ChapterStatus,
     bestScore: Percent.nullable(),
     concept: z.boolean(),
+    /** Checked by AI only, not by a person (002 FR-022). */
+    aiChecked: z.boolean(),
   })
   .strict();
 export type ChapterSummary = z.infer<typeof ChapterSummary>;

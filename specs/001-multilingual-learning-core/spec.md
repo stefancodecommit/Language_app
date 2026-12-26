@@ -199,7 +199,8 @@ reappear in later sessions as review items.
   the expected answer, and points earned.
 - **FR-009**: Writing answers MUST be checked tolerantly: case and surrounding whitespace are
   ignored, accepted alternative answers defined in the content count as correct, and minor errors
-  (one typo or missing diacritic) count as "almost correct".
+  (one typo or missing diacritic) count as "almost correct". In fill-in exercises, where the form of
+  the word is what is asked, a typo counts as incorrect (changed 2026-12-26).
 - **FR-010**: Speaking answers MUST be assessed automatically by speech recognition running on
   the learner's computer. The app MUST show the learner the text it recognised, compare it with
   the accepted answers using the same tolerant rules as FR-009, and award points accordingly.

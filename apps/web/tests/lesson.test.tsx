@@ -23,6 +23,7 @@ const chapter = (over: Partial<ChapterView> = {}): ChapterView => ({
   title: 'Familie',
   goal: 'Je kunt vertellen wie er in je familie zijn.',
   concept: false,
+  aiChecked: false,
   lesson: {
     grammar: {
       title: 'Bezit: mi, tu, su',
@@ -231,6 +232,13 @@ describe('chapter screen', () => {
     renderRoute(`/chapters/${ID}`, client);
     expect(await screen.findByText(/Concept: nog niet nagekeken/)).toBeInTheDocument();
     expect(screen.getByText(/Afgerond/)).toBeInTheDocument();
+  });
+
+  it('says when a chapter was checked by AI only', async () => {
+    const { client } = setup(chapter({ aiChecked: true }));
+    renderRoute(`/chapters/${ID}`, client);
+    expect(await screen.findByText(/AI-gecontroleerd: .*niet door een docent/)).toBeInTheDocument();
+    expect(screen.queryByText(/Concept/)).not.toBeInTheDocument();
   });
 
   it('shows HTML in any lesson text as plain text (002 T086)', async () => {

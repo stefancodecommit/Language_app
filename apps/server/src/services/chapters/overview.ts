@@ -45,7 +45,10 @@ export function chapterLevelUp(
 
 async function load(courseId: string) {
   const chapters = (
-    await Chapter.find({ courseId }, { level: 1, number: 1, title: 1, goal: 1, concept: 1 }).lean()
+    await Chapter.find(
+      { courseId },
+      { level: 1, number: 1, title: 1, goal: 1, concept: 1, aiChecked: 1 },
+    ).lean()
   ).map((c) => ({
     id: c._id as string,
     level: c.level as Level,
@@ -53,6 +56,7 @@ async function load(courseId: string) {
     title: c.title,
     goal: c.goal,
     concept: c.concept,
+    aiChecked: c.aiChecked,
   }));
   const progress = await ChapterProgress.find({ courseId }).lean();
   const byId = new Map(progress.map((p) => [p.chapterId, p]));
@@ -90,6 +94,7 @@ export async function courseOverview(courseId: string): Promise<CourseOverview> 
           status: statuses.get(c.id)!,
           bestScore: byId.get(c.id)?.bestScore ?? null,
           concept: c.concept,
+          aiChecked: c.aiChecked,
         }));
       return {
         level,

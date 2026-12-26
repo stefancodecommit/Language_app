@@ -52,6 +52,7 @@ describe('course overview', () => {
         status: 'not-started',
         bestScore: null,
         concept: true,
+        aiChecked: false,
       },
       {
         id: FAMILIE,
@@ -61,6 +62,7 @@ describe('course overview', () => {
         status: 'in-progress',
         bestScore: null,
         concept: false,
+        aiChecked: false,
       },
     ]);
     expect(o.levels[0]!.finished).toBe(0);

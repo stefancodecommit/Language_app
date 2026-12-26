@@ -16,7 +16,7 @@ Content commands: `npm run content:validate`, `npm run content:stats`, `npm run 
 | W6 | US3 | Study A1 chapters 1–2 only, start a mixed session on a later (simulated) day | All exercises from chapters 1–2; due words appear as recall exercises marked "Herhaling" |
 | W7 | US4 | Placement: right on everything up to A1 chapter 6, wrong after | Starting chapter A1 · 7 (or the first chapter whose probe item was missed); earlier chapters "overgeslagen" |
 | W8 | US5 | Remove one word's audio and add a source with licence "CC-BY-NC" | Validator names file, chapter, item for both; chapter not shown; other chapters fine |
-| W9 | US5 | `npm run content:stats` | Per level: chapters, words, exercises per skill against targets; A1 meets all targets, 10/10 reviewed |
+| W9 | US5 | `npm run content:stats` | Per level: chapters, words, exercises per skill against targets; A1 meets all targets, 10/10 reviewed or AI-checked |
 | W10 | US5 | Open "Bronnen" | Tatoeba (and any other source) with licence; software, voice and model licences |
-| W11 | All | Installed app (AppImage) | Only reviewed chapters visible; no "Concept" marks |
+| W11 | All | Installed app (AppImage) | Only reviewed and AI-checked chapters visible, the latter marked "AI-gecontroleerd"; no "Concept" marks |
 | W12 | All | Offline, keyboard only, screen reader, 200% zoom through W1–W2 | Fully usable; axe clean |

@@ -16,8 +16,9 @@
     "PCIC A1 Nociones específicas 13.6 (higiene)"
   ],
   "review": {
-    "status": "concept",
-    "aiDrafted": true
+    "status": "ai-checked",
+    "aiDrafted": true,
+    "date": "2026-12-26"
   },
   "sources": [],
   "lesson": {
@@ -79,6 +80,14 @@
             "{{a veces}} (soms)",
             "{{nunca}} (nooit): {{Nunca desayuno}} of {{No desayuno nunca}}"
           ]
+        },
+        {
+          "type": "tip",
+          "text": "\"'s Ochtends\", \"'s middags\" en \"'s avonds\" zijn {{por la mañana}}, {{por la tarde}} en {{por la noche}}. Noem je ook de kloktijd, dan gebruik je {{de}}: {{a las ocho de la mañana}}."
+        },
+        {
+          "type": "p",
+          "text": "{{A}} en {{el}} worden samen {{al}}: {{Llego al trabajo a las ocho}}."
         }
       ]
     },
@@ -819,7 +828,17 @@
         "text": "Hoe laat is Elena klaar? Antwoord met een getal in cijfers."
       },
       "answers": ["3"],
-      "acceptAlso": ["3 uur", "15", "15 uur"],
+      "acceptAlso": [
+        "3 uur",
+        "15",
+        "15 uur",
+        "drie",
+        "drie uur",
+        "3.00",
+        "3.00 uur",
+        "15.00",
+        "15.00 uur"
+      ],
       "grammarTags": ["time"],
       "placement": false
     },
@@ -898,7 +917,11 @@
         "text": "Wij eten om twee uur."
       },
       "answers": ["Comemos a las dos."],
-      "acceptAlso": ["Nosotros comemos a las dos.", "Nosotras comemos a las dos."],
+      "acceptAlso": [
+        "Nosotros comemos a las dos.",
+        "Nosotras comemos a las dos.",
+        "Almorzamos a las dos."
+      ],
       "grammarTags": ["present", "time"],
       "placement": false
     },
@@ -926,7 +949,8 @@
       "answers": ["Mi abuelo lee el periódico todos los días."],
       "acceptAlso": [
         "Todos los días mi abuelo lee el periódico.",
-        "Mi abuelo lee todos los días el periódico."
+        "Mi abuelo lee todos los días el periódico.",
+        "Mi abuelo lee el periódico cada día."
       ],
       "grammarTags": ["present", "frequency"],
       "placement": false
@@ -1126,7 +1150,7 @@
       },
       "transcript": "Me levanto temprano.",
       "answers": ["Me levanto temprano."],
-      "acceptAlso": ["Yo me levanto temprano."],
+      "acceptAlso": ["Yo me levanto temprano.", "Me levanto pronto."],
       "grammarTags": ["reflexive"],
       "placement": true
     },
@@ -1171,7 +1195,14 @@
       },
       "transcript": "Nunca bebo café.",
       "answers": ["Nunca bebo café."],
-      "acceptAlso": ["No bebo café nunca.", "No bebo nunca café.", "Nunca tomo café."],
+      "acceptAlso": [
+        "No bebo café nunca.",
+        "No bebo nunca café.",
+        "Nunca tomo café.",
+        "Yo nunca bebo café.",
+        "No tomo café nunca.",
+        "No tomo nunca café."
+      ],
       "grammarTags": ["frequency"],
       "placement": false
     },
@@ -1265,7 +1296,8 @@
       "transcript": "La clase termina a la una.",
       "answers": ["La clase termina a la una."],
       "grammarTags": ["time"],
-      "placement": false
+      "placement": false,
+      "acceptAlso": ["La clase acaba a la una."]
     }
   ]
 }

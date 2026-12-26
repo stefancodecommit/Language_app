@@ -38,6 +38,7 @@ const chapter = (
   status,
   bestScore,
   concept: false,
+  aiChecked: false,
 });
 const overview: CourseOverview = {
   courseId: 'nl-es',
@@ -175,6 +176,7 @@ describe('chapter after the next step', () => {
       title: 'Wonen',
       goal: 'Je kunt vertellen waar je woont.',
       concept: false,
+      aiChecked: false,
       lesson: {
         grammar: { title: 'Hay', blocks: [{ type: 'p', text: 'Met {{hay}} zeg je wat er is.' }] },
         vocabulary: [],

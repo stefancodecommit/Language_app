@@ -40,10 +40,14 @@ export const VOICES: Record<string, string> = {
   hu: 'hu_HU-anna-medium',
 };
 
-/** <course>/voices.json: the voices, their licences, and which ones take turns in a dialogue. */
+/**
+ * <course>/voices.json: the voices, their licences, which ones take turns in a dialogue, and
+ * optionally the voice of single audio files (path in the course folder → voice).
+ */
 const VoicesFile = z.object({
   default: z.string(),
   dialogue: z.array(z.string()).min(1),
+  files: z.record(z.string(), z.string()).default({}),
   voices: z.record(
     z.string(),
     z.object({ piper: z.string(), speaker: z.number().int().min(0).optional() }),
@@ -123,10 +127,11 @@ function allAudio(contentDir: string, log?: (s: string) => void): AudioJob[] {
           out,
         };
         if (voices) {
+          const own = voices.files[audio];
           const bySpeaker = speakerVoices(lines, named, voices);
           job.segments = lines.map((l) => ({
             text: l.text,
-            voice: voice(bySpeaker.get(l.speaker)!),
+            voice: voice(own ?? bySpeaker.get(l.speaker)!),
           }));
         }
         jobs.set(out, job);

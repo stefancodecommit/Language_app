@@ -230,7 +230,7 @@ export function validateCourseFolder(
       warnings.push({
         file: `${folder}/${level}`,
         field: '(folder)',
-        message: `no reviewed chapters yet; using ${folder}/${level}.json`,
+        message: `no reviewed or AI-checked chapters yet; using ${folder}/${level}.json`,
       });
       readLevelFile(level);
       levels.push(level);
@@ -238,7 +238,7 @@ export function validateCourseFolder(
       warnings.push({
         file: `${folder}/${level}`,
         field: '(folder)',
-        message: 'no reviewed chapters yet; the level is left out',
+        message: 'no reviewed or AI-checked chapters yet; the level is left out',
       });
     }
   }

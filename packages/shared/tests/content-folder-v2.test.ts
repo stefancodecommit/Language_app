@@ -44,6 +44,13 @@ describe('course folder with chapters', () => {
     expect(r.course!.exercises.some((e) => e.chapterId === 'nl-es.A1.kennismaken')).toBe(false);
   });
 
+  it('keeps AI-checked chapters without includeConcept', () => {
+    const review = { status: 'ai-checked', aiDrafted: true, date: '2026-12-26' };
+    edit('nl-es/A1/01-kennismaken.json', (c) => (c.review = review));
+    const r = validateCourseFolder(dir, 'nl-es', { includeConcept: false });
+    expect(r.course!.chapters).toHaveLength(2);
+  });
+
   it('skips only a chapter with an error, naming file, item and field (rule 14)', () => {
     rmSync(join(dir, 'nl-es/audio/A1/familie/v002.ogg'));
     const r = validateCourseFolder(dir, 'nl-es', { includeConcept: true });
@@ -82,7 +89,7 @@ describe('course folder with chapters', () => {
       r.course!.exercises.filter((e) => e.level === 'A1').every((e) => e.chapterId === null),
     ).toBe(true);
     expect(r.warnings.map(formatIssue)).toContain(
-      'nl-es/A1 › (folder): no reviewed chapters yet; using nl-es/A1.json',
+      'nl-es/A1 › (folder): no reviewed or AI-checked chapters yet; using nl-es/A1.json',
     );
   });
 
@@ -94,7 +101,7 @@ describe('course folder with chapters', () => {
     expect(r.issues).toEqual([]);
     expect(r.course!.levels).toEqual(['B1']);
     expect(r.warnings.map(formatIssue)).toContain(
-      'nl-es/A1 › (folder): no reviewed chapters yet; the level is left out',
+      'nl-es/A1 › (folder): no reviewed or AI-checked chapters yet; the level is left out',
     );
   });
 

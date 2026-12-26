@@ -354,6 +354,7 @@
     "level": "Niveau {{level}}",
     "finished": "Afgerond",
     "concept": "Concept: nog niet nagekeken door een docent. Dit hoofdstuk zie je alleen in een ontwikkelversie.",
+    "aiChecked": "AI-gecontroleerd: dit hoofdstuk is door AI geschreven en nagekeken, niet door een docent. Er kunnen nog fouten in staan.",
     "parts": "Onderdelen van het hoofdstuk",
     "tab": {
       "grammar": "Uitleg",
@@ -404,6 +405,7 @@
     "finishedCount": "{{finished}} van {{total}} hoofdstukken afgerond",
     "notAvailable": "Nog niet beschikbaar",
     "concept": "Concept",
+    "aiChecked": "AI-gecontroleerd",
     "nextStep": "Volgende stap",
     "link": "Cursusoverzicht",
     "status": {

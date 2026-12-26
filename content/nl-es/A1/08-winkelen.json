@@ -17,8 +17,9 @@
     "PCIC A1 Nociones específicas 12.4 (pagos)"
   ],
   "review": {
-    "status": "concept",
-    "aiDrafted": true
+    "status": "ai-checked",
+    "aiDrafted": true,
+    "date": "2026-12-26"
   },
   "sources": [],
   "lesson": {
@@ -37,7 +38,8 @@
             ["deze (meervoud)", "{{estos zapatos}}", "{{estas camisas}}"],
             ["die, dat", "{{ese abrigo}}", "{{esa falda}}"],
             ["die (meervoud)", "{{esos zapatos}}", "{{esas camisas}}"],
-            ["die daar", "{{aquel abrigo}}", "{{aquella falda}}"]
+            ["die daar", "{{aquel abrigo}}", "{{aquella falda}}"],
+            ["die daar (meervoud)", "{{aquellos zapatos}}", "{{aquellas camisas}}"]
           ]
         },
         {
@@ -72,7 +74,7 @@
         },
         {
           "type": "p",
-          "text": "{{Lo}}, {{la}}, {{los}} en {{las}} betekenen \"hem\", \"haar\", \"het\" of \"ze\": {{me lo llevo}} (ik neem hem), {{me la llevo}} (bij een vrouwelijk woord)."
+          "text": "In een winkel betekent {{me llevo}} \"ik neem\": {{me llevo este abrigo}}. {{Lo}}, {{la}}, {{los}} en {{las}} betekenen \"hem\", \"haar\", \"het\" of \"ze\": {{me lo llevo}} (ik neem hem), {{me la llevo}} (bij een vrouwelijk woord)."
         }
       ]
     },
@@ -321,8 +323,8 @@
         "forms": ["azul", "azules"],
         "audio": "audio/A1/winkelen/v018.ogg",
         "example": {
-          "text": "La puerta azul es de mi casa.",
-          "translation": "De blauwe deur is van mijn huis.",
+          "text": "Esta falda azul es muy bonita.",
+          "translation": "Deze blauwe rok is heel mooi.",
           "audio": "audio/A1/winkelen/v018-ex.ogg"
         }
       },
@@ -632,7 +634,7 @@
         },
         {
           "speaker": "Tomás",
-          "text": "Está muy bien. Me llevo el azul.",
+          "text": "Me queda muy bien. Me llevo el azul.",
           "translation": "Hij zit heel goed. Ik neem de blauwe."
         },
         {
@@ -654,6 +656,10 @@
         {
           "word": "desea",
           "meaning": "u wenst, u wilt"
+        },
+        {
+          "word": "me queda bien",
+          "meaning": "het zit me goed, het staat me goed"
         }
       ],
       "voices": {
@@ -771,7 +777,7 @@
         "text": "Hoeveel euro betaalt deze persoon? Antwoord met een getal in cijfers."
       },
       "answers": ["30"],
-      "acceptAlso": ["30 euro"],
+      "acceptAlso": ["30 euro", "dertig"],
       "grammarTags": ["numbers", "shopping"],
       "placement": false
     },
@@ -782,7 +788,7 @@
       "instruction": "Lees de tekst en beantwoord de vraag.",
       "prompt": {
         "passage": "Pablo quiere un pantalón gris. Lucía quiere un vestido verde. Ana no quiere ropa: quiere un libro.",
-        "text": "Wie koopt er geen kleding? Antwoord met één naam."
+        "text": "Wie wil er geen kleding? Antwoord met één naam."
       },
       "answers": ["Ana"],
       "grammarTags": ["clothes"],
@@ -811,7 +817,11 @@
         "text": "Hoeveel kost deze jurk?"
       },
       "answers": ["¿Cuánto cuesta este vestido?"],
-      "acceptAlso": ["¿Cuánto vale este vestido?"],
+      "acceptAlso": [
+        "¿Cuánto vale este vestido?",
+        "¿Cuánto es este vestido?",
+        "¿Qué precio tiene este vestido?"
+      ],
       "grammarTags": ["shopping", "demonstratives"],
       "placement": true
     },
@@ -1142,7 +1152,7 @@
       },
       "transcript": "¿Paga en efectivo?",
       "answers": ["¿Paga en efectivo?"],
-      "acceptAlso": ["¿Paga usted en efectivo?"],
+      "acceptAlso": ["¿Paga usted en efectivo?", "¿Usted paga en efectivo?"],
       "grammarTags": ["shopping", "questions"],
       "placement": false
     },

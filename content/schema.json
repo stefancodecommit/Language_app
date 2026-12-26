@@ -219,7 +219,7 @@
           "properties": {
             "status": {
               "type": "string",
-              "enum": ["concept", "reviewed"]
+              "enum": ["concept", "ai-checked", "reviewed"]
             },
             "aiDrafted": {
               "default": false,

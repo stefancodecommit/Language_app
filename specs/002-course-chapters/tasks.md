@@ -212,6 +212,7 @@ on its own. Writing the Spanish A1 content is its own phase (Phase 8), after the
 - [X] T079 [P] Write chapter 10 `content/nl-es/A1/10-reizen.json` (transport, weather, ir a + infinitive for plans, tickets)
 - [X] T080 Remove the 001 sample level file `content/nl-es/A1.json` and its audio, keep A2–C2 sample files; run `npm test` and all e2e tests and update tests that relied on the sample A1 content
 - [ ] T081 Review: a fluent Spanish speaker reviews A1 chapters 1–10 (arranged by the project owner), including that the grammar used in texts and exercises was introduced in this or an earlier chapter (FR-019) and resolving the validator's unknown-word warnings (FR-007); apply corrections and set each chapter's data-model.md Chapter.review to `reviewed` with reviewer and date
+- [X] T081a AI check of A1 chapters 1–10 for personal use (FR-022, changed 2026-12-26): status `ai-checked` in the schema, importer, API, UI and tools; corrections applied; T081 stays open and is needed before the app is shared with others
 - [ ] T082 Release gate for SC-002: `npm run content:validate` 0 errors, `npm run content:stats` meets all A1 targets with 10/10 reviewed; record the numbers in `specs/002-course-chapters/validation.md`
 
 ---

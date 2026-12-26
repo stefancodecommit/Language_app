@@ -25,8 +25,15 @@ async function openOverview(page: Page) {
 
 test('002 US5/W8–W10: checked content, hidden broken chapter, sources', async ({ dataDir }) => {
   const content = copyContent();
-  editChapters(content, (c) => c.number === 1);
-  copyChapter(content, 2, (c) => c.sources.push({ ...tatoeba, licence: 'CC-BY-2.0-FR' }));
+  const concept = { status: 'concept', aiDrafted: true };
+  editChapters(content, (c) => {
+    c.review = concept;
+    return c.number === 1;
+  });
+  copyChapter(content, 2, (c) => {
+    c.review = concept;
+    c.sources.push({ ...tatoeba, licence: 'CC-BY-2.0-FR' });
+  });
   const broken = copyChapter(content, 3, (c) =>
     c.sources.push({ ...tatoeba, licence: 'CC-BY-NC-4.0' }),
   );
@@ -76,7 +83,7 @@ test('002 US5/W8–W10: checked content, hidden broken chapter, sources', async 
   }
 });
 
-test('002 US5 scenario 3: without the development switch only reviewed chapters are shown', async ({
+test('002 US5 scenario 3: without the development switch only checked chapters are shown', async ({
   dataDir,
 }) => {
   const content = copyContent();
@@ -84,7 +91,9 @@ test('002 US5 scenario 3: without the development switch only reviewed chapters 
     c.review =
       c.number === 1
         ? { status: 'reviewed', reviewer: 'Test', date: '2026-12-20' }
-        : { status: 'concept' };
+        : c.number === 2
+          ? { status: 'ai-checked', aiDrafted: true, date: '2026-12-26' }
+          : { status: 'concept' };
   });
   const app = await launchApp(dataDir, {
     LANGAPP_CONTENT_DIR: content,
@@ -93,8 +102,10 @@ test('002 US5 scenario 3: without the development switch only reviewed chapters 
   try {
     const page = await app.firstWindow();
     const chapters = (await openOverview(page)).getByRole('listitem');
-    await expect(chapters).toHaveCount(1);
-    await expect(chapters).toContainText('Kennismaken');
+    await expect(chapters).toHaveCount(2);
+    await expect(chapters.nth(0)).toContainText('Kennismaken');
+    await expect(chapters.nth(0)).not.toContainText('AI-gecontroleerd');
+    await expect(chapters.nth(1)).toContainText('AI-gecontroleerd');
     await expect(page.getByText('Concept', { exact: true })).toHaveCount(0);
   } finally {
     await app.close();

@@ -1,5 +1,5 @@
 {
-  "description": "Piper voices for `npm run content:audio` and their licences (002 research C6, C7). `dialogue` voices take turns by speaker, in order of appearance; a chapter can name them in lesson.text.voices.",
+  "description": "Piper voices for `npm run content:audio` and their licences (002 research C6, C7). `dialogue` voices take turns by speaker, in order of appearance; a chapter can name them in lesson.text.voices. `files` picks a voice for single audio files, e.g. when a question is about a woman.",
   "default": "man",
   "dialogue": ["vrouw", "man"],
   "voices": {
@@ -14,5 +14,25 @@
       "licence": "CC-BY-3.0",
       "url": "https://datashare.ed.ac.uk/handle/10283/574"
     }
+  },
+  "files": {
+    "audio/A1/kennismaken/l001.ogg": "vrouw",
+    "audio/A1/kennismaken/l007.ogg": "vrouw",
+    "audio/A1/familie/l003.ogg": "vrouw",
+    "audio/A1/eten-en-drinken/l001.ogg": "vrouw",
+    "audio/A1/eten-en-drinken/l004.ogg": "vrouw",
+    "audio/A1/dagelijks-leven/l001.ogg": "vrouw",
+    "audio/A1/dagelijks-leven/l003.ogg": "vrouw",
+    "audio/A1/dagelijks-leven/l006.ogg": "vrouw",
+    "audio/A1/de-stad/l005.ogg": "vrouw",
+    "audio/A1/winkelen/l003.ogg": "vrouw",
+    "audio/A1/winkelen/l005.ogg": "vrouw",
+    "audio/A1/winkelen/l006.ogg": "vrouw",
+    "audio/A1/vrije-tijd/l002.ogg": "vrouw",
+    "audio/A1/vrije-tijd/l003.ogg": "vrouw",
+    "audio/A1/reizen/l003.ogg": "vrouw",
+    "audio/A1/kennismaken/s004.ogg": "vrouw",
+    "audio/A1/kennismaken/v008-ex.ogg": "vrouw",
+    "audio/A1/kennismaken/v012-ex.ogg": "vrouw"
   }
 }

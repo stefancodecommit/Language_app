@@ -16,8 +16,9 @@
     "PCIC A1 Nociones específicas 3.1 (datos personales)"
   ],
   "review": {
-    "status": "concept",
-    "aiDrafted": true
+    "status": "ai-checked",
+    "aiDrafted": true,
+    "date": "2026-12-26"
   },
   "sources": [],
   "lesson": {
@@ -812,7 +813,7 @@
         "text": "Hoe heet je?"
       },
       "answers": ["¿Cómo te llamas?"],
-      "acceptAlso": ["¿Cuál es tu nombre?"],
+      "acceptAlso": ["¿Cuál es tu nombre?", "¿Cómo te llamas tú?"],
       "grammarTags": ["llamarse", "questions"],
       "placement": false
     },
@@ -852,7 +853,8 @@
       },
       "answers": ["Mi amiga es alemana."],
       "grammarTags": ["nationalities"],
-      "placement": false
+      "placement": false,
+      "acceptAlso": ["Mi novia es alemana."]
     },
     {
       "id": "nl-es.A1.kennismaken.w.008",
@@ -1068,7 +1070,7 @@
       },
       "transcript": "Soy holandés.",
       "answers": ["Soy holandés."],
-      "acceptAlso": [],
+      "acceptAlso": ["Yo soy holandés."],
       "grammarTags": ["ser", "nationalities"],
       "placement": false
     },
@@ -1083,7 +1085,7 @@
       },
       "transcript": "Encantada.",
       "answers": ["Encantada."],
-      "acceptAlso": [],
+      "acceptAlso": ["Mucho gusto."],
       "grammarTags": ["greetings"],
       "placement": false
     },
@@ -1098,7 +1100,7 @@
       },
       "transcript": "¿Qué tal?",
       "answers": ["¿Qué tal?"],
-      "acceptAlso": ["¿Cómo estás?"],
+      "acceptAlso": ["¿Cómo estás?", "¿Qué tal estás?"],
       "grammarTags": ["greetings"],
       "placement": false
     },
@@ -1172,7 +1174,7 @@
       },
       "transcript": "¿Cómo te llamas?",
       "answers": ["¿Cómo te llamas?"],
-      "acceptAlso": ["¿Cuál es tu nombre?"],
+      "acceptAlso": ["¿Cuál es tu nombre?", "¿Cómo te llamas tú?"],
       "grammarTags": ["llamarse", "questions"],
       "placement": false
     }

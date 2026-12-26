@@ -25,6 +25,7 @@ const overview = (concept = false): CourseOverview => ({
               status: 'not-started',
               bestScore: null,
               concept,
+              aiChecked: false,
             },
           ]
         : [],

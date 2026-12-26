@@ -14,9 +14,9 @@ envelope.
 | `POST /chapters/:chapterId/sessions` | Start (or resume) a chapter session | `SessionView` (001) with `kind: "chapter"` |
 
 `ChapterSummary`: `{ id, number, title, goal, status: "not-started" | "in-progress" | "finished" |
-"skipped", bestScore, concept }`.
+"skipped", bestScore, concept, aiChecked }`.
 
-`ChapterView`: `{ id, courseId, level, number, title, goal, concept, lesson: { grammar, vocabulary,
+`ChapterView`: `{ id, courseId, level, number, title, goal, concept, aiChecked, lesson: { grammar, vocabulary,
 text }, exerciseCount, progress: ChapterProgressView, previousChapterId, nextChapterId,
 recommendedNext: boolean }` — the lesson as in the content file (no exercise answers).
 

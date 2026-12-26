@@ -16,8 +16,9 @@
     "PCIC A1 Nociones específicas 3.1.6 (edad)"
   ],
   "review": {
-    "status": "concept",
-    "aiDrafted": true
+    "status": "ai-checked",
+    "aiDrafted": true,
+    "date": "2026-12-26"
   },
   "sources": [],
   "lesson": {
@@ -51,6 +52,10 @@
           "target": "¿Cuántos años tienes? Tengo treinta años.",
           "translation": "Hoe oud ben je? Ik ben dertig.",
           "audio": "audio/A1/familie/g02.ogg"
+        },
+        {
+          "type": "p",
+          "text": "{{Un}} en {{una}} betekenen \"een\": {{un hijo}}, {{una hija}}. Een ontkenning maak je met {{no}} voor het werkwoord: {{No tengo hijos}} (ik heb geen kinderen)."
         },
         {
           "type": "p",
@@ -709,7 +714,8 @@
       },
       "answers": ["6"],
       "grammarTags": ["numbers"],
-      "placement": false
+      "placement": false,
+      "acceptAlso": ["6 maanden", "zes"]
     },
     {
       "id": "nl-es.A1.familie.r.009",
@@ -760,7 +766,7 @@
         "text": "Hoe oud ben je?"
       },
       "answers": ["¿Cuántos años tienes?"],
-      "acceptAlso": ["¿Cuántos años tienes tú?"],
+      "acceptAlso": ["¿Cuántos años tienes tú?", "¿Qué edad tienes?"],
       "grammarTags": ["tener", "questions"],
       "placement": false
     },
@@ -1099,7 +1105,8 @@
       "transcript": "¿Cuántos años tiene tu perro?",
       "answers": ["¿Cuántos años tiene tu perro?"],
       "grammarTags": ["tener", "questions"],
-      "placement": false
+      "placement": false,
+      "acceptAlso": ["¿Qué edad tiene tu perro?"]
     },
     {
       "id": "nl-es.A1.familie.s.008",
@@ -1128,7 +1135,8 @@
       "transcript": "Mis abuelos viven en Sevilla.",
       "answers": ["Mis abuelos viven en Sevilla."],
       "grammarTags": ["possessives"],
-      "placement": false
+      "placement": false,
+      "acceptAlso": ["Mi abuelo y mi abuela viven en Sevilla."]
     },
     {
       "id": "nl-es.A1.familie.s.010",
@@ -1142,7 +1150,8 @@
       "transcript": "Su marido es francés.",
       "answers": ["Su marido es francés."],
       "grammarTags": ["possessives", "nationalities"],
-      "placement": false
+      "placement": false,
+      "acceptAlso": ["Su esposo es francés."]
     }
   ]
 }

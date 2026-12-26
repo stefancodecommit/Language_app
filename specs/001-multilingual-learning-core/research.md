@@ -102,6 +102,8 @@ Each entry records the decision, why it was chosen, and what else was considered
   2. Exact match with any accepted answer → **correct** (10 points).
   3. Match after removing diacritics, or Damerau-Levenshtein distance 1 for answers ≥ 4 letters →
      **almost correct** (5 points), with the differing characters reported for highlighting.
+     The distance rule does not apply to fill-in exercises (writing, `text-answer`): there one letter
+     is often the mistake itself ("gusta" for "gustan").
   4. Otherwise **incorrect** (0 points), with a mistake category guessed from the diff
      (missing word, extra word, wrong word, word order, accent), used for review and as AI input.
 - Session score = points earned / points possible, overall and per skill, as a whole percentage.

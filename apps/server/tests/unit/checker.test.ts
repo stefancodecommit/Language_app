@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { checkAnswer, normalise } from '../../src/services/checker/index.js';
+import { checkAnswer, checkModeFor, normalise } from '../../src/services/checker/index.js';
 
 describe('normalise (R6 step 1)', () => {
   it('applies NFC, lower case, trims and collapses spaces', () => {
@@ -109,6 +109,26 @@ describe('checkAnswer (R6)', () => {
       expect(
         checkAnswer('buenos dias que tol', ['Buenos días, ¿qué tal?'], { mode: 'speech' }).result,
       ).toBe('almost');
+    });
+  });
+
+  describe('fill-in mode', () => {
+    const fill = (response: string, answer: string) =>
+      checkAnswer(response, [answer], { mode: 'fill-in' }).result;
+    it('a wrong form that differs by one letter is incorrect', () => {
+      expect(fill('gusta', 'gustan')).toBe('incorrect');
+      expect(fill('trabaja', 'trabajan')).toBe('incorrect');
+      expect(fill('Esta', 'Estas')).toBe('incorrect');
+    });
+    it('still ignores case and accepts a missing accent as almost', () => {
+      expect(fill('cruza', 'Cruza')).toBe('correct');
+      expect(fill('estan', 'están')).toBe('almost');
+    });
+    it('is used for writing exercises with a short answer only', () => {
+      expect(checkModeFor({ type: 'text-answer', skill: 'writing' })).toBe('fill-in');
+      expect(checkModeFor({ type: 'text-answer', skill: 'reading' })).toBe('text');
+      expect(checkModeFor({ type: 'translate', skill: 'writing' })).toBe('text');
+      expect(checkModeFor({ type: 'multiple-choice', skill: 'reading' })).toBe('choice');
     });
   });
 

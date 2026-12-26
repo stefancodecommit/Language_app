@@ -14,6 +14,7 @@ const chapter = (level: string, number: number, title: string, status = 'not-sta
   status: status as 'not-started',
   bestScore: null,
   concept: false,
+  aiChecked: false,
 });
 const overview = (skipped = false): CourseOverview => ({
   courseId: 'nl-es',

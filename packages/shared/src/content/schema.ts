@@ -315,8 +315,10 @@ export const LessonTextSchema = z.object({
 });
 export type LessonText = z.infer<typeof LessonTextSchema>;
 
+/** `reviewed` is only for a check by a person; `ai-checked` is shown as such (002 FR-022). */
+export const REVIEW_STATUSES = ['concept', 'ai-checked', 'reviewed'] as const;
 export const ReviewStatusSchema = z.object({
-  status: z.enum(['concept', 'reviewed']),
+  status: z.enum(REVIEW_STATUSES),
   aiDrafted: z.boolean().default(false),
   reviewer: nonEmpty.optional(),
   reviewerLevel: Level.optional(),
@@ -512,6 +514,18 @@ export function validateChapterFile(
   }
 
   // Rule 11: review status.
+  if (c.review.status === 'ai-checked') {
+    if (!c.review.date) {
+      issues.push({ file, field: 'review.date', message: 'required when status is "ai-checked"' });
+    }
+    if (c.review.reviewer) {
+      issues.push({
+        file,
+        field: 'review.reviewer',
+        message: 'only for a review by a person (status "reviewed")',
+      });
+    }
+  }
   if (c.review.status === 'reviewed') {
     if (!c.review.reviewer) {
       issues.push({

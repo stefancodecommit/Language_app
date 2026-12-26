@@ -58,7 +58,7 @@ describe('content statistics', () => {
       'chapter 1 Kennismaken: 4 exercises, target 40',
       'chapter 2 Familie: 3 words, target 30',
       'chapter 2 Familie: 4 exercises, target 40',
-      '1 of 2 chapters reviewed',
+      '1 of 2 chapters reviewed or AI-checked',
     ]);
   });
 
@@ -102,6 +102,19 @@ describe('content statistics', () => {
     const r = run();
     expect(r.code).toBe(1);
     expect(r.text).toContain('A1: 1 chapter error (npm run content:validate)');
+  });
+
+  it('accepts AI-checked chapters in a release, but reports them as such', () => {
+    targets({ A1: { ...target, inRelease: true } });
+    edit('01-kennismaken.json', (c) => {
+      c.review = { status: 'ai-checked', aiDrafted: true, date: '2026-12-26' };
+    });
+    expect(run().code).toBe(0);
+    expect(level('A1').reviewed).toBe(1);
+    expect(run().text).toMatch(/1 Kennismaken\s+ai-checked/);
+    const out = vi.fn();
+    expect(runCheckRelease(dir, { out, err: vi.fn() })).toBe(0);
+    expect(out.mock.calls.join('\n')).toContain('nl-es/A1: 1 of 2 chapters only AI-checked');
   });
 
   it('prints a readable table', () => {

@@ -109,6 +109,7 @@ async function storeCourse(
         sources: c.sources,
         lesson: c.lesson,
         concept: c.review.status === 'concept',
+        aiChecked: c.review.status === 'ai-checked',
         file: c.file,
       })),
     );

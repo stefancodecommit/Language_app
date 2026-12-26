@@ -25,7 +25,7 @@ import { Course } from '../../models/course.js';
 import { Exercise } from '../../models/exercise.js';
 import { getOrCreateProfile } from '../../models/learner-profile.js';
 import { PlacementTest, type PlacementTestDocument } from '../../models/placement-test.js';
-import { checkAnswer, type CheckResult } from '../checker/index.js';
+import { checkAnswer, checkModeFor, type CheckResult } from '../checker/index.js';
 import { pointsFor } from '../scoring/index.js';
 import { learnerFeatures, loadExercises, toExerciseView, type Ex } from '../sessions/index.js';
 import { orderChapters } from '../chapters/overview.js';
@@ -341,7 +341,7 @@ export function createPlacementService(deps: PlacementServiceDeps) {
       if (e.type === 'speak') throw invalid('Beantwoord deze vraag door te spreken.');
       const check = checkAnswer(response, [...e.answers], {
         acceptAlso: [...(e.acceptAlso ?? [])],
-        mode: e.type === 'multiple-choice' ? 'choice' : 'text',
+        mode: checkModeFor(e),
       });
       return record(t, e, { response, check, ...(activeMs !== undefined ? { activeMs } : {}) });
     },

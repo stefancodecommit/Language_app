@@ -29,9 +29,10 @@ are kept.
 | `lesson.grammar` | `{ title, blocks: Block[] }` | blocks: `p`, `list`, `table`, `example {target, translation, audio}`, `tip`; ≤ ~400 words (FR-004, C2) |
 | `lesson.vocabulary` | VocabularyItem[] | ≥ target words per chapter (FR-021) |
 | `lesson.text` | `{ kind: "dialogue" \| "text", title, lines: { speaker?, text, translation }[], audio, glossary?: { word, meaning }[] }` | audio and translation required (FR-006) |
-| `review` | `{ status: "concept" \| "reviewed", aiDrafted: boolean, reviewer?, reviewerLevel?, date? }` | reviewed needs reviewer + date; B2+ needs reviewerLevel ≥ C1 (C5) |
+| `review` | `{ status: "concept" \| "ai-checked" \| "reviewed", aiDrafted: boolean, reviewer?, reviewerLevel?, date? }` | ai-checked needs date, no reviewer; reviewed needs reviewer + date; B2+ needs reviewerLevel ≥ C1 (C5) |
 | `sources` | Source[] | every `sourceId` used in the chapter must be listed (C6) |
 | `concept` | boolean | derived: `review.status === "concept"`; only imported with `LANGAPP_INCLUDE_CONCEPT=1` |
+| `aiChecked` | boolean | derived: `review.status === "ai-checked"`; the app shows it (FR-022) |
 
 Index: `{ courseId, level, number }`.
 

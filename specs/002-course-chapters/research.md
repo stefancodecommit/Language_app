@@ -66,6 +66,9 @@ database, local AI, speech, FSRS, checker, Piper TTS, packaging) stay unless cha
   at least C1 (validator rule). The importer imports concept chapters only when
   `LANGAPP_INCLUDE_CONCEPT=1`, which the desktop app sets in development builds and never in an
   installed app; the API marks them `concept: true` and the UI shows a "Concept" mark.
+- **Changed 2026-12-26**: a third status `ai-checked` (needs a date, no reviewer) for personal use.
+  These chapters are imported in every build; the API marks them `aiChecked: true`, the UI shows
+  "AI-gecontroleerd", and `content:check-release` prints a note. `reviewed` stays for people only.
 - **Rationale**: one switch, decided by the build type, keeps unreviewed content out of releases
   without a separate content branch.
 - **Alternatives**: separate draft folder (content would move on review; diffs harder to follow).

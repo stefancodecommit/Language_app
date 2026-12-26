@@ -130,6 +130,15 @@ describe('npm run content:audio', () => {
       expect(() => planAudioJobs(dir)).toThrow(/voice "robot".*voices\.json/);
     });
 
+    it('uses the voice that voices.json gives a single file', () => {
+      rmSync(audio('l001.ogg'));
+      rmSync(audio('s001.ogg'));
+      const files = { 'audio/A1/familie/l001.ogg': 'vrouw' };
+      writeFileSync(join(dir, 'nl-es/voices.json'), JSON.stringify({ ...VOICES_JSON, files }));
+      expect(job('l001.ogg')!.segments!.map((s) => s.voice)).toEqual([vrouw]);
+      expect(job('s001.ogg')!.segments!.map((s) => s.voice)).toEqual([man]);
+    });
+
     it('does not read placeholders aloud, and reports how many files were kept', async () => {
       rmSync(audio('v001.ogg'));
       const synthesize = vi.fn(async () => undefined);

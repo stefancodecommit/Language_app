@@ -18,7 +18,7 @@ import { Course } from '../../models/course.js';
 import { Exercise, type ExerciseDoc } from '../../models/exercise.js';
 import { getOrCreateProfile } from '../../models/learner-profile.js';
 import { Session, type SessionDocument } from '../../models/session.js';
-import { checkAnswer, type CheckResult } from '../checker/index.js';
+import { checkAnswer, checkModeFor, type CheckResult } from '../checker/index.js';
 import { pointsFor, reviewAccuracy, scoreSession } from '../scoring/index.js';
 import { assessRecognition, type SpeechRecogniser } from '../speech/index.js';
 import {
@@ -365,7 +365,7 @@ export function createSessionService(deps: SessionServiceDeps) {
           ? checkRecall(e, response)
           : checkAnswer(response, [...e.answers], {
               acceptAlso: [...(e.acceptAlso ?? [])],
-              mode: e.type === 'multiple-choice' ? 'choice' : 'text',
+              mode: checkModeFor(e),
             });
       return record(s, e, { response, check });
     },

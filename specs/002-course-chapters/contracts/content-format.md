@@ -111,6 +111,8 @@ Exercise fields are those of version 1 (001 contract), with ids `<chapterId>.<r|
 10. The chapter has exercises for all four skills.
 11. `review.status = "reviewed"` needs `reviewer` and `date`; for B2–C2 also `reviewerLevel` C1 or
     C2.
+    `"ai-checked"` needs `date` and has no `reviewer`; the app shows such chapters as
+    "AI-gecontroleerd".
 12. Every `sourceId` refers to a source of the chapter; every source has an allowed licence.
 13. **Warnings** (reported, do not fail the import): target-language words not known from this or
     an earlier chapter's vocabulary `forms`, the course `lexicon.json` or the text's `glossary`
@@ -128,6 +130,8 @@ Exercise fields are those of version 1 (001 contract), with ids `<chapterId>.<r|
 Used by `content:audio`: `voices` (name → Piper voice, speaker number, licence and URL), `default`
 for everything except dialogues, and `dialogue`: the voices that speakers get in turn, in order of
 appearance. A chapter can choose instead with `lesson.text.voices`, e.g. `{ "Ana": "vrouw" }`.
+`files` (optional) sets the voice of single audio files, e.g. `{ "audio/A1/familie/l003.ogg": "vrouw" }`
+when a listening question is about a woman.
 Each voice is also listed in `apps/server/src/config/licences.json` for the "Bronnen" screen.
 
 ## Compatibility

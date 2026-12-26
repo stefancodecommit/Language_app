@@ -11,13 +11,17 @@ Empty cells still have to be filled in by a person.
 | A1 chapters | 10 | 10 |
 | Words per chapter | ≥ 30 | 32–42 |
 | Exercises per chapter | ≥ 40, ≥ 20% per skill | 40, 25% per skill |
-| Reviewed chapters | 10 of 10 | **0 of 10 — waits for T081** |
+| Reviewed or AI-checked chapters | 10 of 10 | 10 AI-checked, 0 reviewed by a person (personal use, FR-022) |
 
 ## Review of A1 (T081)
 
 Per chapter: is the Spanish correct and natural, is the Dutch correct, is all grammar introduced in
 this or an earlier chapter (FR-019), are other correct answers accepted, does the audio sound right?
 Then set `review` in the chapter file.
+
+AI check on 2026-12-26 (not a review by a person): all texts, explanations and exercises read and
+corrected; the sound of the audio could not be judged. The table is for a review by a person, which is
+needed before the app is shared with others.
 
 | # | Chapter | Reviewer | Date | Corrections |
 |---|---|---|---|---|
@@ -52,7 +56,7 @@ the same or an adjacent chapter for at least 8 of 10. Use a number per learner, 
 
 ## Manual run of quickstart.md W1–W12 (T089)
 
-On the installed app (`npm run package:linux`, possible once A1 is reviewed), with real models.
+On the installed app (`npm run package:linux`, possible since A1 is AI-checked), with real models.
 
 | # | Scenario | Automated test | Automated | Manual result |
 |---|---|---|---|---|
@@ -64,9 +68,9 @@ On the installed app (`npm run package:linux`, possible once A1 is reviewed), wi
 | W6 | Mixed session with words to review | `e2e/us3-mixed-review.spec.ts` | ✅ | |
 | W7 | Placement recommends A1 · 7 | `e2e/us4-placement-chapter.spec.ts` | ✅ | |
 | W8 | Broken chapter reported and hidden | `e2e/us5-content.spec.ts` | ✅ | |
-| W9 | Statistics | `stats.test.ts`, `e2e/us5-content.spec.ts` | ✅ except "10/10 reviewed" | |
+| W9 | Statistics | `stats.test.ts`, `e2e/us5-content.spec.ts` | ✅ (10/10 AI-checked, 0 reviewed) | |
 | W10 | "Bronnen" | `e2e/us5-content.spec.ts` | ✅ | |
-| W11 | Installed app shows only reviewed chapters | `e2e/us5-content.spec.ts` (switch off, not installed) | partly | |
+| W11 | Installed app shows only reviewed and AI-checked chapters | `e2e/us5-content.spec.ts` (switch off, not installed) | partly | |
 | W12 | Offline, keyboard, screen reader, 200% zoom | `e2e/offline.spec.ts`, `e2e/a11y.spec.ts` | ✅ except the screen reader | Orca: |
 
 ## Found while validating (fixed)

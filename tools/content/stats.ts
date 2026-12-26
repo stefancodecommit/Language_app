@@ -16,6 +16,7 @@ export type ChapterStats = {
   exercises: number;
   perSkill: Record<Skill, number>;
   reviewed: boolean;
+  status: 'concept' | 'ai-checked' | 'reviewed';
   unknownWords: number;
 };
 export type LevelStats = {
@@ -61,14 +62,16 @@ export function courseStats(contentDir: string, courseId: string): CourseStats {
           exercises: SKILLS.reduce((n, s) => n + perSkill[s], 0),
           perSkill,
           reviewed: c.review.status === 'reviewed',
+          status: c.review.status,
           unknownWords: course.unknownWords.filter((u) => u.chapterId === c.id).length,
         };
       });
     const reviewed = chapters.filter((c) => c.reviewed).length;
     if (target && chapters.length < target.chapters)
       problems.unshift(`${chapters.length} chapters, target ${target.chapters}`);
-    if (target && reviewed < chapters.length)
-      problems.push(`${reviewed} of ${chapters.length} chapters reviewed`);
+    const checked = chapters.filter((c) => c.status !== 'concept').length;
+    if (target && checked < chapters.length)
+      problems.push(`${checked} of ${chapters.length} chapters reviewed or AI-checked`);
     const errors = r.chapterIssues.filter((i) => i.file.startsWith(`${courseId}/${level}/`)).length;
     if (errors)
       problems.push(`${errors} chapter error${errors === 1 ? '' : 's'} (npm run content:validate)`);
@@ -125,7 +128,7 @@ export function formatStats(s: CourseStats): string {
         [`${l.level} chapter`, 'Review', 'Words', 'Exercises', ...SKILLS, 'Unknown words'],
         ...l.chapters.map((c) => [
           `${c.number} ${c.title}`,
-          c.reviewed ? 'reviewed' : 'concept',
+          c.status,
           c.words,
           c.exercises,
           ...skills(c.perSkill),

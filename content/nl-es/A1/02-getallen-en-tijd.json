@@ -15,8 +15,9 @@
     "PCIC A1 Nociones generales 4.2 (localización en el tiempo)"
   ],
   "review": {
-    "status": "concept",
-    "aiDrafted": true
+    "status": "ai-checked",
+    "aiDrafted": true,
+    "date": "2026-12-26"
   },
   "sources": [],
   "lesson": {
@@ -25,7 +26,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Vanaf dertig schrijf je de getallen los, met {{y}}: {{treinta y uno}} (31), {{cuarenta y dos}} (42). De getallen tot en met dertig zijn één woord: {{dieciséis}} (16), {{veinticinco}} (25)."
+          "text": "Boven de dertig schrijf je de getallen los, met {{y}}: {{treinta y uno}} (31), {{cuarenta y dos}} (42). De getallen tot en met dertig zijn één woord."
         },
         {
           "type": "table",
@@ -36,6 +37,22 @@
             ["{{treinta}} (30)", "{{ochenta}} (80)"],
             ["{{cuarenta}} (40)", "{{noventa}} (90)"],
             ["{{cincuenta}} (50)", "{{cien}} (100)"]
+          ]
+        },
+        {
+          "type": "table",
+          "head": ["11–15", "16–20", "21–25", "26–30"],
+          "rows": [
+            ["{{once}} (11)", "{{dieciséis}} (16)", "{{veintiuno}} (21)", "{{veintiséis}} (26)"],
+            ["{{doce}} (12)", "{{diecisiete}} (17)", "{{veintidós}} (22)", "{{veintisiete}} (27)"],
+            ["{{trece}} (13)", "{{dieciocho}} (18)", "{{veintitrés}} (23)", "{{veintiocho}} (28)"],
+            [
+              "{{catorce}} (14)",
+              "{{diecinueve}} (19)",
+              "{{veinticuatro}} (24)",
+              "{{veintinueve}} (29)"
+            ],
+            ["{{quince}} (15)", "{{veinte}} (20)", "{{veinticinco}} (25)", "{{treinta}} (30)"]
           ]
         },
         {
@@ -53,6 +70,10 @@
           "target": "Son las cuatro menos cuarto.",
           "translation": "Het is kwart voor vier.",
           "audio": "audio/A1/getallen-en-tijd/g02.ogg"
+        },
+        {
+          "type": "p",
+          "text": "Minuten na het hele uur zet je achter {{y}}: {{son las tres y diez}} (tien over drie). Tel je af naar het volgende uur, dan gebruik je {{menos}}: {{son las cuatro menos diez}} (tien voor vier)."
         },
         {
           "type": "tip",
@@ -77,6 +98,10 @@
           "target": "Hoy es lunes. El examen es el jueves.",
           "translation": "Vandaag is het maandag. Het examen is donderdag.",
           "audio": "audio/A1/getallen-en-tijd/g04.ogg"
+        },
+        {
+          "type": "p",
+          "text": "{{El}} hoort bij mannelijke woorden en {{la}} bij vrouwelijke: {{el día}}, {{la semana}}. In het meervoud worden dat {{los}} en {{las}}. Een woord op een klinker krijgt dan {{-s}}, een woord op een medeklinker meestal {{-es}}: {{los días}}, {{los meses}}."
         }
       ]
     },
@@ -202,8 +227,8 @@
         "forms": ["semana", "semanas"],
         "audio": "audio/A1/getallen-en-tijd/v009.ogg",
         "example": {
-          "text": "El examen es en una semana.",
-          "translation": "Het examen is over een week.",
+          "text": "Es una semana muy larga.",
+          "translation": "Het is een heel lange week.",
           "audio": "audio/A1/getallen-en-tijd/v009-ex.ogg"
         }
       },
@@ -272,8 +297,8 @@
         "forms": ["minuto", "minutos"],
         "audio": "audio/A1/getallen-en-tijd/v014.ogg",
         "example": {
-          "text": "Son las tres y diez minutos.",
-          "translation": "Het is tien minuten over drie.",
+          "text": "La clase es de cincuenta minutos.",
+          "translation": "De les duurt vijftig minuten.",
           "audio": "audio/A1/getallen-en-tijd/v014-ex.ogg"
         }
       },
@@ -538,12 +563,12 @@
         {
           "speaker": "Ana",
           "text": "Es el sábado, a las nueve y media de la noche.",
-          "translation": "Het is zaterdag, om half tien 's avonds."
+          "translation": "Het is op zaterdag, om half tien 's avonds."
         },
         {
           "speaker": "Pablo",
           "text": "¿El sábado? El concierto de Marta es el sábado.",
-          "translation": "Zaterdag? Het concert van Marta is zaterdag."
+          "translation": "Zaterdag? Het concert van Marta is op zaterdag."
         },
         {
           "speaker": "Ana",
@@ -702,7 +727,8 @@
       },
       "answers": ["90"],
       "grammarTags": ["numbers"],
-      "placement": false
+      "placement": false,
+      "acceptAlso": ["90 minuten", "negentig"]
     },
     {
       "id": "nl-es.A1.getallen-en-tijd.r.009",
@@ -742,7 +768,8 @@
       },
       "answers": ["¿Qué hora es?"],
       "grammarTags": ["time", "questions"],
-      "placement": true
+      "placement": true,
+      "acceptAlso": ["¿Qué horas son?"]
     },
     {
       "id": "nl-es.A1.getallen-en-tijd.w.002",
@@ -754,7 +781,8 @@
       },
       "answers": ["Son las tres y media."],
       "grammarTags": ["time"],
-      "placement": false
+      "placement": false,
+      "acceptAlso": ["Son las tres y treinta."]
     },
     {
       "id": "nl-es.A1.getallen-en-tijd.w.003",
@@ -778,7 +806,8 @@
       },
       "answers": ["La fiesta es el sábado."],
       "grammarTags": ["days"],
-      "placement": false
+      "placement": false,
+      "acceptAlso": ["El sábado es la fiesta."]
     },
     {
       "id": "nl-es.A1.getallen-en-tijd.w.005",
@@ -802,7 +831,8 @@
       },
       "answers": ["¿A qué hora es el concierto?"],
       "grammarTags": ["time", "questions"],
-      "placement": false
+      "placement": false,
+      "acceptAlso": ["¿A qué hora empieza el concierto?"]
     },
     {
       "id": "nl-es.A1.getallen-en-tijd.w.007",
@@ -1000,7 +1030,8 @@
       "transcript": "Perdón, ¿qué hora es?",
       "answers": ["Perdón, ¿qué hora es?"],
       "grammarTags": ["time", "questions"],
-      "placement": true
+      "placement": true,
+      "acceptAlso": ["Perdona, ¿qué hora es?", "Perdone, ¿qué hora es?", "Disculpa, ¿qué hora es?"]
     },
     {
       "id": "nl-es.A1.getallen-en-tijd.s.002",
@@ -1028,7 +1059,8 @@
       "transcript": "Son las ocho y cuarto.",
       "answers": ["Son las ocho y cuarto."],
       "grammarTags": ["time"],
-      "placement": false
+      "placement": false,
+      "acceptAlso": ["Son las ocho y quince."]
     },
     {
       "id": "nl-es.A1.getallen-en-tijd.s.004",
@@ -1056,7 +1088,8 @@
       "transcript": "Hoy es mi cumpleaños.",
       "answers": ["Hoy es mi cumpleaños."],
       "grammarTags": ["days"],
-      "placement": false
+      "placement": false,
+      "acceptAlso": ["Es mi cumpleaños hoy.", "Hoy cumplo años."]
     },
     {
       "id": "nl-es.A1.getallen-en-tijd.s.006",
@@ -1070,7 +1103,8 @@
       "transcript": "La clase es el miércoles.",
       "answers": ["La clase es el miércoles."],
       "grammarTags": ["days"],
-      "placement": false
+      "placement": false,
+      "acceptAlso": ["El miércoles es la clase.", "La clase es los miércoles."]
     },
     {
       "id": "nl-es.A1.getallen-en-tijd.s.007",
@@ -1098,7 +1132,8 @@
       "transcript": "¿A qué hora es el examen?",
       "answers": ["¿A qué hora es el examen?"],
       "grammarTags": ["time", "questions"],
-      "placement": false
+      "placement": false,
+      "acceptAlso": ["¿A qué hora empieza el examen?"]
     },
     {
       "id": "nl-es.A1.getallen-en-tijd.s.009",
@@ -1126,7 +1161,8 @@
       "transcript": "Son las seis menos cuarto.",
       "answers": ["Son las seis menos cuarto."],
       "grammarTags": ["time"],
-      "placement": false
+      "placement": false,
+      "acceptAlso": ["Son las cinco y cuarenta y cinco."]
     }
   ]
 }

@@ -17,8 +17,9 @@
     "PCIC A1 Nociones específicas 20.4 (clima y tiempo atmosférico)"
   ],
   "review": {
-    "status": "concept",
-    "aiDrafted": true
+    "status": "ai-checked",
+    "aiDrafted": true,
+    "date": "2026-12-26"
   },
   "sources": [],
   "lesson": {
@@ -46,6 +47,10 @@
           "target": "Mañana voy a visitar a mis abuelos.",
           "translation": "Morgen ga ik mijn opa en oma bezoeken.",
           "audio": "audio/A1/reizen/g01.ogg"
+        },
+        {
+          "type": "tip",
+          "text": "Doe je iets met of bij een bepaalde persoon, dan komt er een extra {{a}} voor die persoon: {{visitar a mi tía}}, maar {{visitar el museo}}."
         },
         {
           "type": "example",
@@ -766,7 +771,7 @@
         "text": "Hoeveel uur van tevoren zijn ze op het vliegveld? Antwoord met een getal in cijfers."
       },
       "answers": ["2"],
-      "acceptAlso": ["2 uur"],
+      "acceptAlso": ["2 uur", "twee"],
       "grammarTags": ["time", "travel"],
       "placement": false
     },
@@ -806,7 +811,11 @@
         "text": "Morgen ga ik naar Madrid reizen."
       },
       "answers": ["Mañana voy a viajar a Madrid."],
-      "acceptAlso": ["Voy a viajar a Madrid mañana.", "Mañana yo voy a viajar a Madrid."],
+      "acceptAlso": [
+        "Voy a viajar a Madrid mañana.",
+        "Mañana yo voy a viajar a Madrid.",
+        "Mañana viajo a Madrid."
+      ],
       "grammarTags": ["ir-a", "travel"],
       "placement": true
     },
@@ -982,13 +991,13 @@
       "id": "nl-es.A1.reizen.l.005",
       "skill": "listening",
       "type": "multiple-choice",
-      "instruction": "Luister. Wat moet de man meenemen?",
+      "instruction": "Luister. Wat moet je meenemen?",
       "prompt": {
         "audio": "audio/A1/reizen/l005.ogg"
       },
       "transcript": "¿Tienes tu pasaporte? ¡El avión sale a las tres!",
-      "choices": ["zijn telefoon", "zijn koffer", "zijn paspoort"],
-      "answers": ["zijn paspoort"],
+      "choices": ["je telefoon", "je koffer", "je paspoort"],
+      "answers": ["je paspoort"],
       "grammarTags": ["travel"],
       "placement": false
     },
@@ -1085,7 +1094,8 @@
       "transcript": "¿Qué tiempo hace?",
       "answers": ["¿Qué tiempo hace?"],
       "grammarTags": ["weather", "questions"],
-      "placement": false
+      "placement": false,
+      "acceptAlso": ["¿Cómo está el tiempo?", "¿Qué tal el tiempo?"]
     },
     {
       "id": "nl-es.A1.reizen.s.003",
@@ -1113,7 +1123,7 @@
       },
       "transcript": "Voy a visitar a mis padres.",
       "answers": ["Voy a visitar a mis padres."],
-      "acceptAlso": ["Yo voy a visitar a mis padres."],
+      "acceptAlso": ["Yo voy a visitar a mis padres.", "Voy a ver a mis padres."],
       "grammarTags": ["ir-a"],
       "placement": false
     },
@@ -1172,7 +1182,7 @@
       },
       "transcript": "Mañana no voy a trabajar.",
       "answers": ["Mañana no voy a trabajar."],
-      "acceptAlso": ["No voy a trabajar mañana."],
+      "acceptAlso": ["No voy a trabajar mañana.", "Mañana no trabajo."],
       "grammarTags": ["ir-a"],
       "placement": false
     },

@@ -16,8 +16,9 @@
     "PCIC A1 Nociones específicas 8.3 (deportes)"
   ],
   "review": {
-    "status": "concept",
-    "aiDrafted": true
+    "status": "ai-checked",
+    "aiDrafted": true,
+    "date": "2026-12-26"
   },
   "sources": [],
   "lesson": {
@@ -613,7 +614,7 @@
         },
         {
           "speaker": "Eva",
-          "text": "¡Sí, qué divertido!",
+          "text": "¡Sí, qué bien!",
           "translation": "Ja, wat leuk!"
         }
       ],
@@ -749,7 +750,7 @@
         "text": "Hoeveel uur duurt de film? Antwoord met een getal in cijfers."
       },
       "answers": ["3"],
-      "acceptAlso": ["3 uur"],
+      "acceptAlso": ["3 uur", "drie"],
       "grammarTags": ["leisure", "numbers"],
       "placement": false
     },
@@ -789,7 +790,11 @@
         "text": "Wat doe je in het weekend?"
       },
       "answers": ["¿Qué haces el fin de semana?"],
-      "acceptAlso": ["¿Qué haces los fines de semana?", "¿Qué haces en el fin de semana?"],
+      "acceptAlso": [
+        "¿Qué haces los fines de semana?",
+        "¿Qué haces en el fin de semana?",
+        "¿Qué haces este fin de semana?"
+      ],
       "grammarTags": ["questions", "leisure"],
       "placement": false
     },
@@ -1101,7 +1106,12 @@
       },
       "transcript": "Vemos una película.",
       "answers": ["Vemos una película."],
-      "acceptAlso": ["Nosotros vemos una película.", "Nosotras vemos una película."],
+      "acceptAlso": [
+        "Nosotros vemos una película.",
+        "Nosotras vemos una película.",
+        "Estamos viendo una película.",
+        "Miramos una película."
+      ],
       "grammarTags": ["leisure", "present"],
       "placement": false
     },
@@ -1150,7 +1160,8 @@
       "transcript": "¿Qué haces hoy?",
       "answers": ["¿Qué haces hoy?"],
       "grammarTags": ["questions"],
-      "placement": false
+      "placement": false,
+      "acceptAlso": ["¿Qué vas a hacer hoy?"]
     },
     {
       "id": "nl-es.A1.vrije-tijd.s.009",

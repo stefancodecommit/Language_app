@@ -7,9 +7,10 @@ progress never leaves your machine.
 **First release:** Dutch → Spanish, levels A1–C2. Portuguese, French, Hungarian and Japanese
 follow later as content-only additions.
 
-**Content status:** Spanish A1 is written as ten chapters that a fluent speaker still has to review;
-A2–C2 have 20 sample exercises each. Unreviewed chapters are marked "Concept" and are left out of the
-installed app.
+**Content status:** Spanish A1 is written as ten chapters, checked by AI but not yet by a person;
+A2–C2 have 20 sample exercises each. AI-checked chapters are marked "AI-gecontroleerd";
+chapters marked "Concept" are left out of the installed app. Have a fluent speaker review the chapters
+before you share the app.
 
 ## What it does
 
@@ -51,7 +52,7 @@ npm run eval:explanations   # 50 real mistakes through the local AI → review s
 npm run eval:speech         # labelled recordings through speech recognition (SC-008)
 npm run eval:perf           # startup, chapter, feedback, explanation and speech timings
 npm run package:linux       # AppImage and .deb in apps/desktop/release/
-                            # (fails until every chapter of a level in release is reviewed)
+                            # (fails until every chapter of a level in release is reviewed or AI-checked)
 ```
 
 Full setup, test commands and validation scenarios:

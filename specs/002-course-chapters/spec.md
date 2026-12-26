@@ -284,9 +284,12 @@ confirm the statistics count the chapter and show it as "concept" until it is ma
 
 **Authoring, review and sources**
 
-- **FR-022**: Each chapter MUST carry a review status (concept, reviewed) with the reviewer's
-  initials and date. Only reviewed chapters MUST be included for learners in a release; concept
-  chapters MAY be shown in development builds with a clear "concept" mark.
+- **FR-022**: Each chapter MUST carry a review status: concept, AI-checked (with date) or reviewed
+  (with the reviewer's initials and date). Only reviewed and AI-checked chapters MUST be included in
+  a release; AI-checked chapters MUST be shown with a clear mark that no person has checked them,
+  and MUST NOT count as reviewed. Concept chapters MAY be shown in development builds with a clear
+  "concept" mark. *(Changed 2026-12-26: the app is for the owner's personal use and no reviewer is
+  available. Before the app is shared with others, its chapters MUST be reviewed by a person.)*
 - **FR-023**: Chapters from B2 upward MUST be reviewed by a speaker with at least C1 level in the
   target language before they are marked reviewed; A1–B1 chapters MUST be reviewed by a fluent
   speaker as well.
@@ -294,7 +297,8 @@ confirm the statistics count the chapter and show it as "concept" until it is ma
   and licence; only licences that allow this use (e.g. CC-BY, CC-BY-SA with the same licence for
   the derived item, public domain) are allowed. The app MUST show a "Bronnen" screen listing the
   sources and licences as their licences require.
-- **FR-025**: AI-drafted content MUST be marked as such in the content files until reviewed; the
+- **FR-025**: AI-drafted content MUST be marked as such in the content files until reviewed by a
+  person; the
   AI MUST NOT be used at runtime to generate lesson content (lessons are content, constitution IV).
 
 **Inherited from 001**
@@ -326,7 +330,8 @@ confirm the statistics count the chapter and show it as "concept" until it is ma
   its exercises in one sitting of at most 60 minutes, using only the keyboard if they choose.
 - **SC-002**: At release of this feature, all of Spanish A1 is written and reviewed: it meets the
   targets of FR-021 (at least 10 chapters, at least 30 new words and 40 exercises per chapter),
-  the validator reports 0 errors, and 100% of the A1 chapters are marked reviewed. A2–C2 follow
+  the validator reports 0 errors, and 100% of the A1 chapters are marked reviewed or, for personal
+  use, AI-checked (FR-022). A2–C2 follow
   as separate content work and are not required for this feature.
 - **SC-003**: 100% of reused items in the released content have a recorded source and an allowed
   licence, and every one of them appears on the "Bronnen" screen.
@@ -352,8 +357,9 @@ confirm the statistics count the chapter and show it as "concept" until it is ma
 - **Moving up** (FR-011) is suggested per level when all its chapters are done; 001's
   "five sessions at 80%" rule remains only for levels without chapters.
 - **The learner may skip ahead** at any time (FR-009); the app recommends but never locks.
-- **Content is drafted with AI help** (for example by Claude) and always reviewed by a human before
-  release (FR-022–FR-023); arranging reviewers is the project owner's responsibility.
+- **Content is drafted with AI help** (for example by Claude) and reviewed by a human before
+  it is shared with others (FR-022–FR-023); arranging reviewers is the project owner's
+  responsibility. For the owner's personal use an AI check is enough.
 - **Tatoeba** sentences are available under CC-BY 2.0 FR (some CC0) with audio under various
   licences; only items whose licence allows reuse with attribution are used.
 - **Content in scope** (clarified 2026-12-25): this feature delivers the chapter structure, the

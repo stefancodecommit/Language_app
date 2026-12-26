@@ -2,10 +2,10 @@
  * Chapter (002 T009) — data-model.md Chapter._id, Chapter.courseId, Chapter.level, Chapter.number,
  * Chapter.title, Chapter.goal, Chapter.cefr, Chapter.curriculum, Chapter.lesson.grammar,
  * Chapter.lesson.vocabulary, Chapter.lesson.text, Chapter.review, Chapter.sources and
- * Chapter.concept. A content collection, rebuilt from the chapter files at import; the lesson was
+ * Chapter.concept and Chapter.aiChecked. A content collection, rebuilt from the chapter files at import; the lesson was
  * validated by the content schema, so it is stored as given.
  */
-import { LEVELS } from '@langapp/shared';
+import { LEVELS, REVIEW_STATUSES } from '@langapp/shared';
 import { mongoose } from '../db.js';
 
 const { Schema, model } = mongoose;
@@ -21,7 +21,7 @@ const chapterSchema = new Schema(
     cefr: { type: String, required: true },
     curriculum: { type: [String], default: [] },
     review: {
-      status: { type: String, enum: ['concept', 'reviewed'] as const, required: true },
+      status: { type: String, enum: REVIEW_STATUSES, required: true },
       aiDrafted: { type: Boolean, default: false },
       reviewer: String,
       reviewerLevel: { type: String, enum: LEVELS },
@@ -43,6 +43,8 @@ const chapterSchema = new Schema(
     },
     /** Derived from review.status: only imported in development builds (002 research C5). */
     concept: { type: Boolean, required: true },
+    /** Derived from review.status: checked by AI only; shown as such in the app. */
+    aiChecked: { type: Boolean, default: false },
     file: String,
   },
   { versionKey: false },

@@ -17,8 +17,9 @@
     "PCIC A1 Nociones específicas 5.7 (restaurante)"
   ],
   "review": {
-    "status": "concept",
-    "aiDrafted": true
+    "status": "ai-checked",
+    "aiDrafted": true,
+    "date": "2026-12-26"
   },
   "sources": [],
   "lesson": {
@@ -61,7 +62,14 @@
           "rows": [
             ["ik vind lekker", "{{me gusta el queso}}", "{{me gustan los tomates}}"],
             ["jij vindt lekker", "{{te gusta el queso}}", "{{te gustan los tomates}}"],
-            ["hij, zij, u vindt lekker", "{{le gusta el queso}}", "{{le gustan los tomates}}"]
+            ["hij, zij, u vindt lekker", "{{le gusta el queso}}", "{{le gustan los tomates}}"],
+            ["wij vinden lekker", "{{nos gusta el queso}}", "{{nos gustan los tomates}}"],
+            ["jullie vinden lekker", "{{os gusta el queso}}", "{{os gustan los tomates}}"],
+            [
+              "zij, u (meervoud) vinden lekker",
+              "{{les gusta el queso}}",
+              "{{les gustan los tomates}}"
+            ]
           ]
         },
         {
@@ -69,6 +77,10 @@
           "target": "¿Te gusta el pescado? Sí, me gusta mucho.",
           "translation": "Hou je van vis? Ja, heel erg.",
           "audio": "audio/A1/eten-en-drinken/g02.ogg"
+        },
+        {
+          "type": "p",
+          "text": "Noem je de persoon, dan zet je er {{a}} voor, en {{le}} of {{les}} blijft staan: {{A mi padre le gusta el jamón}}."
         },
         {
           "type": "example",
@@ -83,6 +95,10 @@
         {
           "type": "tip",
           "text": "{{El agua}} is vrouwelijk, maar krijgt in het enkelvoud {{el}}: {{el agua fría}}."
+        },
+        {
+          "type": "tip",
+          "text": "Hoe eten of drinken op dit moment is, zeg je met {{estar}}: {{La sopa está fría}}, {{¡Está muy rico!}}"
         }
       ]
     },
@@ -541,7 +557,7 @@
         "audio": "audio/A1/eten-en-drinken/v033.ogg",
         "example": {
           "text": "Me gustan mucho las naranjas.",
-          "translation": "Ik hou veel van sinaasappels.",
+          "translation": "Ik hou erg van sinaasappels.",
           "audio": "audio/A1/eten-en-drinken/v033-ex.ogg"
         }
       },
@@ -864,7 +880,8 @@
       },
       "answers": ["3"],
       "grammarTags": ["numbers", "food"],
-      "placement": false
+      "placement": false,
+      "acceptAlso": ["drie", "3 eieren"]
     },
     {
       "id": "nl-es.A1.eten-en-drinken.r.010",
@@ -1185,7 +1202,8 @@
       "transcript": "¿Te gusta el vino?",
       "answers": ["¿Te gusta el vino?"],
       "grammarTags": ["gustar", "questions"],
-      "placement": false
+      "placement": false,
+      "acceptAlso": ["¿A ti te gusta el vino?"]
     },
     {
       "id": "nl-es.A1.eten-en-drinken.s.004",
@@ -1214,7 +1232,8 @@
       "transcript": "La carta, por favor.",
       "answers": ["La carta, por favor."],
       "grammarTags": ["restaurant"],
-      "placement": false
+      "placement": false,
+      "acceptAlso": ["El menú, por favor."]
     },
     {
       "id": "nl-es.A1.eten-en-drinken.s.006",
@@ -1228,7 +1247,8 @@
       "transcript": "Para mí, la sopa.",
       "answers": ["Para mí, la sopa."],
       "grammarTags": ["restaurant"],
-      "placement": false
+      "placement": false,
+      "acceptAlso": ["La sopa para mí."]
     },
     {
       "id": "nl-es.A1.eten-en-drinken.s.007",
@@ -1257,7 +1277,8 @@
       "transcript": "¿Qué hay de postre?",
       "answers": ["¿Qué hay de postre?"],
       "grammarTags": ["restaurant", "questions"],
-      "placement": false
+      "placement": false,
+      "acceptAlso": ["¿Qué postre hay?"]
     },
     {
       "id": "nl-es.A1.eten-en-drinken.s.009",

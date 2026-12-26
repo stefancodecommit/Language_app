@@ -132,6 +132,7 @@ export function Chapter() {
         )}
       </p>
       {c.concept && <p className="concept-mark">{t('chapter.concept')}</p>}
+      {c.aiChecked && <p className="concept-mark">{t('chapter.aiChecked')}</p>}
       {ahead && (
         <p role="note" className="ahead-note">
           {t('chapter.ahead', { number: nextStep.number, title: nextStep.title })}{' '}

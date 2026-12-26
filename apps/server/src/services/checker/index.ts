@@ -6,7 +6,14 @@
  * UI highlights.
  */
 
-export type CheckMode = 'text' | 'speech' | 'choice';
+/** `fill-in`: like text, but without typo tolerance, because one letter is often the answer. */
+export type CheckMode = 'text' | 'fill-in' | 'speech' | 'choice';
+
+/** The mode for a typed or chosen answer to this exercise. */
+export function checkModeFor(e: { type: string; skill: string }): CheckMode {
+  if (e.type === 'multiple-choice') return 'choice';
+  return e.type === 'text-answer' && e.skill === 'writing' ? 'fill-in' : 'text';
+}
 
 export type DiffCategory =
   | 'none'
@@ -136,7 +143,7 @@ export function checkAnswer(
   }
 
   if (mode !== 'choice' && r !== '') {
-    // Missing or wrong diacritics only → almost (text mode).
+    // Missing or wrong diacritics only → almost (typed answers).
     if (keep) {
       const rPlain = normalise(response, { diacritics: false });
       const i = candidates.findIndex((c) => normalise(c, { diacritics: false }) === rPlain);
@@ -150,8 +157,12 @@ export function checkAnswer(
         };
       }
     }
-    // One typo in an answer of at least 4 letters → almost.
-    const i = norm.findIndex((n) => letterCount(n) >= 4 && osaDistance(r, n) === 1);
+    // One typo in an answer of at least 4 letters → almost, but not where a form is filled in:
+    // "gusta" for "gustan" is the mistake itself, not a typo.
+    const i =
+      mode === 'fill-in'
+        ? -1
+        : norm.findIndex((n) => letterCount(n) >= 4 && osaDistance(r, n) === 1);
     if (i >= 0) {
       return {
         result: 'almost',

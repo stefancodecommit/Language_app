@@ -17,8 +17,9 @@
     "PCIC A1 Nociones específicas 10.4 (objetos domésticos)"
   ],
   "review": {
-    "status": "concept",
-    "aiDrafted": true
+    "status": "ai-checked",
+    "aiDrafted": true,
+    "date": "2026-12-26"
   },
   "sources": [],
   "lesson": {
@@ -27,7 +28,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "{{Hay}} betekent \"er is\" of \"er zijn\". De vorm verandert nooit. Na {{hay}} komt {{un}}, {{una}}, een getal of een woord zonder lidwoord."
+          "text": "{{Hay}} betekent \"er is\" of \"er zijn\". De vorm verandert nooit. Na {{hay}} komt {{un}}, {{una}}, een getal, {{muchos}} of {{muchas}} (veel), of een woord zonder lidwoord."
         },
         {
           "type": "example",
@@ -634,7 +635,7 @@
         {
           "speaker": "Marta",
           "text": "¡Qué bien! ¿Cómo es?",
-          "translation": "Wat leuk! Hoe is het?"
+          "translation": "Wat leuk! Hoe ziet het eruit?"
         },
         {
           "speaker": "Pieter",
@@ -668,8 +669,8 @@
         },
         {
           "speaker": "Pieter",
-          "text": "Sí, está muy cerca. Pero no hay ascensor, ¡y es el quinto piso!",
-          "translation": "Ja, het is heel dichtbij. Maar er is geen lift, en het is de vijfde verdieping!"
+          "text": "Sí, está muy cerca. Pero no hay ascensor, ¡y es un quinto piso!",
+          "translation": "Ja, het is heel dichtbij. Maar er is geen lift, en het is op de vijfde verdieping!"
         }
       ],
       "glossary": [
@@ -801,7 +802,7 @@
         "text": "Op welk nummer wonen ze? Antwoord in cijfers."
       },
       "answers": ["12"],
-      "acceptAlso": ["nummer 12"],
+      "acceptAlso": ["nummer 12", "twaalf"],
       "grammarTags": ["numbers", "housing"],
       "placement": false
     },
@@ -843,7 +844,8 @@
       },
       "answers": ["¿Dónde está el baño?"],
       "grammarTags": ["estar", "questions"],
-      "placement": true
+      "placement": true,
+      "acceptAlso": ["¿Dónde está el cuarto de baño?"]
     },
     {
       "id": "nl-es.A1.wonen.w.002",
@@ -868,7 +870,8 @@
       },
       "answers": ["El gato está debajo de la cama."],
       "grammarTags": ["estar", "prepositions"],
-      "placement": false
+      "placement": false,
+      "acceptAlso": ["El gato está bajo la cama."]
     },
     {
       "id": "nl-es.A1.wonen.w.004",
@@ -905,7 +908,8 @@
       },
       "answers": ["La lámpara está al lado del sofá."],
       "grammarTags": ["estar", "prepositions"],
-      "placement": false
+      "placement": false,
+      "acceptAlso": ["La lámpara está junto al sofá."]
     },
     {
       "id": "nl-es.A1.wonen.w.007",
@@ -1107,7 +1111,12 @@
       "transcript": "¿Dónde está el baño?",
       "answers": ["¿Dónde está el baño?"],
       "grammarTags": ["estar", "questions"],
-      "placement": true
+      "placement": true,
+      "acceptAlso": [
+        "¿Dónde está el servicio?",
+        "¿Dónde están los servicios?",
+        "¿Dónde está el aseo?"
+      ]
     },
     {
       "id": "nl-es.A1.wonen.s.002",
@@ -1120,7 +1129,7 @@
       },
       "transcript": "Vivo en un piso.",
       "answers": ["Vivo en un piso."],
-      "acceptAlso": ["Yo vivo en un piso."],
+      "acceptAlso": ["Yo vivo en un piso.", "Vivo en un apartamento."],
       "grammarTags": ["housing"],
       "placement": false
     },
@@ -1194,7 +1203,7 @@
       },
       "transcript": "Mi dormitorio es pequeño.",
       "answers": ["Mi dormitorio es pequeño."],
-      "acceptAlso": ["Mi habitación es pequeña."],
+      "acceptAlso": ["Mi habitación es pequeña.", "Mi cuarto es pequeño."],
       "grammarTags": ["housing"],
       "placement": false
     },
@@ -1225,7 +1234,8 @@
       "transcript": "El piso tiene dos balcones.",
       "answers": ["El piso tiene dos balcones."],
       "grammarTags": ["housing"],
-      "placement": false
+      "placement": false,
+      "acceptAlso": ["El apartamento tiene dos balcones."]
     },
     {
       "id": "nl-es.A1.wonen.s.010",

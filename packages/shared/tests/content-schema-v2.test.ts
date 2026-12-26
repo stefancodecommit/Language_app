@@ -104,6 +104,17 @@ describe('chapter file (format 2)', () => {
     expect(check(b2, 'B2').issues).toEqual([]);
   });
 
+  it('rule 11: an AI-checked chapter needs a date and has no reviewer', () => {
+    const c = load('02-familie.json');
+    c.review = { status: 'ai-checked', aiDrafted: true, date: '2026-12-26' };
+    expect(check(c).issues).toEqual([]);
+    c.review = { status: 'ai-checked', aiDrafted: true, reviewer: 'AB' };
+    expect(messages(c)).toEqual([
+      `${FILE} › review.date: required when status is "ai-checked"`,
+      `${FILE} › review.reviewer: only for a review by a person (status "reviewed")`,
+    ]);
+  });
+
   it('rule 12: sources are listed and have an allowed licence', () => {
     const c = load('02-familie.json');
     c.exercises[0]!.sourceId = 'nope';

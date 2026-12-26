@@ -98,6 +98,12 @@ export function CourseOverview() {
                             <span className="hint">{t('overview.concept')}</span>
                           </>
                         )}
+                        {c.aiChecked && (
+                          <>
+                            {' · '}
+                            <span className="hint">{t('overview.aiChecked')}</span>
+                          </>
+                        )}
                         <br />
                         <ChapterStatusText chapter={c} />
                         {c.id === o.nextChapterId && (

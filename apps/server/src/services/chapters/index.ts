@@ -70,6 +70,7 @@ export function createChapterService(deps: {
         title: c.title,
         goal: c.goal,
         concept: c.concept,
+        aiChecked: c.aiChecked,
         lesson: {
           grammar: { title: grammar.title, blocks: grammar.blocks },
           vocabulary,
