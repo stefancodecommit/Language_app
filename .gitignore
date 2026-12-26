@@ -31,3 +31,6 @@ Thumbs.db
 
 # Packaged app output
 release/
+
+# Generated review documents (npm run content:review)
+/review/

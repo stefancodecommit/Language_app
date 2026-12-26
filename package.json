@@ -30,7 +30,8 @@
     "eval:perf": "tsx tools/eval/perf.ts",
     "package:linux": "npm run content:check-release && npm run build && npm run package --workspace @langapp/desktop",
     "content:check-release": "tsx tools/content/check-release.ts",
-    "content:new-chapter": "tsx tools/content/new-chapter.ts"
+    "content:new-chapter": "tsx tools/content/new-chapter.ts",
+    "content:review": "tsx tools/content/review-doc.ts"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

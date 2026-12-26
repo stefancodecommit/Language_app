@@ -46,6 +46,7 @@ npm run content:validate    # check the course files (content/)
 npm run content:audio       # generate missing audio with Piper TTS (voices: voices.json)
 npm run content:stats       # chapters, words and exercises per level, against targets.json
 npm run content:new-chapter -- A1 familie   # start the next chapter, with TODO placeholders
+npm run content:review      # review/nl-es-A1.html: all texts and audio of a level, for the reviewer
 npm run eval:explanations   # 50 real mistakes through the local AI → review sheet (SC-003, SC-004)
 npm run eval:speech         # labelled recordings through speech recognition (SC-008)
 npm run eval:perf           # startup, chapter, feedback, explanation and speech timings

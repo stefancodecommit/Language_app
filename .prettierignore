@@ -5,6 +5,7 @@ build/
 coverage/
 /bin/
 /models/
+/review/
 package-lock.json
 specs/
 .specify/
