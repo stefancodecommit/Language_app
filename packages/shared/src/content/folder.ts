@@ -4,7 +4,9 @@
  */
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Level } from '../enums.js';
+import { LEVELS, type Level } from '../enums.js';
+import { unknownWords, type UnknownWord } from './known-words.js';
+import { belowTargets, countSkills } from './targets.js';
 import {
   TargetsSchema,
   validateChapterFile,
@@ -41,7 +43,41 @@ export type ValidCourse = {
   targets: Targets;
   /** Basic words that are always known (002 research C3). */
   lexicon: string[];
+  /** Words of the included chapters that the learner has not met yet (002 rule 13). */
+  unknownWords: UnknownWord[];
 };
+
+type AudioRef = { label: string; field: string; path: string };
+
+/** Audio paths of a chapter file. Tolerant, so that a chapter with other errors is checked too. */
+function chapterAudio(data: unknown): AudioRef[] {
+  const c = data as {
+    lesson?: {
+      grammar?: { blocks?: unknown };
+      vocabulary?: unknown;
+      text?: { audio?: unknown };
+    };
+    exercises?: unknown;
+  } | null;
+  const refs: AudioRef[] = [];
+  const add = (label: unknown, field: string, path: unknown) => {
+    if (typeof path === 'string' && path) refs.push({ label: String(label), field, path });
+  };
+  const list = <T>(v: unknown) => (Array.isArray(v) ? (v as (T | null)[]) : []);
+  for (const v of list<{ id: string; audio: string; example?: { audio?: string } }>(
+    c?.lesson?.vocabulary,
+  )) {
+    add(v?.id, 'audio', v?.audio);
+    add(v?.id, 'example.audio', v?.example?.audio);
+  }
+  list<{ audio?: string }>(c?.lesson?.grammar?.blocks).forEach((b, i) =>
+    add(`lesson.grammar.blocks.${i}`, 'audio', b?.audio),
+  );
+  add('lesson.text', 'audio', c?.lesson?.text?.audio);
+  for (const e of list<{ id: string; prompt?: { audio?: string } }>(c?.exercises))
+    add(e?.id, 'prompt.audio', e?.prompt?.audio);
+  return refs;
+}
 
 export type FolderResult = {
   course?: ValidCourse;
@@ -88,6 +124,8 @@ export function validateCourseFolder(
   const warnings: ContentIssue[] = [];
   const exercises: CourseExercise[] = [];
   const chapters: ValidChapter[] = [];
+  /** All readable chapters, also those left out, so that their words count as known. */
+  const readable: ChapterData[] = [];
   const levels: Level[] = [];
   const chapterLevels: Level[] = [];
   const seen = new Map<string, string>();
@@ -147,32 +185,24 @@ export function validateCourseFolder(
         continue;
       }
       const r = validateChapterFile(raw.data, { file, manifest, level });
-      warnings.push(...r.warnings);
+      // Rules 6 and 9: every audio file exists.
+      const missingAudio = chapterAudio(raw.data)
+        .filter((a) => !isFile(join(base, a.path)))
+        .map((a) => ({ file, exerciseId: a.label, field: a.field, message: 'file not found' }));
       if (!r.chapter) {
-        chapterIssues.push(...r.issues);
+        warnings.push(...r.warnings);
+        chapterIssues.push(...r.issues, ...missingAudio);
         continue;
       }
       const c = r.chapter;
+      readable.push(c);
+      warnings.push(...r.warnings);
       if (c.review.status === 'concept' && !opts.includeConcept) continue;
       const own: ContentIssue[] = [];
       const other = numbers.get(c.number);
       if (other)
         own.push({ file, field: 'number', message: `${c.number} is also used by ${other}` });
-      // Rules 6 and 9: every audio file exists.
-      const audio = (label: string, field: string, path: string | undefined) => {
-        if (path && !isFile(join(base, path))) {
-          own.push({ file, exerciseId: label, field, message: 'file not found' });
-        }
-      };
-      for (const v of c.lesson.vocabulary) {
-        audio(v.id, 'audio', v.audio);
-        audio(v.id, 'example.audio', v.example.audio);
-      }
-      c.lesson.grammar.blocks.forEach((b, i) => {
-        if (b.type === 'example') audio(`lesson.grammar.blocks.${i}`, 'audio', b.audio);
-      });
-      audio('lesson.text', 'audio', c.lesson.text.audio);
-      for (const ex of c.exercises) audio(ex.id, 'prompt.audio', ex.prompt.audio);
+      own.push(...missingAudio);
       for (const id of [
         c.id,
         ...c.lesson.vocabulary.map((v) => v.id),
@@ -223,6 +253,29 @@ export function validateCourseFolder(
     : undefined;
   const lexicon = Array.isArray(lexiconRaw?.words) ? lexiconRaw.words.map(String) : [];
 
+  // Rule 13 (warnings): the targets of the level, and only known words.
+  const levelTargets = targets.success ? targets.data : {};
+  for (const c of chapters) {
+    const target = levelTargets[c.level];
+    const own = exercises.filter((e) => e.chapterId === c.id);
+    if (target)
+      for (const w of belowTargets(
+        { words: c.lesson.vocabulary.length, perSkill: countSkills(own) },
+        target,
+      ))
+        warnings.push({ file: c.file, ...w });
+  }
+  const files = new Map(chapters.map((c) => [c.id, c.file]));
+  readable.sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level) || a.number - b.number);
+  const unknown = unknownWords(readable, lexicon).filter((u) => files.has(u.chapterId));
+  for (const u of unknown)
+    warnings.push({
+      file: files.get(u.chapterId)!,
+      exerciseId: u.itemId,
+      field: 'text',
+      message: `unknown word "${u.word}"`,
+    });
+
   if (issues.length) return { issues, chapterIssues, warnings };
   return {
     course: {
@@ -231,8 +284,9 @@ export function validateCourseFolder(
       chapterLevels,
       chapters,
       exercises,
-      targets: targets.success ? targets.data : {},
+      targets: levelTargets,
       lexicon,
+      unknownWords: unknown,
     },
     issues,
     chapterIssues,

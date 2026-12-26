@@ -174,23 +174,23 @@ on its own. Writing the Spanish A1 content is its own phase (Phase 8), after the
 
 ### Tests for User Story 5 ⚠️ (write first, must fail)
 
-- [ ] T056 [P] [US5] Write unit tests in `packages/shared/tests/known-words.test.ts`: tokenising Spanish (punctuation, ¿¡, accents, apostrophes, numbers); a word is known through VocabularyItem.forms of this or an earlier chapter, `lexicon.json`, names, or the text's glossary; unknown words are warnings with chapter and item (C3)
-- [ ] T057 [P] [US5] Write tests in `tools/content/stats.test.ts` for targets per level from `targets.json` (data-model.md Course.targets): chapters, words per chapter, exercises per chapter, skill shares (C1–C2 speaking 10%), reviewed count, unknown-word warnings; exit 1 only for levels marked in release
-- [ ] T058 [P] [US5] Write tests in `tools/content/new-chapter.test.ts`: `content:new-chapter -- A1 familie` creates `A1/<nn>-familie.json` with the next number, a valid concept skeleton and placeholders the validator reports
-- [ ] T059 [P] [US5] Write tests in `tools/content/generate-audio.test.ts` (extend) for lesson audio jobs: words, word examples, grammar examples, texts; dialogue lines with a voice per speaker; existing files skipped
-- [ ] T060 [P] [US5] Write integration tests in `apps/server/tests/integration/sources.test.ts` for `GET /courses/:courseId/sources` (content sources with licences and chapters, plus software, voice and model licences) and component tests in `apps/web/tests/sources.test.tsx` for the "Bronnen" screen (no axe violations)
-- [ ] T061 [P] [US5] Write the end-to-end test `e2e/us5-content.spec.ts` covering US5 scenarios 1–4 and quickstart W8–W10 with a temporary content folder
+- [X] T056 [P] [US5] Write unit tests in `packages/shared/tests/known-words.test.ts`: tokenising Spanish (punctuation, ¿¡, accents, apostrophes, numbers); a word is known through VocabularyItem.forms of this or an earlier chapter, `lexicon.json`, names, or the text's glossary; unknown words are warnings with chapter and item (C3)
+- [X] T057 [P] [US5] Write tests in `tools/content/stats.test.ts` for targets per level from `targets.json` (data-model.md Course.targets): chapters, words per chapter, exercises per chapter, skill shares (C1–C2 speaking 10%), reviewed count, unknown-word warnings; exit 1 only for levels marked in release
+- [X] T058 [P] [US5] Write tests in `tools/content/new-chapter.test.ts`: `content:new-chapter -- A1 familie` creates `A1/<nn>-familie.json` with the next number, a valid concept skeleton and placeholders the validator reports
+- [X] T059 [P] [US5] Write tests in `tools/content/generate-audio.test.ts` (extend) for lesson audio jobs: words, word examples, grammar examples, texts; dialogue lines with a voice per speaker; existing files skipped
+- [X] T060 [P] [US5] Write integration tests in `apps/server/tests/integration/sources.test.ts` for `GET /courses/:courseId/sources` (content sources with licences and chapters, plus software, voice and model licences) and component tests in `apps/web/tests/sources.test.tsx` for the "Bronnen" screen (no axe violations)
+- [X] T061 [P] [US5] Write the end-to-end test `e2e/us5-content.spec.ts` covering US5 scenarios 1–4 and quickstart W8–W10 with a temporary content folder
 
 ### Implementation for User Story 5
 
-- [ ] T062 [US5] Implement the known-words check in `packages/shared/src/content/known-words.ts` and report its warnings from `packages/shared/src/content/folder.ts`
-- [ ] T063 [P] [US5] Rewrite `tools/content/stats.ts` for chapters and `targets.json` (C4), keeping format-1 levels in the report
-- [ ] T064 [P] [US5] Implement `tools/content/new-chapter.ts` (C12)
-- [ ] T065 [P] [US5] Extend `tools/content/generate-audio.ts` and `tools/content/tts_batch.py` for lesson audio and dialogue voices (C7); record the voices' licences in `content/nl-es/voices.json`
-- [ ] T066 [US5] Implement `GET /courses/:courseId/sources` in `apps/server/src/routes/sources.ts` (data-model.md Source.name, Source.author, Source.url, Source.licence) with software, voice and model licences from a bundled list in `apps/server/src/config/licences.json`
-- [ ] T067 [P] [US5] Implement the "Bronnen" screen in `apps/web/src/screens/Sources.tsx`, link it from the course overview and the settings screen; add US5 strings to `apps/web/src/i18n/nl.json`
-- [ ] T068 [US5] Show the "Concept" mark on concept chapters (data-model.md Chapter.concept) in `apps/web/src/screens/CourseOverview.tsx` and `apps/web/src/screens/Chapter.tsx`; make `npm run package:linux` fail when a chapter of a level marked in release in `targets.json` is not reviewed
-- [ ] T069 [US5] Run `npm test` and `e2e/us5-content.spec.ts` until they pass
+- [X] T062 [US5] Implement the known-words check in `packages/shared/src/content/known-words.ts` and report its warnings from `packages/shared/src/content/folder.ts`
+- [X] T063 [P] [US5] Rewrite `tools/content/stats.ts` for chapters and `targets.json` (C4), keeping format-1 levels in the report
+- [X] T064 [P] [US5] Implement `tools/content/new-chapter.ts` (C12)
+- [X] T065 [P] [US5] Extend `tools/content/generate-audio.ts` and `tools/content/tts_batch.py` for lesson audio and dialogue voices (C7); record the voices' licences in `content/nl-es/voices.json`
+- [X] T066 [US5] Implement `GET /courses/:courseId/sources` in `apps/server/src/routes/sources.ts` (data-model.md Source.name, Source.author, Source.url, Source.licence) with software, voice and model licences from a bundled list in `apps/server/src/config/licences.json`
+- [X] T067 [P] [US5] Implement the "Bronnen" screen in `apps/web/src/screens/Sources.tsx`, link it from the course overview and the settings screen; add US5 strings to `apps/web/src/i18n/nl.json`
+- [X] T068 [US5] Show the "Concept" mark on concept chapters (data-model.md Chapter.concept) in `apps/web/src/screens/CourseOverview.tsx` and `apps/web/src/screens/Chapter.tsx`; make `npm run package:linux` fail when a chapter of a level marked in release in `targets.json` is not reviewed
+- [X] T069 [US5] Run `npm test` and `e2e/us5-content.spec.ts` until they pass
 
 **Checkpoint**: All five stories work; content can be written and checked at scale
 

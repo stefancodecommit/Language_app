@@ -92,7 +92,12 @@ export function CourseOverview() {
                         <Link to={`/chapters/${c.id}`}>
                           {t('chapter.title', { number: c.number, title: c.title })}
                         </Link>
-                        {c.concept && <span className="hint"> · {t('overview.concept')}</span>}
+                        {c.concept && (
+                          <>
+                            {' · '}
+                            <span className="hint">{t('overview.concept')}</span>
+                          </>
+                        )}
                         <br />
                         <ChapterStatusText chapter={c} />
                         {c.id === o.nextChapterId && (
@@ -111,6 +116,9 @@ export function CourseOverview() {
               )}
             </section>
           ))}
+          <p>
+            <Link to={`/courses/${courseId}/sources`}>{t('sources.title')}</Link>
+          </p>
         </>
       )}
     </>

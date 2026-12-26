@@ -1,98 +1,171 @@
 /**
- * Content statistics (T121; research R9): exercises per level and skill for each course, checked
- * against a target. Usage: npm run content:stats [-- --per-level 200 --skill-share 0.2]
- * Exits 1 when a course misses the target.
+ * npm run content:stats [contentDir] — chapters, words and exercises per level and chapter against
+ * the targets in <course>/targets.json (002 FR-020, FR-021, research C4). Levels that still use a
+ * format-1 level file are listed too. Exits 1 only when a level marked `inRelease` is incomplete.
  */
-import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SKILLS, type Skill } from '@langapp/shared';
+import { SKILLS, belowTargets, countSkills, formatIssue, type Skill } from '@langapp/shared';
+import { validateCourseFolder } from '@langapp/shared/node';
+import { courseFolders } from './courses.js';
 
-const readJson = (path: string): unknown => JSON.parse(readFileSync(path, 'utf8'));
-
-type LevelStats = {
+export type ChapterStats = {
+  number: number;
+  title: string;
+  words: number;
+  exercises: number;
+  perSkill: Record<Skill, number>;
+  reviewed: boolean;
+  unknownWords: number;
+};
+export type LevelStats = {
   level: string;
+  chapters: ChapterStats[];
+  /** Target number of chapters, when the level has targets. */
+  chapterTarget: number | undefined;
+  words: number;
   total: number;
   perSkill: Record<Skill, number>;
-  placement: number;
+  reviewed: number;
+  unknownWords: number;
+  inRelease: boolean;
+  /** What is missing for the targets of this level. */
+  problems: string[];
 };
-export type CourseStats = { courseId: string; levels: LevelStats[]; total: number };
-export type Target = { perLevel: number; skillShare: number };
-
-/** research R9 (to be revised by the chapters feature). */
-export const R9_TARGET: Target = { perLevel: 200, skillShare: 0.2 };
+export type CourseStats = {
+  courseId: string;
+  levels: LevelStats[];
+  /** Errors that reject the whole course; there are no statistics then. */
+  errors: string[];
+};
 
 export function courseStats(contentDir: string, courseId: string): CourseStats {
-  const dir = join(contentDir, courseId);
-  const manifest = readJson(join(dir, 'manifest.json')) as { levels: string[] };
-  const levels = manifest.levels.map((level) => {
-    const file = readJson(join(dir, `${level}.json`)) as {
-      exercises: { skill: Skill; placement?: boolean }[];
-    };
-    const perSkill = Object.fromEntries(SKILLS.map((s) => [s, 0])) as Record<Skill, number>;
-    for (const e of file.exercises) perSkill[e.skill]++;
+  const r = validateCourseFolder(contentDir, courseId, { includeConcept: true });
+  if (!r.course) return { courseId, levels: [], errors: r.issues.map(formatIssue) };
+  const { course } = r;
+  const levels = course.manifest.levels.map((level): LevelStats => {
+    const target = course.targets[level];
+    const problems: string[] = [];
+    const chapters = course.chapters
+      .filter((c) => c.level === level)
+      .map((c): ChapterStats => {
+        const perSkill = countSkills(course.exercises.filter((e) => e.chapterId === c.id));
+        const words = c.lesson.vocabulary.length;
+        if (target)
+          for (const p of belowTargets({ words, perSkill }, target))
+            problems.push(`chapter ${c.number} ${c.title}: ${p.message}`);
+        return {
+          number: c.number,
+          title: c.title,
+          words,
+          exercises: SKILLS.reduce((n, s) => n + perSkill[s], 0),
+          perSkill,
+          reviewed: c.review.status === 'reviewed',
+          unknownWords: course.unknownWords.filter((u) => u.chapterId === c.id).length,
+        };
+      });
+    const reviewed = chapters.filter((c) => c.reviewed).length;
+    if (target && chapters.length < target.chapters)
+      problems.unshift(`${chapters.length} chapters, target ${target.chapters}`);
+    if (target && reviewed < chapters.length)
+      problems.push(`${reviewed} of ${chapters.length} chapters reviewed`);
+    const errors = r.chapterIssues.filter((i) => i.file.startsWith(`${courseId}/${level}/`)).length;
+    if (errors)
+      problems.push(`${errors} chapter error${errors === 1 ? '' : 's'} (npm run content:validate)`);
+
+    const perSkill = countSkills(course.exercises.filter((e) => e.level === level));
     return {
       level,
-      total: file.exercises.length,
+      chapters,
+      chapterTarget: target?.chapters,
+      words: chapters.reduce((n, c) => n + c.words, 0),
+      total: SKILLS.reduce((n, s) => n + perSkill[s], 0),
       perSkill,
-      placement: file.exercises.filter((e) => e.placement).length,
+      reviewed,
+      unknownWords: chapters.reduce((n, c) => n + c.unknownWords, 0),
+      inRelease: target?.inRelease ?? false,
+      problems,
     };
   });
-  return { courseId, levels, total: levels.reduce((n, l) => n + l.total, 0) };
-}
-
-export function meetsTarget(s: CourseStats, target: Target): { ok: boolean; problems: string[] } {
-  const problems: string[] = [];
-  for (const l of s.levels) {
-    if (l.total < target.perLevel) {
-      problems.push(`${s.courseId} ${l.level}: ${l.total} exercises, target ${target.perLevel}`);
-    }
-    for (const skill of SKILLS) {
-      const share = l.total ? l.perSkill[skill] / l.total : 0;
-      if (share < target.skillShare) {
-        problems.push(
-          `${s.courseId} ${l.level}: ${skill} ${Math.round(share * 100)}% of exercises, target ${Math.round(target.skillShare * 100)}%`,
-        );
-      }
-    }
-  }
-  return { ok: problems.length === 0, problems };
+  return { courseId, levels, errors: [] };
 }
 
 export function formatStats(s: CourseStats): string {
-  const row = (cells: (string | number)[]) =>
-    cells.map((c, i) => String(c).padEnd(i === 0 ? 8 : 11)).join('');
-  return [
-    `${s.courseId}`,
-    row(['Level', 'Total', ...SKILLS, 'Placement']),
-    ...s.levels.map((l) =>
-      row([l.level, l.total, ...SKILLS.map((k) => l.perSkill[k]), l.placement]),
-    ),
-    row(['Total', s.total]),
-  ].join('\n');
+  const table = (rows: (string | number)[][]) => {
+    const width = rows[0]!.map((_, i) => Math.max(...rows.map((r) => String(r[i]).length)) + 2);
+    return rows.map((r) =>
+      r
+        .map((c, i) => String(c).padEnd(width[i]!))
+        .join('')
+        .trimEnd(),
+    );
+  };
+  const skills = (n: Record<Skill, number>) => SKILLS.map((k) => n[k]);
+  const lines = [
+    s.courseId,
+    ...table([
+      ['Level', 'Chapters', 'Reviewed', 'Words', 'Exercises', ...SKILLS, 'Unknown words'],
+      ...s.levels.map((l) => [
+        l.level,
+        l.chapterTarget === undefined
+          ? l.chapters.length
+          : `${l.chapters.length}/${l.chapterTarget}`,
+        l.reviewed,
+        l.words,
+        l.total,
+        ...skills(l.perSkill),
+        l.unknownWords,
+      ]),
+    ]),
+  ];
+  for (const l of s.levels.filter((x) => x.chapters.length)) {
+    lines.push(
+      '',
+      ...table([
+        [`${l.level} chapter`, 'Review', 'Words', 'Exercises', ...SKILLS, 'Unknown words'],
+        ...l.chapters.map((c) => [
+          `${c.number} ${c.title}`,
+          c.reviewed ? 'reviewed' : 'concept',
+          c.words,
+          c.exercises,
+          ...skills(c.perSkill),
+          c.unknownWords,
+        ]),
+      ]),
+    );
+  }
+  return lines.join('\n');
+}
+
+export function runStats(contentDir: string, out: (s: string) => void = console.log): number {
+  const folders = courseFolders(contentDir);
+  if (!folders.length) {
+    out(`No courses found in ${contentDir} (a course is a folder with manifest.json).`);
+    return 1;
+  }
+  let ok = true;
+  for (const folder of folders) {
+    const s = courseStats(contentDir, folder);
+    if (s.errors.length) {
+      ok = false;
+      out(`${folder}: not counted, the course has errors`);
+      for (const e of s.errors) out(`  ${e}`);
+      continue;
+    }
+    out(formatStats(s));
+    out('');
+    for (const l of s.levels) {
+      for (const p of l.problems)
+        out(`  ${l.level}${l.inRelease ? '' : ' (not in release)'}: ${p}`);
+      if (l.inRelease && l.problems.length) ok = false;
+      if (l.inRelease && !l.problems.length) out(`  ${l.level}: complete`);
+    }
+    out('');
+  }
+  return ok ? 0 : 1;
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const args = process.argv.slice(2);
-  const num = (name: string, fallback: number) => {
-    const i = args.indexOf(name);
-    return i >= 0 ? Number(args[i + 1]) : fallback;
-  };
-  const target = {
-    perLevel: num('--per-level', R9_TARGET.perLevel),
-    skillShare: num('--skill-share', R9_TARGET.skillShare),
-  };
-  const contentDir = resolve(join(fileURLToPath(new URL('.', import.meta.url)), '../../content'));
-  let ok = true;
-  for (const courseId of readdirSync(contentDir).filter((d) =>
-    statSync(join(contentDir, d)).isDirectory(),
-  )) {
-    const s = courseStats(contentDir, courseId);
-    console.log(formatStats(s));
-    const r = meetsTarget(s, target);
-    for (const p of r.problems) console.log(`  below target: ${p}`);
-    ok &&= r.ok;
-    console.log('');
-  }
-  process.exit(ok ? 0 : 1);
+  const here = fileURLToPath(new URL('.', import.meta.url));
+  process.exit(runStats(resolve(process.argv[2] ?? join(here, '../../content'))));
 }

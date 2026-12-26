@@ -1,0 +1,127 @@
+[
+  {
+    "kind": "software",
+    "name": "Electron",
+    "licence": "MIT",
+    "url": "https://github.com/electron/electron"
+  },
+  {
+    "kind": "software",
+    "name": "MongoDB",
+    "author": "MongoDB, Inc.",
+    "licence": "SSPL-1.0",
+    "url": "https://github.com/mongodb/mongo"
+  },
+  {
+    "kind": "software",
+    "name": "MongoDB Node.js Driver",
+    "licence": "Apache-2.0",
+    "url": "https://github.com/mongodb/node-mongodb-native"
+  },
+  {
+    "kind": "software",
+    "name": "Mongoose",
+    "licence": "MIT",
+    "url": "https://github.com/Automattic/mongoose"
+  },
+  {
+    "kind": "software",
+    "name": "Express",
+    "licence": "MIT",
+    "url": "https://github.com/expressjs/express"
+  },
+  {
+    "kind": "software",
+    "name": "Multer",
+    "licence": "MIT",
+    "url": "https://github.com/expressjs/multer"
+  },
+  {
+    "kind": "software",
+    "name": "whisper.cpp",
+    "licence": "MIT",
+    "url": "https://github.com/ggml-org/whisper.cpp"
+  },
+  {
+    "kind": "software",
+    "name": "llama.cpp",
+    "licence": "MIT",
+    "url": "https://github.com/ggml-org/llama.cpp"
+  },
+  {
+    "kind": "software",
+    "name": "node-llama-cpp",
+    "licence": "MIT",
+    "url": "https://github.com/withcatai/node-llama-cpp"
+  },
+  {
+    "kind": "software",
+    "name": "React",
+    "licence": "MIT",
+    "url": "https://github.com/facebook/react"
+  },
+  {
+    "kind": "software",
+    "name": "React Router",
+    "licence": "MIT",
+    "url": "https://github.com/remix-run/react-router"
+  },
+  {
+    "kind": "software",
+    "name": "React Aria Components",
+    "author": "Adobe",
+    "licence": "Apache-2.0",
+    "url": "https://github.com/adobe/react-spectrum"
+  },
+  {
+    "kind": "software",
+    "name": "TanStack Query",
+    "licence": "MIT",
+    "url": "https://github.com/TanStack/query"
+  },
+  {
+    "kind": "software",
+    "name": "i18next",
+    "licence": "MIT",
+    "url": "https://github.com/i18next/i18next"
+  },
+  {
+    "kind": "software",
+    "name": "Zod",
+    "licence": "MIT",
+    "url": "https://github.com/colinhacks/zod"
+  },
+  {
+    "kind": "software",
+    "name": "ts-fsrs",
+    "licence": "MIT",
+    "url": "https://github.com/open-spaced-repetition/ts-fsrs"
+  },
+  {
+    "kind": "voice",
+    "name": "Piper-stem es_ES-davefx-medium",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/OHF-Voice/voice-datasets"
+  },
+  {
+    "kind": "voice",
+    "name": "Piper-stem es_ES-sharvard-medium (Sharvard Corpus)",
+    "author": "Aubanel, Garcia Lecumberri en Cooke",
+    "licence": "CC-BY-3.0",
+    "url": "https://datashare.ed.ac.uk/handle/10283/574"
+  },
+  {
+    "kind": "model",
+    "name": "Qwen3 4B Instruct 2507",
+    "author": "Qwen",
+    "licence": "Apache-2.0",
+    "url": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507"
+  },
+  {
+    "kind": "model",
+    "name": "Whisper",
+    "author": "OpenAI",
+    "licence": "MIT",
+    "url": "https://github.com/openai/whisper"
+  }
+]

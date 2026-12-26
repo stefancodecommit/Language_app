@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Taal App course content (formatVersion 1)",
-  "description": "See specs/001-multilingual-learning-core/contracts/content-format.md. Cross-field rules (ids, types per skill, audio and transcript) are enforced by `npm run content:validate`.",
+  "title": "Taal App course content (formatVersion 1 and 2)",
+  "description": "See specs/001-multilingual-learning-core/contracts/content-format.md and specs/002-course-chapters/contracts/content-format.md. Cross-field rules (ids, types per skill, audio and transcript) are enforced by `npm run content:validate`.",
   "$defs": {
     "manifest": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -137,6 +137,10 @@
         "placement": {
           "default": false,
           "type": "boolean"
+        },
+        "sourceId": {
+          "type": "string",
+          "minLength": 1
         }
       },
       "required": ["id", "skill", "type", "instruction", "prompt", "answers"]
@@ -146,7 +150,8 @@
       "type": "object",
       "properties": {
         "formatVersion": {
-          "type": "number"
+          "type": "number",
+          "const": 1
         },
         "courseId": {
           "type": "string",
@@ -164,6 +169,430 @@
         }
       },
       "required": ["formatVersion", "courseId", "level", "exercises"]
+    },
+    "chapterFile": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "formatVersion": {
+          "type": "number",
+          "const": 2
+        },
+        "id": {
+          "type": "string"
+        },
+        "courseId": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}-[a-z]{2,3}$"
+        },
+        "level": {
+          "type": "string",
+          "enum": ["A1", "A2", "B1", "B2", "C1", "C2"]
+        },
+        "number": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "goal": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cefr": {
+          "type": "string",
+          "minLength": 1
+        },
+        "curriculum": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "review": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": ["concept", "reviewed"]
+            },
+            "aiDrafted": {
+              "default": false,
+              "type": "boolean"
+            },
+            "reviewer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reviewerLevel": {
+              "type": "string",
+              "enum": ["A1", "A2", "B1", "B2", "C1", "C2"]
+            },
+            "date": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            }
+          },
+          "required": ["status"]
+        },
+        "sources": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "author": {
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "licence": {
+                "type": "string",
+                "enum": ["CC0-1.0", "CC-BY-2.0-FR", "CC-BY-4.0", "CC-BY-SA-4.0", "public-domain"]
+              }
+            },
+            "required": ["id", "name", "url", "licence"]
+          }
+        },
+        "lesson": {
+          "type": "object",
+          "properties": {
+            "grammar": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "blocks": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "p"
+                          },
+                          "text": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": ["type", "text"]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "list"
+                          },
+                          "items": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          }
+                        },
+                        "required": ["type", "items"]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "table"
+                          },
+                          "head": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "rows": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "required": ["type", "head", "rows"]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "example"
+                          },
+                          "target": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "translation": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "audio": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "sourceId": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": ["type", "target", "translation"]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "tip"
+                          },
+                          "text": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": ["type", "text"]
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": ["title", "blocks"]
+            },
+            "vocabulary": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "term": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "partOfSpeech": {
+                    "type": "string",
+                    "enum": ["noun", "verb", "adjective", "adverb", "phrase", "other"]
+                  },
+                  "gender": {
+                    "type": "string",
+                    "enum": ["m", "f", "mf"]
+                  },
+                  "meaning": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "example": {
+                    "type": "object",
+                    "properties": {
+                      "text": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "translation": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "audio": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": ["text", "translation", "audio"]
+                  },
+                  "audio": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "forms": {
+                    "default": [],
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "sourceId": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": ["id", "term", "partOfSpeech", "meaning", "example", "audio"]
+              }
+            },
+            "text": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": ["dialogue", "text"]
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "audio": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "lines": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "speaker": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "text": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "translation": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "sourceId": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": ["text", "translation"]
+                  }
+                },
+                "glossary": {
+                  "default": [],
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "word": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "meaning": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": ["word", "meaning"]
+                  }
+                },
+                "voices": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "additionalProperties": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "required": ["kind", "title", "audio", "lines"]
+            }
+          },
+          "required": ["grammar", "vocabulary", "text"]
+        },
+        "exercises": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/exercise"
+          }
+        }
+      },
+      "required": [
+        "formatVersion",
+        "id",
+        "courseId",
+        "level",
+        "number",
+        "title",
+        "goal",
+        "cefr",
+        "review",
+        "lesson",
+        "exercises"
+      ]
+    },
+    "targets": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "enum": ["A1", "A2", "B1", "B2", "C1", "C2"]
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "chapters": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "wordsPerChapter": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "exercisesPerChapter": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "minSkillShare": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minSpeakingShare": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "inRelease": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "required": ["chapters", "wordsPerChapter", "exercisesPerChapter", "minSkillShare"]
+      }
     }
   }
 }

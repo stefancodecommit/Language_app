@@ -218,6 +218,10 @@ test('every screen passes axe and works at 200% zoom; US1 and US2 by keyboard on
     await page.keyboard.press('Enter');
     await expect(page.getByRole('textbox', { name: /Typ VERWIJDER/ })).toBeFocused();
     await checkScreen(app, page, 'Instellingen (verwijderen bevestigen)');
+
+    await page.getByRole('link', { name: 'Bronnen en licenties' }).click();
+    await expect(page.getByRole('region', { name: 'Software' })).toBeVisible();
+    await checkScreen(app, page, 'Bronnen');
   } finally {
     await app.close();
   }

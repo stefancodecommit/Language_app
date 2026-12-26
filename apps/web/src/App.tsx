@@ -12,6 +12,7 @@ import { PlacementResult } from './screens/PlacementResult.js';
 import { Session } from './screens/Session.js';
 import { Summary } from './screens/Summary.js';
 import { Setup } from './screens/Setup.js';
+import { Sources } from './screens/Sources.js';
 
 export function AppRoutes() {
   return (
@@ -19,6 +20,7 @@ export function AppRoutes() {
       <Routes>
         <Route path="/" element={<CourseSelect />} />
         <Route path="/courses/:courseId" element={<CourseOverview />} />
+        <Route path="/courses/:courseId/sources" element={<Sources />} />
         <Route path="/chapters/:chapterId" element={<Chapter />} />
         <Route path="/session/:id" element={<Session />} />
         <Route path="/session/:id/summary" element={<Summary />} />

@@ -117,6 +117,8 @@
     "keepRecordings": "Opnames van mijn stem bewaren",
     "keepRecordingsHelp": "Standaard wordt je opname direct na het beoordelen gewist. Zet dit aan om opnames op deze computer te bewaren.",
     "data": "Mijn gegevens",
+    "about": "Over deze app",
+    "sources": "Bronnen en licenties",
     "dataHelp": "Al je gegevens staan alleen op deze computer.",
     "export": "Gegevens exporteren",
     "exported": "Je gegevens zijn opgeslagen.",
@@ -387,7 +389,7 @@
     "allDone": "Je hebt alle hoofdstukken afgerond of overgeslagen. Blijf herhalen met gemengd oefenen.",
     "finishedCount": "{{finished}} van {{total}} hoofdstukken afgerond",
     "notAvailable": "Nog niet beschikbaar",
-    "concept": "concept",
+    "concept": "Concept",
     "nextStep": "Volgende stap",
     "link": "Cursusoverzicht",
     "status": {
@@ -396,6 +398,20 @@
       "inProgressScore": "Bezig (beste score {{percent}}%)",
       "not-started": "Nog niet begonnen",
       "skipped": "Overgeslagen via de niveautest"
+    }
+  },
+  "sources": {
+    "title": "Bronnen",
+    "intro": "Hier staat welk materiaal van anderen deze app gebruikt, met de licentie. Links openen in je browser.",
+    "content": "Lesmateriaal {{course}}",
+    "none": "Deze cursus gebruikt geen materiaal van anderen: alle teksten zijn voor de app geschreven.",
+    "licence": "licentie",
+    "chapter": "{{level}}, hoofdstuk {{number}}: {{title}}",
+    "usedIn": "Gebruikt in {{chapters}}",
+    "kinds": {
+      "software": "Software",
+      "voice": "Stemmen",
+      "model": "AI-modellen"
     }
   }
 }

@@ -38,7 +38,7 @@ sessions, finishedAt }`.
 
 | Method & path | Purpose | Response |
 |---|---|---|
-| `GET /courses/:courseId/sources` | "Bronnen" screen (FR-024) | `{ content: [{ name, author?, url, licence, chapters: string[] }], software: [{ name, licence, url }] }` |
+| `GET /courses/:courseId/sources` | "Bronnen" screen (FR-024) | `{ content: [{ name, author?, url, licence, chapters: string[] }], software: [{ kind: software\|voice\|model, name, author?, licence, url }] }` |
 
 ## Audio
 

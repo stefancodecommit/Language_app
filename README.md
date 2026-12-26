@@ -36,12 +36,14 @@ npm run dev
 npm run test:e2e            # build, then drive the real app (Electron) with Playwright
 npm run lint && npm run typecheck
 npm run content:validate    # check the course files (content/)
-npm run content:audio       # generate missing model audio with Piper TTS
-npm run content:stats       # exercises per level and skill, against the target
+npm run content:audio       # generate missing audio with Piper TTS (voices: voices.json)
+npm run content:stats       # chapters, words and exercises per level, against targets.json
+npm run content:new-chapter -- A1 familie   # start the next chapter, with TODO placeholders
 npm run eval:explanations   # 50 real mistakes through the local AI → review sheet (SC-003, SC-004)
 npm run eval:speech         # labelled recordings through speech recognition (SC-008)
 npm run eval:perf           # startup, feedback, explanation and speech timings
 npm run package:linux       # AppImage and .deb in apps/desktop/release/
+                            # (fails until every chapter of a level in release is reviewed)
 ```
 
 Full setup, test commands and validation scenarios:

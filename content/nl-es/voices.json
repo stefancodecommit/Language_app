@@ -1,0 +1,18 @@
+{
+  "description": "Piper voices for `npm run content:audio` and their licences (002 research C6, C7). `dialogue` voices take turns by speaker, in order of appearance; a chapter can name them in lesson.text.voices.",
+  "default": "man",
+  "dialogue": ["vrouw", "man"],
+  "voices": {
+    "man": {
+      "piper": "es_ES-davefx-medium",
+      "licence": "CC0-1.0",
+      "url": "https://github.com/OHF-Voice/voice-datasets"
+    },
+    "vrouw": {
+      "piper": "es_ES-sharvard-medium",
+      "speaker": 1,
+      "licence": "CC-BY-3.0",
+      "url": "https://datashare.ed.ac.uk/handle/10283/574"
+    }
+  }
+}

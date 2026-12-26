@@ -3,36 +3,18 @@
  * are skipped and can still be studied (acceptance scenarios 1–3, quickstart W7). Until A1 is
  * complete the course is a copy of the real one with chapter 1 repeated as chapters 2–4.
  */
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { rmSync } from 'node:fs';
 import { test, expect, launchApp } from './fixtures/app.js';
-import { ITEMS, answer, skipSetup, takePlacement, type Item } from './helpers.js';
+import { copyChapter, copyContent } from './content.js';
+import { answer, skipSetup, takePlacement } from './helpers.js';
 
 function contentWithChapters() {
-  const content = mkdtempSync(join(tmpdir(), 'langapp-content-'));
-  const course = join(content, 'nl-es');
-  cpSync('content/nl-es', course, { recursive: true });
-  const original = readFileSync('content/nl-es/A1/01-kennismaken.json', 'utf8');
+  const content = copyContent();
   for (let n = 1; n <= 4; n++) {
-    const slug = n === 1 ? 'kennismaken' : `kopie-${n}`;
-    const chapter = JSON.parse(original.replaceAll('kennismaken', slug)) as {
-      number: number;
-      title: string;
-      exercises: (Item & { placement?: boolean })[];
-    };
-    chapter.number = n;
-    if (n > 1) chapter.title = `Kopie ${n}`;
-    for (const e of chapter.exercises) {
+    copyChapter(content, n, (c) => {
       // A failed synthetic recording can count as skipped, which says nothing about a chapter.
-      if (e.skill === 'speaking') e.placement = false;
-      ITEMS.set(e.id, e);
-    }
-    writeFileSync(join(course, 'A1', `0${n}-${slug}.json`), JSON.stringify(chapter));
-    if (n > 1)
-      cpSync(join(course, 'audio/A1/kennismaken'), join(course, 'audio/A1', slug), {
-        recursive: true,
-      });
+      for (const e of c.exercises) if (e.skill === 'speaking') e.placement = false;
+    });
   }
   return content;
 }

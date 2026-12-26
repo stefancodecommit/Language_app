@@ -309,6 +309,8 @@ export const LessonTextSchema = z.object({
     )
     .min(1),
   glossary: z.array(z.object({ word: nonEmpty, meaning: nonEmpty })).default([]),
+  /** Optional: speaker → voice in voices.json, for `content:audio` (default: voices in turn). */
+  voices: z.record(nonEmpty, nonEmpty).optional(),
 });
 export type LessonText = z.infer<typeof LessonTextSchema>;
 
@@ -357,6 +359,46 @@ export const LevelTargetsSchema = z.object({
 export const TargetsSchema = z.partialRecord(Level, LevelTargetsSchema);
 export type Targets = z.infer<typeof TargetsSchema>;
 
+/** A path in a chapter file as `<item id> › <field>`, where the item has an id of its own. */
+function chapterLabel(
+  data: unknown,
+  path: PropertyKey[],
+): Pick<ContentIssue, 'exerciseId' | 'field'> {
+  const field = path.length ? path.map(String).join('.') : '(root)';
+  const at = path[0] === 'lesson' && path[1] === 'vocabulary' ? 3 : 2;
+  const inList = at === 3 || path[0] === 'exercises' || path[0] === 'sources';
+  if (!inList || path.length <= at) return { field };
+  const item = path
+    .slice(0, at)
+    .reduce<unknown>((o, k) => (o as Record<PropertyKey, unknown> | undefined)?.[k], data);
+  const id = (item as { id?: unknown } | undefined)?.id;
+  if (typeof id !== 'string') return { field };
+  return {
+    exerciseId: id,
+    field: path[0] === 'sources' ? field : path.slice(at).map(String).join('.'),
+  };
+}
+
+/** Placeholders of `content:new-chapter` that the author has not filled in. */
+function placeholders(data: unknown, file: string): ContentIssue[] {
+  const out: ContentIssue[] = [];
+  const walk = (value: unknown, path: PropertyKey[]) => {
+    if (typeof value === 'string') {
+      // Upper case only: "todo" is an ordinary Spanish word.
+      if (/(?<!\p{L})TODO(?!\p{L})/u.test(value))
+        out.push({
+          file,
+          ...chapterLabel(data, path),
+          message: 'placeholder not filled in (TODO)',
+        });
+    } else if (value && typeof value === 'object') {
+      for (const [k, v] of Object.entries(value)) walk(v, [...path, k]);
+    }
+  };
+  walk(data, []);
+  return out;
+}
+
 const SKILL_BY_CODE = { r: 'reading', w: 'writing', l: 'listening', s: 'speaking' } as const;
 
 /** Validates one chapter file against rules 8–12; rule 6/9 audio and rule 8 numbers need the folder. */
@@ -366,9 +408,16 @@ export function validateChapterFile(
 ): { chapter?: ChapterData; issues: ContentIssue[]; warnings: ContentIssue[] } {
   const { file, manifest, level } = ctx;
   const head = ChapterFileSchema.safeParse(data);
-  if (!head.success) return { issues: zodIssues(head.error, file), warnings: [] };
+  if (!head.success) {
+    const issues = head.error.issues.map((i) => ({
+      file,
+      ...chapterLabel(data, i.path),
+      message: i.message,
+    }));
+    return { issues, warnings: [] };
+  }
   const c = head.data;
-  const issues: ContentIssue[] = [];
+  const issues: ContentIssue[] = placeholders(data, file);
   const warnings: ContentIssue[] = [];
 
   // Rule 8: course, level and ids.

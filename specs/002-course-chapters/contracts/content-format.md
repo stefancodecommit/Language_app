@@ -120,6 +120,15 @@ Exercise fields are those of version 1 (001 contract), with ids `<chapterId>.<r|
     error is not imported; the rest of the course is (a broken level-1 file still fails its course,
     as in 001).
 15. Concept chapters are imported only when `LANGAPP_INCLUDE_CONCEPT=1` (development builds).
+16. An upper-case `TODO` in any text is an error: a placeholder of `content:new-chapter` that was
+    not filled in.
+
+## Voices (`voices.json`, optional)
+
+Used by `content:audio`: `voices` (name → Piper voice, speaker number, licence and URL), `default`
+for everything except dialogues, and `dialogue`: the voices that speakers get in turn, in order of
+appearance. A chapter can choose instead with `lesson.text.voices`, e.g. `{ "Ana": "vrouw" }`.
+Each voice is also listed in `apps/server/src/config/licences.json` for the "Bronnen" screen.
 
 ## Compatibility
 

@@ -9,6 +9,7 @@ import { placementRouter } from './placement.js';
 import { explanationsRouter } from './explanations.js';
 import { progressRouter } from './progress.js';
 import { chaptersRouter } from './chapters.js';
+import { sourcesRouter } from './sources.js';
 import { createChapterService, type ChapterService } from '../services/chapters/index.js';
 import { dataRouter } from './data.js';
 import { createProgressService, type ProgressService } from '../services/progress/index.js';
@@ -34,6 +35,7 @@ export function apiRouters(deps: Partial<ApiDeps> = {}): Router[] {
   const sessions = deps.sessions ?? createSessionService({ recogniser: unavailableRecogniser });
   return [
     coursesRouter(),
+    sourcesRouter(),
     profileRouter(),
     systemRouter({ getModels }),
     sessionsRouter(sessions),

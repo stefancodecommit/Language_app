@@ -7,7 +7,9 @@ import { useEffect, useRef, useState } from 'react';
 import { Button, Input, Label, Switch, TextField } from 'react-aria-components';
 import { Link, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import { z } from 'zod';
 import {
+  CourseSummary,
   DELETE_CONFIRMATION,
   DataExport,
   LearnerProfileView,
@@ -41,6 +43,10 @@ export function Settings() {
     queryKey: ['profile'],
     queryFn: () => api.get('/profile', LearnerProfileView),
   });
+  const courses = useQuery({
+    queryKey: ['courses'],
+    queryFn: () => api.get('/courses', z.array(CourseSummary)),
+  });
   const patch = useMutation({
     mutationFn: (body: ProfilePatch) => api.patch('/profile', LearnerProfileView, body),
     onSuccess: (p) => queryClient.setQueryData(['profile'], p),
@@ -69,6 +75,7 @@ export function Settings() {
   }, [deleting]);
 
   const p = profile.data;
+  const sourcesOf = p?.activeCourseId ?? courses.data?.[0]?.id;
   return (
     <>
       <PageTitle>{t('settings.title')}</PageTitle>
@@ -175,6 +182,15 @@ export function Settings() {
               </form>
             )}
           </section>
+
+          {sourcesOf && (
+            <section aria-labelledby="about-title">
+              <h2 id="about-title">{t('settings.about')}</h2>
+              <p>
+                <Link to={`/courses/${sourcesOf}/sources`}>{t('settings.sources')}</Link>
+              </p>
+            </section>
+          )}
         </>
       )}
     </>
