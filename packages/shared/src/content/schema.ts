@@ -33,6 +33,11 @@ export const ManifestSchema = z.object({
   scriptDirection: z.enum(['ltr', 'rtl']).default('ltr'),
   speechLanguage: z.string().regex(/^[a-z]{2,3}$/, 'must be a language code like "es"'),
   contentVersion: nonEmpty,
+  /**
+   * The numbers in words: item n holds the ways to say n, e.g. item 1 ["uno", "una", "un"]. Speech
+   * recognition writes digits ("30"); they are read as these words before an answer is checked.
+   */
+  numberWords: z.array(z.array(nonEmpty).min(1)).default([]),
   levels: z
     .array(Level)
     .min(1, 'must list at least one level')

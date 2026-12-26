@@ -28,6 +28,7 @@ Common types:
 | `levels` | Level[] | levels that have content; drives FR-001 visibility |
 | `contentVersion` | string | from `manifest.json`; triggers re-import when it changes |
 | `speechLanguage` | string | code passed to the speech recogniser, e.g. `es` |
+| `numberWords` | string[][] | item n: the ways to say n; digits in recognised speech are read as these words (default empty) |
 
 ### Exercise
 

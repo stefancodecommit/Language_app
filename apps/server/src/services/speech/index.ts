@@ -3,7 +3,7 @@
  * the checker then compares that text with the accepted answers in speaking mode.
  */
 import { MAX_SPEECH_TRIES } from '@langapp/shared';
-import { checkAnswer, type CheckResult } from '../checker/index.js';
+import { checkAnswer, normalise, type CheckResult } from '../checker/index.js';
 
 export type Recognition = { text: string; confidence: number };
 
@@ -26,10 +26,33 @@ export type SpeechAssessment =
   | { kind: 'uncertain'; tries: number; triesLeft: number }
   | { kind: 'scored'; tries: number; text: string; confidence: number; check: CheckResult };
 
+/** More readings than this are not tried (a sentence with several numbers ending in 1). */
+const MAX_READINGS = 30;
+
+/**
+ * The ways to read the digits in recognised text as words: "Tengo 30 años" → "tengo treinta años".
+ * Empty when there is nothing to replace. A number without words in the course stays as it is.
+ */
+export function readNumbers(text: string, numberWords: readonly (readonly string[])[]): string[] {
+  let found = false;
+  let readings = [''];
+  for (const token of normalise(text).split(' ')) {
+    const spoken = /^\d+$/.test(token) ? numberWords[Number(token)] : undefined;
+    if (spoken) found = true;
+    readings = readings
+      .flatMap((r) => (spoken ?? [token]).map((w) => `${r} ${w}`.trim()))
+      .slice(0, MAX_READINGS);
+  }
+  return found ? readings : [];
+}
+
+const RANK = { correct: 0, almost: 1, incorrect: 2 };
+
 export function assessRecognition(
   rec: Recognition,
   exercise: { answers: string[]; acceptAlso?: string[] },
   previousTries: number,
+  numberWords: readonly (readonly string[])[] = [],
 ): SpeechAssessment {
   const tries = previousTries + 1;
   const text = rec.text.trim();
@@ -37,10 +60,12 @@ export function assessRecognition(
   if (uncertain && tries < MAX_SPEECH_TRIES) {
     return { kind: 'uncertain', tries, triesLeft: MAX_SPEECH_TRIES - tries };
   }
-  const check = checkAnswer(text, exercise.answers, {
-    acceptAlso: exercise.acceptAlso ?? [],
-    mode: 'speech',
-  });
+  // The best result counts; on a tie the reading in words, so the feedback points at real mistakes.
+  const check = [...readNumbers(text, numberWords), text]
+    .map((t) =>
+      checkAnswer(t, exercise.answers, { acceptAlso: exercise.acceptAlso ?? [], mode: 'speech' }),
+    )
+    .reduce((best, c) => (RANK[c.result] < RANK[best.result] ? c : best));
   // After the last uncertain try the answer counts as incorrect (spec edge case).
   const final: CheckResult = uncertain
     ? { ...check, result: 'incorrect', matched: undefined }

@@ -369,6 +369,7 @@ export function createPlacementService(deps: PlacementServiceDeps) {
         rec,
         { answers: [...e.answers], acceptAlso: [...(e.acceptAlso ?? [])] },
         previous,
+        course?.numberWords as string[][] | undefined,
       );
       if (outcome.kind === 'uncertain') {
         t.set('speechTries', [

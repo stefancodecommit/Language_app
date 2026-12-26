@@ -40,6 +40,10 @@ content/
 }
 ```
 
+Optional `numberWords`: a list in which item n holds the ways to say n, e.g.
+`[["cero"], ["uno", "una", "un"], ["dos"]]`. Speech recognition often writes numbers as digits
+("Tengo 30 años"); the app reads them as these words before it checks a spoken answer.
+
 ## Level file (`A1.json`)
 
 ```json

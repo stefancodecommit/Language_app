@@ -39,6 +39,18 @@
           "type": "string",
           "minLength": 1
         },
+        "numberWords": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
         "levels": {
           "minItems": 1,
           "type": "array",

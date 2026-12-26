@@ -1,9 +1,13 @@
 /** T054 — speech recognition with a mocked whisper-cli (research R5, FR-010). */
-import { existsSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { assessRecognition, UNCERTAIN_BELOW } from '../../src/services/speech/index.js';
+import {
+  assessRecognition,
+  readNumbers,
+  UNCERTAIN_BELOW,
+} from '../../src/services/speech/index.js';
 import { createWhisperRecogniser, parseWhisperJson } from '../../src/services/speech/whisper.js';
 import { createFakeRecogniser } from '../../src/services/speech/fake.js';
 
@@ -129,6 +133,48 @@ describe('assessRecognition', () => {
   it('scores the 3rd uncertain try as incorrect', () => {
     const r = assessRecognition({ text: '', confidence: 0 }, exercise, 2);
     expect(r).toMatchObject({ kind: 'scored', tries: 3, check: { result: 'incorrect' } });
+  });
+});
+
+describe('digits in recognised speech', () => {
+  const manifest = resolve(import.meta.dirname, '../../../../content/nl-es/manifest.json');
+  const { numberWords } = JSON.parse(readFileSync(manifest, 'utf8')) as { numberWords: string[][] };
+  const result = (text: string, answer: string) => {
+    const r = assessRecognition({ text, confidence: 0.9 }, { answers: [answer] }, 0, numberWords);
+    return r.kind === 'scored' && r.check.result;
+  };
+
+  it('has the Spanish numbers 0–100', () => {
+    expect(numberWords).toHaveLength(101);
+    expect([0, 16, 22, 30, 47, 100].map((n) => numberWords[n]![0])).toEqual([
+      'cero',
+      'dieciséis',
+      'veintidós',
+      'treinta',
+      'cuarenta y siete',
+      'cien',
+    ]);
+    expect(numberWords[31]).toEqual(['treinta y uno', 'treinta y una', 'treinta y un']);
+  });
+
+  // What whisper (small) wrote for the model audio of these exercises.
+  it.each([
+    ['Tengo 30 años.', 'Tengo treinta años.'],
+    ['33.', 'treinta y tres'],
+    ['Son las 6 menos cuarto.', 'Son las seis menos cuarto.'],
+    ['Me acuesto a las 11.', 'Me acuesto a las once.'],
+    ['La clase termina a la 1.', 'La clase termina a la una.'],
+  ])('%s is correct for "%s"', (text, answer) => expect(result(text, answer)).toBe('correct'));
+
+  it('another number is still incorrect', () => {
+    expect(result('Tengo 40 años.', 'Tengo treinta años.')).toBe('incorrect');
+    expect(result('Son las 100.', 'Son las seis.')).toBe('incorrect');
+  });
+
+  it('leaves text without known numbers alone', () => {
+    expect(readNumbers('Hola', numberWords)).toEqual([]);
+    expect(readNumbers('En 1987', numberWords)).toEqual([]);
+    expect(readNumbers('Tengo 30 años', [])).toEqual([]);
   });
 });
 

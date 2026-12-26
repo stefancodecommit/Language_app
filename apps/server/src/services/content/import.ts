@@ -146,6 +146,7 @@ async function storeCourse(
       levels,
       contentVersion: manifest.contentVersion,
       speechLanguage: manifest.speechLanguage,
+      numberWords: manifest.numberWords,
       formatVersion: chapterLevels.length ? 2 : 1,
       chapterLevels,
       targets,

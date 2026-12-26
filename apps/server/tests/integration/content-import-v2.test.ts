@@ -46,6 +46,15 @@ describe('content import, format 2', () => {
     expect((await Exercise.findOne({ level: 'B1' }).lean())!.chapterId).toBeNull();
   });
 
+  it('stores the number words of the manifest, for spoken numbers', async () => {
+    const path = join(dir, 'nl-es/manifest.json');
+    const manifest = JSON.parse(readFileSync(path, 'utf8'));
+    const numberWords = [['cero'], ['uno', 'una', 'un']];
+    writeFileSync(path, JSON.stringify({ ...manifest, numberWords }));
+    await importContent(dir, { includeConcept: true });
+    expect((await Course.findById('nl-es').lean())!.numberWords).toEqual(numberWords);
+  });
+
   it('leaves concept chapters out unless asked (default from LANGAPP_INCLUDE_CONCEPT)', async () => {
     await importContent(dir, { includeConcept: false });
     expect((await Chapter.find().lean()).map((c) => c._id)).toEqual(['nl-es.A1.familie']);

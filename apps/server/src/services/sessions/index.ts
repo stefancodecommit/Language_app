@@ -393,6 +393,7 @@ export function createSessionService(deps: SessionServiceDeps) {
         rec,
         { answers: [...e.answers], acceptAlso: [...(e.acceptAlso ?? [])] },
         previous,
+        course?.numberWords as string[][] | undefined,
       );
       if (outcome.kind === 'uncertain') {
         s.set('speechTries', [

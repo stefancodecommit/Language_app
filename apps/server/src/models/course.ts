@@ -16,6 +16,8 @@ const courseSchema = new Schema(
     levels: { type: [{ type: String, enum: LEVELS }], default: [] },
     contentVersion: { type: String, required: true },
     speechLanguage: langCode,
+    /** Item n: the ways to say n, for digits in recognised speech (data-model.md Course). */
+    numberWords: { type: Schema.Types.Mixed, default: [] },
     /** 2 when any level has chapters (002 data-model.md Course.formatVersion). */
     formatVersion: { type: Number, enum: [1, 2], default: 1 },
     /** Levels whose content is chapters (002 data-model.md Course.chapterLevels). */
