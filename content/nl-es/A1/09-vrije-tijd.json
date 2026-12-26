@@ -1,0 +1,1185 @@
+{
+  "formatVersion": 2,
+  "id": "nl-es.A1.vrije-tijd",
+  "courseId": "nl-es",
+  "level": "A1",
+  "number": 9,
+  "title": "Vrije tijd",
+  "goal": "Je kunt vertellen wat je graag doet, ernaar vragen en zeggen of je het met iemand eens bent.",
+  "cefr": "A1 Gesprekken: praten over hobby's en wat je leuk vindt",
+  "curriculum": [
+    "PCIC A1 Gramática 7.1.3 (pronombres átonos de OI: me, te, le)",
+    "PCIC A1 Gramática 9.4.1 (infinitivo)",
+    "PCIC A1 Funciones 3.1 (preguntar por gustos e intereses)",
+    "PCIC A1 Funciones 3.2 (expresar gustos e intereses)",
+    "PCIC A1 Nociones específicas 8.1 (tiempo libre y entretenimiento)",
+    "PCIC A1 Nociones específicas 8.3 (deportes)"
+  ],
+  "review": {
+    "status": "concept",
+    "aiDrafted": true
+  },
+  "sources": [],
+  "lesson": {
+    "grammar": {
+      "title": "Gustar met een werkwoord, también en tampoco",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Je kent {{gustar}} al met dingen: {{me gusta el cine}}. Vertel je wat je graag doet, dan komt er een heel werkwoord achter. Je gebruikt dan altijd {{gusta}}, nooit {{gustan}}."
+        },
+        {
+          "type": "example",
+          "target": "Me gusta nadar y leer.",
+          "translation": "Ik hou van zwemmen en lezen.",
+          "audio": "audio/A1/vrije-tijd/g01.ogg"
+        },
+        {
+          "type": "table",
+          "head": ["wie?", "nadruk", "vorm"],
+          "rows": [
+            ["ik", "{{a mí}}", "{{me gusta}}"],
+            ["jij", "{{a ti}}", "{{te gusta}}"],
+            ["hij, zij, u", "{{a él, a ella, a usted}}", "{{le gusta}}"],
+            ["wij", "{{a nosotros}}", "{{nos gusta}}"],
+            ["jullie", "{{a vosotros}}", "{{os gusta}}"],
+            ["zij, u (meervoud)", "{{a ellos, a ustedes}}", "{{les gusta}}"]
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Het deel met nadruk is niet verplicht. Je gebruikt het om verschil te laten zien: {{A mí me gusta, pero a él no}}."
+        },
+        {
+          "type": "p",
+          "text": "Zo reageer je op wat iemand zegt:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Je bent het eens met een zin zonder \"niet\": {{A mí también}} (ik ook)",
+            "Je bent het eens met een zin met \"niet\": {{A mí tampoco}} (ik ook niet)",
+            "Je bent het oneens: {{A mí no}} (ik niet) of {{A mí sí}} (ik wel)"
+          ]
+        },
+        {
+          "type": "example",
+          "target": "No me gusta correr. A mí tampoco.",
+          "translation": "Ik hou niet van hardlopen. Ik ook niet.",
+          "audio": "audio/A1/vrije-tijd/g02.ogg"
+        },
+        {
+          "type": "p",
+          "text": "Bij andere werkwoorden gebruik je {{yo}}: {{Juego al tenis. Yo también}}."
+        },
+        {
+          "type": "p",
+          "text": "Twee onregelmatige werkwoorden: {{hacer}} (doen, maken) en {{jugar}} (spelen)."
+        },
+        {
+          "type": "table",
+          "head": ["", "hacer", "jugar"],
+          "rows": [
+            ["ik", "{{hago}}", "{{juego}}"],
+            ["jij", "{{haces}}", "{{juegas}}"],
+            ["hij, zij, u", "{{hace}}", "{{juega}}"],
+            ["wij", "{{hacemos}}", "{{jugamos}}"],
+            ["jullie", "{{hacéis}}", "{{jugáis}}"],
+            ["zij, u (meervoud)", "{{hacen}}", "{{juegan}}"]
+          ]
+        },
+        {
+          "type": "example",
+          "target": "Los sábados juego al fútbol con mis amigos.",
+          "translation": "Op zaterdag voetbal ik met mijn vrienden.",
+          "audio": "audio/A1/vrije-tijd/g03.ogg"
+        }
+      ]
+    },
+    "vocabulary": [
+      {
+        "id": "nl-es.A1.vrije-tijd.v.001",
+        "term": "el tiempo libre",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de vrije tijd",
+        "forms": ["tiempo", "libre"],
+        "audio": "audio/A1/vrije-tijd/v001.ogg",
+        "example": {
+          "text": "¿Qué haces en tu tiempo libre?",
+          "translation": "Wat doe je in je vrije tijd?",
+          "audio": "audio/A1/vrije-tijd/v001-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.vrije-tijd.v.002",
+        "term": "hacer",
+        "partOfSpeech": "verb",
+        "meaning": "doen, maken",
+        "forms": ["hacer", "hago", "haces", "hace", "hacemos", "hacéis", "hacen"],
+        "audio": "audio/A1/vrije-tijd/v002.ogg",
+        "example": {
+          "text": "¿Qué haces hoy?",
+          "translation": "Wat doe je vandaag?",
+          "audio": "audio/A1/vrije-tijd/v002-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.vrije-tijd.v.003",
+        "term": "jugar",
+        "partOfSpeech": "verb",
+        "meaning": "spelen (spel, sport)",
+        "forms": ["jugar", "juego", "juegas", "juega", "jugamos", "jugáis", "juegan"],
+        "audio": "audio/A1/vrije-tijd/v003.ogg",
+        "example": {
+          "text": "Mis hijos juegan en el parque.",
+          "translation": "Mijn kinderen spelen in het park.",
+          "audio": "audio/A1/vrije-tijd/v003-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.vrije-tijd.v.004",
+        "term": "encantar",
+        "partOfSpeech": "verb",
+        "meaning": "geweldig vinden",
+        "forms": ["encantar", "encanta", "encantan"],
+        "audio": "audio/A1/vrije-tijd/v004.ogg",
+        "example": {
+          "text": "Me encanta la playa.",
+          "translation": "Ik ben dol op het strand.",
+          "audio": "audio/A1/vrije-tijd/v004-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.vrije-tijd.v.005",
+        "term": "nadar",
+        "partOfSpeech": "verb",
+        "meaning": "zwemmen",
+        "forms": ["nadar", "nado", "nadas", "nada", "nadamos", "nadáis", "nadan"],
+        "audio": "audio/A1/vrije-tijd/v005.ogg",
+        "example": {
+          "text": "Nado en la piscina los martes.",
+          "translation": "Op dinsdag zwem ik in het zwembad.",
+          "audio": "audio/A1/vrije-tijd/v005-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.vrije-tijd.v.006",
+        "term": "correr",
+        "partOfSpeech": "verb",
+        "meaning": "hardlopen, rennen",
+        "forms": ["correr", "corro", "corres", "corre", "corremos", "corréis", "corren"],
+        "audio": "audio/A1/vrije-tijd/v006.ogg",
+        "example": {
+          "text": "Mi hermana corre por el parque.",
+          "translation": "Mijn zus loopt hard door het park.",
+          "audio": "audio/A1/vrije-tijd/v006-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.vrije-tijd.v.007",
+        "term": "bailar",
+        "partOfSpeech": "verb",
+        "meaning": "dansen",
+        "forms": ["bailar", "bailo", "bailas", "baila", "bailamos", "bailáis", "bailan"],
+        "audio": "audio/A1/vrije-tijd/v007.ogg",
+        "example": {
+          "text": "Me gusta mucho bailar.",
+          "translation": "Ik hou erg van dansen.",
+          "audio": "audio/A1/vrije-tijd/v007-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.vrije-tijd.v.008",
+        "term": "cantar",
+        "partOfSpeech": "verb",
+        "meaning": "zingen",
+        "forms": ["cantar", "canto", "cantas", "canta", "cantamos", "cantáis", "cantan"],
+        "audio": "audio/A1/vrije-tijd/v008.ogg",
+        "example": {
+          "text": "Mi abuela canta muy bien.",
+          "translation": "Mijn oma zingt heel goed.",
+          "audio": "audio/A1/vrije-tijd/v008-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.vrije-tijd.v.009",
+        "term": "tocar",
+        "partOfSpeech": "verb",
+        "meaning": "bespelen (instrument)",
+        "forms": ["tocar", "toco", "tocas", "toca", "tocamos", "tocáis", "tocan"],
+        "audio": "audio/A1/vrije-tijd/v009.ogg",
+        "example": {
+          "text": "Carlos toca la guitarra.",
+          "translation": "Carlos speelt gitaar.",
+          "audio": "audio/A1/vrije-tijd/v009-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.vrije-tijd.v.010",
+        "term": "ver",
+        "partOfSpeech": "verb",
+        "meaning": "zien, kijken",
+        "forms": ["ver", "veo", "ves", "ve", "vemos", "veis", "ven"],
+        "audio": "audio/A1/vrije-tijd/v010.ogg",
+        "example": {
+          "text": "Vemos una película en casa.",
+          "translation": "We kijken thuis een film.",
+          "audio": "audio/A1/vrije-tijd/v010-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.vrije-tijd.v.011",
+        "term": "pasear",
+        "partOfSpeech": "verb",
+        "meaning": "wandelen",
+        "forms": ["pasear", "paseo", "paseas", "pasea", "paseamos", "paseáis", "pasean"],
+        "audio": "audio/A1/vrije-tijd/v011.ogg",
+        "example": {
+          "text": "Paseamos por la ciudad.",
+          "translation": "We wandelen door de stad.",
+          "audio": "audio/A1/vrije-tijd/v011-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.vrije-tijd.v.012",
+        "term": "el deporte",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de sport",
+        "forms": ["deporte", "deportes"],
+        "audio": "audio/A1/vrije-tijd/v012.ogg",
+        "example": {
+          "text": "Hago mucho deporte.",
+          "translation": "Ik sport veel.",
+          "audio": "audio/A1/vrije-tijd/v012-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.vrije-tijd.v.013",
+        "term": "el fútbol",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het voetbal",
+        "forms": ["fútbol"],
+        "audio": "audio/A1/vrije-tijd/v013.ogg",
+        "example": {
+          "text": "No me gusta el fútbol.",
+          "translation": "Ik hou niet van voetbal.",
+          "audio": "audio/A1/vrije-tijd/v013-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.vrije-tijd.v.014",
+        "term": "el tenis",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het tennis",
+        "forms": ["tenis"],
+        "audio": "audio/A1/vrije-tijd/v014.ogg",
+        "example": {
+          "text": "Jugamos al tenis los domingos.",
+          "translation": "Op zondag tennissen we.",
+          "audio": "audio/A1/vrije-tijd/v014-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.vrije-tijd.v.015",
+        "term": "el equipo",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het team",
+        "forms": ["equipo", "equipos"],
+        "audio": "audio/A1/vrije-tijd/v015.ogg",
+        "example": {
+          "text": "Mi equipo es muy bueno.",
+          "translation": "Mijn team is heel goed.",
+          "audio": "audio/A1/vrije-tijd/v015-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.vrije-tijd.v.016",
+        "term": "el partido",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de wedstrijd",
+        "forms": ["partido", "partidos"],
+        "audio": "audio/A1/vrije-tijd/v016.ogg",
+        "example": {
+          "text": "El partido es a las cuatro.",
+          "translation": "De wedstrijd is om vier uur.",
+          "audio": "audio/A1/vrije-tijd/v016-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.vrije-tijd.v.017",
+        "term": "la piscina",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "het zwembad",
+        "forms": ["piscina", "piscinas"],
+        "audio": "audio/A1/vrije-tijd/v017.ogg",
+        "example": {
+          "text": "La piscina está detrás del hotel.",
+          "translation": "Het zwembad is achter het hotel.",
+          "audio": "audio/A1/vrije-tijd/v017-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.vrije-tijd.v.018",
+        "term": "la bicicleta",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de fiets",
+        "forms": ["bicicleta", "bicicletas"],
+        "audio": "audio/A1/vrije-tijd/v018.ogg",
+        "example": {
+          "text": "Voy al trabajo en bicicleta.",
+          "translation": "Ik ga met de fiets naar mijn werk.",
+          "audio": "audio/A1/vrije-tijd/v018-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.vrije-tijd.v.019",
+        "term": "la montaña",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de berg, de bergen",
+        "forms": ["montaña", "montañas"],
+        "audio": "audio/A1/vrije-tijd/v019.ogg",
+        "example": {
+          "text": "Nos gusta la montaña.",
+          "translation": "Wij houden van de bergen.",
+          "audio": "audio/A1/vrije-tijd/v019-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.vrije-tijd.v.020",
+        "term": "la música",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de muziek",
+        "forms": ["música"],
+        "audio": "audio/A1/vrije-tijd/v020.ogg",
+        "example": {
+          "text": "Escucho música todos los días.",
+          "translation": "Ik luister elke dag naar muziek.",
+          "audio": "audio/A1/vrije-tijd/v020-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.vrije-tijd.v.021",
+        "term": "la guitarra",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de gitaar",
+        "forms": ["guitarra", "guitarras"],
+        "audio": "audio/A1/vrije-tijd/v021.ogg",
+        "example": {
+          "text": "Tengo una guitarra española.",
+          "translation": "Ik heb een Spaanse gitaar.",
+          "audio": "audio/A1/vrije-tijd/v021-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.vrije-tijd.v.022",
+        "term": "la canción",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "het lied",
+        "forms": ["canción", "canciones"],
+        "audio": "audio/A1/vrije-tijd/v022.ogg",
+        "example": {
+          "text": "Es una canción muy bonita.",
+          "translation": "Het is een heel mooi lied.",
+          "audio": "audio/A1/vrije-tijd/v022-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.vrije-tijd.v.023",
+        "term": "la película",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de film",
+        "forms": ["película", "películas"],
+        "audio": "audio/A1/vrije-tijd/v023.ogg",
+        "example": {
+          "text": "La película termina a las once.",
+          "translation": "De film eindigt om elf uur.",
+          "audio": "audio/A1/vrije-tijd/v023-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.vrije-tijd.v.024",
+        "term": "la serie",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de serie",
+        "forms": ["serie", "series"],
+        "audio": "audio/A1/vrije-tijd/v024.ogg",
+        "example": {
+          "text": "Esta serie es muy larga.",
+          "translation": "Deze serie is heel lang.",
+          "audio": "audio/A1/vrije-tijd/v024-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.vrije-tijd.v.025",
+        "term": "la foto",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de foto",
+        "forms": ["foto", "fotos"],
+        "audio": "audio/A1/vrije-tijd/v025.ogg",
+        "example": {
+          "text": "Me gusta hacer fotos.",
+          "translation": "Ik maak graag foto's.",
+          "audio": "audio/A1/vrije-tijd/v025-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.vrije-tijd.v.026",
+        "term": "el juego",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het spel",
+        "forms": ["juego", "juegos"],
+        "audio": "audio/A1/vrije-tijd/v026.ogg",
+        "example": {
+          "text": "Es un juego para niños.",
+          "translation": "Het is een spel voor kinderen.",
+          "audio": "audio/A1/vrije-tijd/v026-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.vrije-tijd.v.027",
+        "term": "divertido",
+        "partOfSpeech": "adjective",
+        "meaning": "leuk, grappig",
+        "forms": ["divertido", "divertida", "divertidos", "divertidas"],
+        "audio": "audio/A1/vrije-tijd/v027.ogg",
+        "example": {
+          "text": "Bailar es muy divertido.",
+          "translation": "Dansen is heel leuk.",
+          "audio": "audio/A1/vrije-tijd/v027-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.vrije-tijd.v.028",
+        "term": "aburrido",
+        "partOfSpeech": "adjective",
+        "meaning": "saai",
+        "forms": ["aburrido", "aburrida", "aburridos", "aburridas"],
+        "audio": "audio/A1/vrije-tijd/v028.ogg",
+        "example": {
+          "text": "El partido es aburrido.",
+          "translation": "De wedstrijd is saai.",
+          "audio": "audio/A1/vrije-tijd/v028-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.vrije-tijd.v.029",
+        "term": "interesante",
+        "partOfSpeech": "adjective",
+        "meaning": "interessant",
+        "forms": ["interesante", "interesantes"],
+        "audio": "audio/A1/vrije-tijd/v029.ogg",
+        "example": {
+          "text": "Es un museo interesante.",
+          "translation": "Het is een interessant museum.",
+          "audio": "audio/A1/vrije-tijd/v029-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.vrije-tijd.v.030",
+        "term": "favorito",
+        "partOfSpeech": "adjective",
+        "meaning": "favoriet",
+        "forms": ["favorito", "favorita", "favoritos", "favoritas"],
+        "audio": "audio/A1/vrije-tijd/v030.ogg",
+        "example": {
+          "text": "Mi deporte favorito es el tenis.",
+          "translation": "Mijn favoriete sport is tennis.",
+          "audio": "audio/A1/vrije-tijd/v030-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.vrije-tijd.v.031",
+        "term": "bueno",
+        "partOfSpeech": "adjective",
+        "meaning": "goed",
+        "forms": ["bueno", "buena", "buenos", "buenas", "buen"],
+        "audio": "audio/A1/vrije-tijd/v031.ogg",
+        "example": {
+          "text": "Es una película muy buena.",
+          "translation": "Het is een heel goede film.",
+          "audio": "audio/A1/vrije-tijd/v031-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.vrije-tijd.v.032",
+        "term": "juntos",
+        "partOfSpeech": "adjective",
+        "meaning": "samen",
+        "forms": ["juntos", "juntas"],
+        "audio": "audio/A1/vrije-tijd/v032.ogg",
+        "example": {
+          "text": "Los viernes cenamos juntos.",
+          "translation": "Op vrijdag eten we samen.",
+          "audio": "audio/A1/vrije-tijd/v032-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.vrije-tijd.v.033",
+        "term": "también",
+        "partOfSpeech": "adverb",
+        "meaning": "ook",
+        "forms": ["también"],
+        "audio": "audio/A1/vrije-tijd/v033.ogg",
+        "example": {
+          "text": "A mí también me gusta.",
+          "translation": "Ik vind het ook leuk.",
+          "audio": "audio/A1/vrije-tijd/v033-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.vrije-tijd.v.034",
+        "term": "tampoco",
+        "partOfSpeech": "adverb",
+        "meaning": "ook niet",
+        "forms": ["tampoco"],
+        "audio": "audio/A1/vrije-tijd/v034.ogg",
+        "example": {
+          "text": "A mí tampoco me gusta.",
+          "translation": "Ik vind het ook niet leuk.",
+          "audio": "audio/A1/vrije-tijd/v034-ex.ogg"
+        }
+      }
+    ],
+    "text": {
+      "kind": "dialogue",
+      "title": "¿Qué haces el fin de semana?",
+      "audio": "audio/A1/vrije-tijd/text.ogg",
+      "lines": [
+        {
+          "speaker": "Eva",
+          "text": "Hola, Diego. ¿Qué haces el fin de semana?",
+          "translation": "Hoi Diego. Wat doe je in het weekend?"
+        },
+        {
+          "speaker": "Diego",
+          "text": "Los sábados juego al fútbol. ¿Te gusta el fútbol?",
+          "translation": "Op zaterdag voetbal ik. Hou je van voetbal?"
+        },
+        {
+          "speaker": "Eva",
+          "text": "No, no me gusta. Es un poco aburrido.",
+          "translation": "Nee, ik hou er niet van. Het is een beetje saai."
+        },
+        {
+          "speaker": "Diego",
+          "text": "¿Aburrido? ¡A mí me encanta! ¿Y qué deporte te gusta?",
+          "translation": "Saai? Ik ben er dol op! En van welke sport hou jij?"
+        },
+        {
+          "speaker": "Eva",
+          "text": "Me gusta nadar. Voy a la piscina los domingos.",
+          "translation": "Ik hou van zwemmen. Op zondag ga ik naar het zwembad."
+        },
+        {
+          "speaker": "Diego",
+          "text": "A mí también me gusta nadar, pero no me gusta correr.",
+          "translation": "Ik hou ook van zwemmen, maar ik hou niet van hardlopen."
+        },
+        {
+          "speaker": "Eva",
+          "text": "A mí tampoco. ¿Y te gusta ver películas?",
+          "translation": "Ik ook niet. En kijk je graag films?"
+        },
+        {
+          "speaker": "Diego",
+          "text": "Sí, mucho. Hoy hay una película muy buena en el cine.",
+          "translation": "Ja, heel graag. Vandaag draait er een heel goede film in de bioscoop."
+        },
+        {
+          "speaker": "Eva",
+          "text": "¿A qué hora es?",
+          "translation": "Hoe laat is die?"
+        },
+        {
+          "speaker": "Diego",
+          "text": "A las ocho. ¿Vamos juntos?",
+          "translation": "Om acht uur. Gaan we samen?"
+        },
+        {
+          "speaker": "Eva",
+          "text": "¡Sí, qué divertido!",
+          "translation": "Ja, wat leuk!"
+        }
+      ],
+      "voices": {
+        "Eva": "vrouw",
+        "Diego": "man"
+      }
+    }
+  },
+  "exercises": [
+    {
+      "id": "nl-es.A1.vrije-tijd.r.001",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "A Marta le gusta bailar y cantar. A su marido le gusta leer. No les gusta el deporte.",
+        "text": "Wat doet de man van Marta graag?"
+      },
+      "choices": ["dansen", "sporten", "lezen"],
+      "answers": ["lezen"],
+      "grammarTags": ["gustar", "leisure"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.r.002",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "—No me gusta el tenis.\n—A mí tampoco.",
+        "text": "Wat klopt?"
+      },
+      "choices": [
+        "Ze houden allebei van tennis.",
+        "Ze houden allebei niet van tennis.",
+        "Alleen de tweede houdt van tennis."
+      ],
+      "answers": ["Ze houden allebei niet van tennis."],
+      "grammarTags": ["tambien-tampoco", "gustar"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.r.003",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "—Me encanta esta canción.\n—A mí no. Es aburrida.",
+        "text": "Wat vindt de tweede persoon van het lied?"
+      },
+      "choices": ["geweldig", "saai", "grappig"],
+      "answers": ["saai"],
+      "grammarTags": ["gustar"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.r.004",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Los martes juego al tenis, los jueves nado y los sábados voy a la montaña en bicicleta.",
+        "text": "Wat doet deze persoon op donderdag?"
+      },
+      "choices": ["zwemmen", "fietsen", "tennissen"],
+      "answers": ["zwemmen"],
+      "grammarTags": ["leisure", "days"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.r.005",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Mi hermano toca la guitarra y yo canto. Los viernes hacemos música juntos en casa.",
+        "text": "Wat doet de broer?"
+      },
+      "choices": ["gitaar spelen", "zingen", "dansen"],
+      "answers": ["gitaar spelen"],
+      "grammarTags": ["leisure"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.r.006",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "El partido es el domingo a las cinco. Nuestro equipo juega en Bilbao. Lo vemos en la televisión.",
+        "text": "Hoe volgen ze de wedstrijd?"
+      },
+      "choices": ["in Bilbao", "op televisie", "op de radio"],
+      "answers": ["op televisie"],
+      "grammarTags": ["leisure"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.r.007",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "—¿Qué haces en tu tiempo libre?\n—Paseo con mi perro y hago fotos.",
+        "text": "Wat doet deze persoon graag?"
+      },
+      "choices": ["hardlopen en foto's maken", "wandelen en foto's maken", "wandelen en zingen"],
+      "answers": ["wandelen en foto's maken"],
+      "grammarTags": ["leisure"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.r.008",
+      "skill": "reading",
+      "type": "text-answer",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "A Luis le gusta correr. A Ana le gusta nadar. A Pablo no le gusta el deporte.",
+        "text": "Wie houdt van zwemmen? Antwoord met één naam."
+      },
+      "answers": ["Ana"],
+      "grammarTags": ["gustar"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.r.009",
+      "skill": "reading",
+      "type": "text-answer",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "La película es a las nueve y media. Es muy larga: tres horas.",
+        "text": "Hoeveel uur duurt de film? Antwoord met een getal in cijfers."
+      },
+      "answers": ["3"],
+      "acceptAlso": ["3 uur"],
+      "grammarTags": ["leisure", "numbers"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.r.010",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Mis hijos ven muchas series, pero a mí me gustan los libros.",
+        "text": "Waar houdt deze persoon van?"
+      },
+      "choices": ["van series", "van boeken", "van films"],
+      "answers": ["van boeken"],
+      "grammarTags": ["gustar"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.w.001",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik hou van zwemmen."
+      },
+      "answers": ["Me gusta nadar."],
+      "acceptAlso": ["A mí me gusta nadar."],
+      "grammarTags": ["gustar", "leisure"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.w.002",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Wat doe je in het weekend?"
+      },
+      "answers": ["¿Qué haces el fin de semana?"],
+      "acceptAlso": ["¿Qué haces los fines de semana?", "¿Qué haces en el fin de semana?"],
+      "grammarTags": ["questions", "leisure"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.w.003",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Mijn zus speelt gitaar."
+      },
+      "answers": ["Mi hermana toca la guitarra."],
+      "grammarTags": ["leisure", "present"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.w.004",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Wij houden niet van voetbal."
+      },
+      "answers": ["No nos gusta el fútbol."],
+      "acceptAlso": ["A nosotros no nos gusta el fútbol.", "A nosotras no nos gusta el fútbol."],
+      "grammarTags": ["gustar"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.w.005",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik voetbal op zaterdag."
+      },
+      "answers": ["Juego al fútbol los sábados."],
+      "acceptAlso": [
+        "Los sábados juego al fútbol.",
+        "Juego al fútbol el sábado.",
+        "El sábado juego al fútbol."
+      ],
+      "grammarTags": ["leisure", "present"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.w.006",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Hou je van dansen?"
+      },
+      "answers": ["¿Te gusta bailar?"],
+      "acceptAlso": ["¿A ti te gusta bailar?"],
+      "grammarTags": ["gustar", "questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.w.007",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul también of tampoco in.",
+      "prompt": {
+        "text": "—No me gusta correr. —A mí ___."
+      },
+      "answers": ["tampoco"],
+      "grammarTags": ["tambien-tampoco"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.w.008",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul gusta of gustan in.",
+      "prompt": {
+        "text": "A mis padres les ___ pasear."
+      },
+      "answers": ["gusta"],
+      "grammarTags": ["gustar"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.w.009",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul de juiste vorm van jugar in.",
+      "prompt": {
+        "text": "Mis amigos ___ al tenis."
+      },
+      "answers": ["juegan"],
+      "grammarTags": ["present"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.w.010",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul me, te, le, nos, os of les in.",
+      "prompt": {
+        "text": "A Carmen ___ gusta cantar."
+      },
+      "answers": ["le"],
+      "grammarTags": ["gustar"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.l.001",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat doet de man graag?",
+      "prompt": {
+        "audio": "audio/A1/vrije-tijd/l001.ogg"
+      },
+      "transcript": "En mi tiempo libre me gusta hacer fotos.",
+      "choices": ["films kijken", "foto's maken", "gitaar spelen"],
+      "answers": ["foto's maken"],
+      "grammarTags": ["leisure"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.l.002",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat vindt de vrouw van de serie?",
+      "prompt": {
+        "audio": "audio/A1/vrije-tijd/l002.ogg"
+      },
+      "transcript": "Esta serie es muy interesante. Me encanta.",
+      "choices": ["te lang", "saai", "interessant"],
+      "answers": ["interessant"],
+      "grammarTags": ["gustar"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.l.003",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wanneer gaat de vrouw zwemmen?",
+      "prompt": {
+        "audio": "audio/A1/vrije-tijd/l003.ogg"
+      },
+      "transcript": "Voy a la piscina los lunes y los miércoles.",
+      "choices": ["maandag en vrijdag", "maandag en woensdag", "dinsdag en woensdag"],
+      "answers": ["maandag en woensdag"],
+      "grammarTags": ["days", "leisure"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.l.004",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat vindt de zus van muziek?",
+      "prompt": {
+        "audio": "audio/A1/vrije-tijd/l004.ogg"
+      },
+      "transcript": "Me gusta mucho la música. A mi hermana también.",
+      "choices": ["zij houdt er niet van", "dat wordt niet gezegd", "zij houdt er ook van"],
+      "answers": ["zij houdt er ook van"],
+      "grammarTags": ["tambien-tampoco"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.l.005",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Welke sport doet de zoon?",
+      "prompt": {
+        "audio": "audio/A1/vrije-tijd/l005.ogg"
+      },
+      "transcript": "Mi hijo juega al fútbol en un equipo muy bueno.",
+      "choices": ["tennis", "voetbal", "zwemmen"],
+      "answers": ["voetbal"],
+      "grammarTags": ["leisure"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.l.006",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Waar houdt de man niet van?",
+      "prompt": {
+        "audio": "audio/A1/vrije-tijd/l006.ogg"
+      },
+      "transcript": "Me gusta la montaña, pero no me gusta la playa.",
+      "choices": ["van het zwembad", "van het strand", "van de bergen"],
+      "answers": ["van het strand"],
+      "grammarTags": ["gustar"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.l.007",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/vrije-tijd/l007.ogg"
+      },
+      "transcript": "Me gusta leer y escuchar música.",
+      "answers": ["Me gusta leer y escuchar música."],
+      "grammarTags": ["gustar", "leisure"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.l.008",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/vrije-tijd/l008.ogg"
+      },
+      "transcript": "¿Qué haces en tu tiempo libre?",
+      "answers": ["¿Qué haces en tu tiempo libre?"],
+      "grammarTags": ["questions", "leisure"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.l.009",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/vrije-tijd/l009.ogg"
+      },
+      "transcript": "Mi deporte favorito es el tenis.",
+      "answers": ["Mi deporte favorito es el tenis."],
+      "grammarTags": ["leisure"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.l.010",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/vrije-tijd/l010.ogg"
+      },
+      "transcript": "A mí tampoco me gusta correr.",
+      "answers": ["A mí tampoco me gusta correr."],
+      "grammarTags": ["tambien-tampoco", "gustar"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.s.001",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik hou van lezen.",
+      "prompt": {
+        "text": "Ik hou van lezen.",
+        "audio": "audio/A1/vrije-tijd/s001.ogg"
+      },
+      "transcript": "Me gusta leer.",
+      "answers": ["Me gusta leer."],
+      "acceptAlso": ["A mí me gusta leer."],
+      "grammarTags": ["gustar"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.s.002",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik ook niet. (Reactie op: No me gusta el fútbol.)",
+      "prompt": {
+        "text": "Ik ook niet. (Reactie op: No me gusta el fútbol.)",
+        "audio": "audio/A1/vrije-tijd/s002.ogg"
+      },
+      "transcript": "A mí tampoco.",
+      "answers": ["A mí tampoco."],
+      "grammarTags": ["tambien-tampoco"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.s.003",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik ook. (Reactie op: Me gusta bailar.)",
+      "prompt": {
+        "text": "Ik ook. (Reactie op: Me gusta bailar.)",
+        "audio": "audio/A1/vrije-tijd/s003.ogg"
+      },
+      "transcript": "A mí también.",
+      "answers": ["A mí también."],
+      "grammarTags": ["tambien-tampoco"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.s.004",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Hou je van sport?",
+      "prompt": {
+        "text": "Hou je van sport?",
+        "audio": "audio/A1/vrije-tijd/s004.ogg"
+      },
+      "transcript": "¿Te gusta el deporte?",
+      "answers": ["¿Te gusta el deporte?"],
+      "acceptAlso": ["¿Te gustan los deportes?", "¿Te gusta hacer deporte?"],
+      "grammarTags": ["gustar", "questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.s.005",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: We kijken een film.",
+      "prompt": {
+        "text": "We kijken een film.",
+        "audio": "audio/A1/vrije-tijd/s005.ogg"
+      },
+      "transcript": "Vemos una película.",
+      "answers": ["Vemos una película."],
+      "acceptAlso": ["Nosotros vemos una película.", "Nosotras vemos una película."],
+      "grammarTags": ["leisure", "present"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.s.006",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik tennis op zondag.",
+      "prompt": {
+        "text": "Ik tennis op zondag.",
+        "audio": "audio/A1/vrije-tijd/s006.ogg"
+      },
+      "transcript": "Juego al tenis los domingos.",
+      "answers": ["Juego al tenis los domingos."],
+      "acceptAlso": [
+        "Los domingos juego al tenis.",
+        "Juego al tenis el domingo.",
+        "El domingo juego al tenis."
+      ],
+      "grammarTags": ["leisure"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.s.007",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: De film is heel saai.",
+      "prompt": {
+        "text": "De film is heel saai.",
+        "audio": "audio/A1/vrije-tijd/s007.ogg"
+      },
+      "transcript": "La película es muy aburrida.",
+      "answers": ["La película es muy aburrida."],
+      "grammarTags": ["gender-agreement"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.s.008",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Wat doe je vandaag?",
+      "prompt": {
+        "text": "Wat doe je vandaag?",
+        "audio": "audio/A1/vrije-tijd/s008.ogg"
+      },
+      "transcript": "¿Qué haces hoy?",
+      "answers": ["¿Qué haces hoy?"],
+      "grammarTags": ["questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.s.009",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Hij houdt van koken.",
+      "prompt": {
+        "text": "Hij houdt van koken.",
+        "audio": "audio/A1/vrije-tijd/s009.ogg"
+      },
+      "transcript": "Le gusta cocinar.",
+      "answers": ["Le gusta cocinar."],
+      "acceptAlso": ["A él le gusta cocinar."],
+      "grammarTags": ["gustar"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.vrije-tijd.s.010",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Mijn favoriete film is heel lang.",
+      "prompt": {
+        "text": "Mijn favoriete film is heel lang.",
+        "audio": "audio/A1/vrije-tijd/s010.ogg"
+      },
+      "transcript": "Mi película favorita es muy larga.",
+      "answers": ["Mi película favorita es muy larga."],
+      "grammarTags": ["gender-agreement"],
+      "placement": false
+    }
+  ]
+}

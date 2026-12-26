@@ -30,9 +30,12 @@ function loadExercises(contentDir: string): Map<string, Exercise> {
   for (const course of readdirSync(contentDir)) {
     const dir = join(contentDir, course);
     if (!existsSync(join(dir, 'manifest.json'))) continue;
-    for (const f of readdirSync(dir).filter((x) => /^[A-C][12]\.json$/.test(x))) {
-      const level = JSON.parse(readFileSync(join(dir, f), 'utf8')) as { exercises: Exercise[] };
-      for (const e of level.exercises) map.set(e.id, e);
+    // Level files (A2.json) and chapters (A1/01-kennismaken.json).
+    for (const f of readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter((x) =>
+      /^[A-C][12](\.json|[\\/][^\\/]+\.json)$/.test(x),
+    )) {
+      const file = JSON.parse(readFileSync(join(dir, f), 'utf8')) as { exercises: Exercise[] };
+      for (const e of file.exercises) map.set(e.id, e);
     }
   }
   return map;

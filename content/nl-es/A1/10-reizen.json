@@ -1,0 +1,1209 @@
+{
+  "formatVersion": 2,
+  "id": "nl-es.A1.reizen",
+  "courseId": "nl-es",
+  "level": "A1",
+  "number": 10,
+  "title": "Reizen",
+  "goal": "Je kunt een kaartje kopen, over het weer praten en vertellen wat je van plan bent.",
+  "cefr": "A1 Gesprekken: reizen, kaartjes kopen en eenvoudige plannen bespreken",
+  "curriculum": [
+    "PCIC A1 Gramática 12.1 (el sintagma verbal: ir a + infinitivo)",
+    "PCIC A1 Funciones 3.9 (preguntar por planes e intenciones)",
+    "PCIC A1 Funciones 3.10 (expresar planes e intenciones)",
+    "PCIC A1 Nociones generales 4.2.3 (futuro)",
+    "PCIC A1 Nociones específicas 14.1 (viajes)",
+    "PCIC A1 Nociones específicas 14.3 (sistema de transporte)",
+    "PCIC A1 Nociones específicas 20.4 (clima y tiempo atmosférico)"
+  ],
+  "review": {
+    "status": "concept",
+    "aiDrafted": true
+  },
+  "sources": [],
+  "lesson": {
+    "grammar": {
+      "title": "Plannen en het weer: ir a en hace",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Wat je van plan bent, zeg je met een vorm van {{ir}}, dan {{a}} en dan een heel werkwoord. Het is te vergelijken met \"ik ga reizen\", maar de {{a}} mag je niet vergeten."
+        },
+        {
+          "type": "table",
+          "head": ["", "ir", "a", "heel werkwoord"],
+          "rows": [
+            ["ik", "{{voy}}", "{{a}}", "{{viajar}}"],
+            ["jij", "{{vas}}", "{{a}}", "{{comer}}"],
+            ["hij, zij, u", "{{va}}", "{{a}}", "{{salir}}"],
+            ["wij", "{{vamos}}", "{{a}}", "{{visitar}}"],
+            ["jullie", "{{vais}}", "{{a}}", "{{dormir}}"],
+            ["zij, u (meervoud)", "{{van}}", "{{a}}", "{{comprar}}"]
+          ]
+        },
+        {
+          "type": "example",
+          "target": "Mañana voy a visitar a mis abuelos.",
+          "translation": "Morgen ga ik mijn opa en oma bezoeken.",
+          "audio": "audio/A1/reizen/g01.ogg"
+        },
+        {
+          "type": "example",
+          "target": "¿Qué vas a hacer en verano?",
+          "translation": "Wat ga je in de zomer doen?",
+          "audio": "audio/A1/reizen/g02.ogg"
+        },
+        {
+          "type": "tip",
+          "text": "Een wederkerend woordje mag voor {{ir}} staan of aan het hele werkwoord vast: {{me voy a duchar}} of {{voy a ducharme}}."
+        },
+        {
+          "type": "p",
+          "text": "Over het weer praat je vaak met {{hace}}:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "{{hace sol}}: de zon schijnt",
+            "{{hace calor}}: het is warm",
+            "{{hace frío}}: het is koud",
+            "{{hace viento}}: het waait",
+            "{{hace buen tiempo}}, {{hace mal tiempo}}: het is mooi weer, het is slecht weer"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bij regen en sneeuw gebruik je een werkwoord: {{llueve}} (het regent) en {{nieva}} (het sneeuwt)."
+        },
+        {
+          "type": "example",
+          "target": "En invierno hace frío y a veces nieva.",
+          "translation": "In de winter is het koud en soms sneeuwt het.",
+          "audio": "audio/A1/reizen/g03.ogg"
+        },
+        {
+          "type": "p",
+          "text": "Met welk vervoer je gaat, zeg je met {{en}}: {{en tren}}, {{en avión}}, {{en coche}}. Alleen {{a pie}} is anders."
+        }
+      ]
+    },
+    "vocabulary": [
+      {
+        "id": "nl-es.A1.reizen.v.001",
+        "term": "el viaje",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de reis",
+        "forms": ["viaje", "viajes"],
+        "audio": "audio/A1/reizen/v001.ogg",
+        "example": {
+          "text": "Es un viaje muy largo.",
+          "translation": "Het is een heel lange reis.",
+          "audio": "audio/A1/reizen/v001-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.reizen.v.002",
+        "term": "viajar",
+        "partOfSpeech": "verb",
+        "meaning": "reizen",
+        "forms": ["viajar", "viajo", "viajas", "viaja", "viajamos", "viajáis", "viajan"],
+        "audio": "audio/A1/reizen/v002.ogg",
+        "example": {
+          "text": "Me gusta viajar en tren.",
+          "translation": "Ik reis graag met de trein.",
+          "audio": "audio/A1/reizen/v002-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.reizen.v.003",
+        "term": "las vacaciones",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de vakantie",
+        "forms": ["vacaciones"],
+        "audio": "audio/A1/reizen/v003.ogg",
+        "example": {
+          "text": "Las vacaciones son en verano.",
+          "translation": "De vakantie is in de zomer.",
+          "audio": "audio/A1/reizen/v003-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.reizen.v.004",
+        "term": "el tren",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de trein",
+        "forms": ["tren", "trenes"],
+        "audio": "audio/A1/reizen/v004.ogg",
+        "example": {
+          "text": "El tren llega a las nueve y diez.",
+          "translation": "De trein komt om tien over negen aan.",
+          "audio": "audio/A1/reizen/v004-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.reizen.v.005",
+        "term": "el avión",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het vliegtuig",
+        "forms": ["avión", "aviones"],
+        "audio": "audio/A1/reizen/v005.ogg",
+        "example": {
+          "text": "Vamos a Málaga en avión.",
+          "translation": "We gaan met het vliegtuig naar Málaga.",
+          "audio": "audio/A1/reizen/v005-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.reizen.v.006",
+        "term": "el coche",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de auto",
+        "forms": ["coche", "coches"],
+        "audio": "audio/A1/reizen/v006.ogg",
+        "example": {
+          "text": "Mi coche es rojo.",
+          "translation": "Mijn auto is rood.",
+          "audio": "audio/A1/reizen/v006-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.reizen.v.007",
+        "term": "el barco",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de boot",
+        "forms": ["barco", "barcos"],
+        "audio": "audio/A1/reizen/v007.ogg",
+        "example": {
+          "text": "Hay un barco para la isla.",
+          "translation": "Er is een boot naar het eiland.",
+          "audio": "audio/A1/reizen/v007-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.reizen.v.008",
+        "term": "la isla",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "het eiland",
+        "forms": ["isla", "islas"],
+        "audio": "audio/A1/reizen/v008.ogg",
+        "example": {
+          "text": "Mallorca es una isla.",
+          "translation": "Mallorca is een eiland.",
+          "audio": "audio/A1/reizen/v008-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.reizen.v.009",
+        "term": "el billete",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het kaartje, het ticket",
+        "forms": ["billete", "billetes"],
+        "audio": "audio/A1/reizen/v009.ogg",
+        "example": {
+          "text": "Quiero dos billetes para Madrid.",
+          "translation": "Ik wil twee kaartjes naar Madrid.",
+          "audio": "audio/A1/reizen/v009-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.reizen.v.010",
+        "term": "de ida y vuelta",
+        "partOfSpeech": "phrase",
+        "meaning": "retour",
+        "forms": ["ida", "vuelta"],
+        "audio": "audio/A1/reizen/v010.ogg",
+        "example": {
+          "text": "Un billete de ida y vuelta, por favor.",
+          "translation": "Een retourtje, alstublieft.",
+          "audio": "audio/A1/reizen/v010-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.reizen.v.011",
+        "term": "la maleta",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de koffer",
+        "forms": ["maleta", "maletas"],
+        "audio": "audio/A1/reizen/v011.ogg",
+        "example": {
+          "text": "Mi maleta es muy grande.",
+          "translation": "Mijn koffer is heel groot.",
+          "audio": "audio/A1/reizen/v011-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.reizen.v.012",
+        "term": "el pasaporte",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het paspoort",
+        "forms": ["pasaporte", "pasaportes"],
+        "audio": "audio/A1/reizen/v012.ogg",
+        "example": {
+          "text": "¿Tienes tu pasaporte?",
+          "translation": "Heb je je paspoort?",
+          "audio": "audio/A1/reizen/v012-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.reizen.v.013",
+        "term": "el andén",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het perron",
+        "forms": ["andén", "andenes"],
+        "audio": "audio/A1/reizen/v013.ogg",
+        "example": {
+          "text": "El tren sale del andén dos.",
+          "translation": "De trein vertrekt van perron twee.",
+          "audio": "audio/A1/reizen/v013-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.reizen.v.014",
+        "term": "la salida",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "het vertrek, de uitgang",
+        "forms": ["salida", "salidas"],
+        "audio": "audio/A1/reizen/v014.ogg",
+        "example": {
+          "text": "La salida está a la derecha.",
+          "translation": "De uitgang is rechts.",
+          "audio": "audio/A1/reizen/v014-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.reizen.v.015",
+        "term": "la llegada",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de aankomst",
+        "forms": ["llegada", "llegadas"],
+        "audio": "audio/A1/reizen/v015.ogg",
+        "example": {
+          "text": "La llegada es a las seis.",
+          "translation": "De aankomst is om zes uur.",
+          "audio": "audio/A1/reizen/v015-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.reizen.v.016",
+        "term": "salir",
+        "partOfSpeech": "verb",
+        "meaning": "vertrekken, uitgaan",
+        "forms": ["salir", "salgo", "sales", "sale", "salimos", "salís", "salen"],
+        "audio": "audio/A1/reizen/v016.ogg",
+        "example": {
+          "text": "El autobús sale a las ocho.",
+          "translation": "De bus vertrekt om acht uur.",
+          "audio": "audio/A1/reizen/v016-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.reizen.v.017",
+        "term": "visitar",
+        "partOfSpeech": "verb",
+        "meaning": "bezoeken",
+        "forms": ["visitar", "visito", "visitas", "visita", "visitamos", "visitáis", "visitan"],
+        "audio": "audio/A1/reizen/v017.ogg",
+        "example": {
+          "text": "Vamos a visitar el museo.",
+          "translation": "We gaan het museum bezoeken.",
+          "audio": "audio/A1/reizen/v017-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.reizen.v.018",
+        "term": "reservar",
+        "partOfSpeech": "verb",
+        "meaning": "reserveren",
+        "forms": [
+          "reservar",
+          "reservo",
+          "reservas",
+          "reserva",
+          "reservamos",
+          "reserváis",
+          "reservan"
+        ],
+        "audio": "audio/A1/reizen/v018.ogg",
+        "example": {
+          "text": "Voy a reservar un hotel.",
+          "translation": "Ik ga een hotel reserveren.",
+          "audio": "audio/A1/reizen/v018-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.reizen.v.019",
+        "term": "dormir",
+        "partOfSpeech": "verb",
+        "meaning": "slapen",
+        "forms": ["dormir", "duermo", "duermes", "duerme", "dormimos", "dormís", "duermen"],
+        "audio": "audio/A1/reizen/v019.ogg",
+        "example": {
+          "text": "Los niños duermen en el coche.",
+          "translation": "De kinderen slapen in de auto.",
+          "audio": "audio/A1/reizen/v019-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.reizen.v.020",
+        "term": "el tiempo",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het weer",
+        "forms": ["tiempo"],
+        "audio": "audio/A1/reizen/v020.ogg",
+        "example": {
+          "text": "¿Qué tiempo hace?",
+          "translation": "Wat voor weer is het?",
+          "audio": "audio/A1/reizen/v020-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.reizen.v.021",
+        "term": "el sol",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de zon",
+        "forms": ["sol"],
+        "audio": "audio/A1/reizen/v021.ogg",
+        "example": {
+          "text": "Hoy hace sol.",
+          "translation": "Vandaag schijnt de zon.",
+          "audio": "audio/A1/reizen/v021-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.reizen.v.022",
+        "term": "el calor",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de warmte",
+        "forms": ["calor"],
+        "audio": "audio/A1/reizen/v022.ogg",
+        "example": {
+          "text": "En agosto hace mucho calor.",
+          "translation": "In augustus is het heel warm.",
+          "audio": "audio/A1/reizen/v022-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.reizen.v.023",
+        "term": "agosto",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "augustus",
+        "forms": ["agosto"],
+        "audio": "audio/A1/reizen/v023.ogg",
+        "example": {
+          "text": "Las vacaciones son en agosto.",
+          "translation": "De vakantie is in augustus.",
+          "audio": "audio/A1/reizen/v023-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.reizen.v.024",
+        "term": "el viento",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de wind",
+        "forms": ["viento", "vientos"],
+        "audio": "audio/A1/reizen/v024.ogg",
+        "example": {
+          "text": "Hoy hace mucho viento.",
+          "translation": "Vandaag waait het hard.",
+          "audio": "audio/A1/reizen/v024-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.reizen.v.025",
+        "term": "llover",
+        "partOfSpeech": "verb",
+        "meaning": "regenen",
+        "forms": ["llover", "llueve"],
+        "audio": "audio/A1/reizen/v025.ogg",
+        "example": {
+          "text": "En Bilbao llueve mucho.",
+          "translation": "In Bilbao regent het veel.",
+          "audio": "audio/A1/reizen/v025-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.reizen.v.026",
+        "term": "nevar",
+        "partOfSpeech": "verb",
+        "meaning": "sneeuwen",
+        "forms": ["nevar", "nieva"],
+        "audio": "audio/A1/reizen/v026.ogg",
+        "example": {
+          "text": "En la montaña nieva en invierno.",
+          "translation": "In de bergen sneeuwt het in de winter.",
+          "audio": "audio/A1/reizen/v026-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.reizen.v.027",
+        "term": "la primavera",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de lente",
+        "forms": ["primavera", "primaveras"],
+        "audio": "audio/A1/reizen/v027.ogg",
+        "example": {
+          "text": "La primavera es muy bonita aquí.",
+          "translation": "De lente is hier heel mooi.",
+          "audio": "audio/A1/reizen/v027-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.reizen.v.028",
+        "term": "el verano",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de zomer",
+        "forms": ["verano", "veranos"],
+        "audio": "audio/A1/reizen/v028.ogg",
+        "example": {
+          "text": "En verano vamos a la playa.",
+          "translation": "In de zomer gaan we naar het strand.",
+          "audio": "audio/A1/reizen/v028-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.reizen.v.029",
+        "term": "el otoño",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de herfst",
+        "forms": ["otoño", "otoños"],
+        "audio": "audio/A1/reizen/v029.ogg",
+        "example": {
+          "text": "En otoño llueve mucho.",
+          "translation": "In de herfst regent het veel.",
+          "audio": "audio/A1/reizen/v029-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.reizen.v.030",
+        "term": "el invierno",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de winter",
+        "forms": ["invierno", "inviernos"],
+        "audio": "audio/A1/reizen/v030.ogg",
+        "example": {
+          "text": "No me gusta el invierno.",
+          "translation": "Ik hou niet van de winter.",
+          "audio": "audio/A1/reizen/v030-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.reizen.v.031",
+        "term": "el mar",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de zee",
+        "forms": ["mar", "mares"],
+        "audio": "audio/A1/reizen/v031.ogg",
+        "example": {
+          "text": "El hotel está cerca del mar.",
+          "translation": "Het hotel is dicht bij de zee.",
+          "audio": "audio/A1/reizen/v031-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.reizen.v.032",
+        "term": "próximo",
+        "partOfSpeech": "adjective",
+        "meaning": "volgend, eerstvolgend",
+        "forms": ["próximo", "próxima", "próximos", "próximas"],
+        "audio": "audio/A1/reizen/v032.ogg",
+        "example": {
+          "text": "El próximo tren sale a las diez.",
+          "translation": "De volgende trein vertrekt om tien uur.",
+          "audio": "audio/A1/reizen/v032-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.reizen.v.033",
+        "term": "la semana que viene",
+        "partOfSpeech": "phrase",
+        "meaning": "volgende week",
+        "forms": ["viene"],
+        "audio": "audio/A1/reizen/v033.ogg",
+        "example": {
+          "text": "La semana que viene voy a Madrid.",
+          "translation": "Volgende week ga ik naar Madrid.",
+          "audio": "audio/A1/reizen/v033-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.reizen.v.034",
+        "term": "rápido",
+        "partOfSpeech": "adjective",
+        "meaning": "snel",
+        "forms": ["rápido", "rápida", "rápidos", "rápidas"],
+        "audio": "audio/A1/reizen/v034.ogg",
+        "example": {
+          "text": "Este tren es muy rápido.",
+          "translation": "Deze trein is heel snel.",
+          "audio": "audio/A1/reizen/v034-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.reizen.v.035",
+        "term": "¿qué tiempo hace?",
+        "partOfSpeech": "phrase",
+        "meaning": "wat voor weer is het?",
+        "forms": ["qué", "tiempo", "hace"],
+        "audio": "audio/A1/reizen/v035.ogg",
+        "example": {
+          "text": "¿Qué tiempo hace en Sevilla?",
+          "translation": "Wat voor weer is het in Sevilla?",
+          "audio": "audio/A1/reizen/v035-ex.ogg"
+        }
+      }
+    ],
+    "text": {
+      "kind": "dialogue",
+      "title": "Un billete para Sevilla",
+      "audio": "audio/A1/reizen/text.ogg",
+      "lines": [
+        {
+          "speaker": "Julia",
+          "text": "Buenos días. Quiero un billete para Sevilla, por favor.",
+          "translation": "Goedemorgen. Ik wil graag een kaartje naar Sevilla."
+        },
+        {
+          "speaker": "Empleado",
+          "text": "¿Cuándo va a viajar?",
+          "translation": "Wanneer gaat u reizen?"
+        },
+        {
+          "speaker": "Julia",
+          "text": "El viernes por la mañana.",
+          "translation": "Vrijdagochtend."
+        },
+        {
+          "speaker": "Empleado",
+          "text": "Hay un tren a las nueve y otro a las once y cuarto.",
+          "translation": "Er is een trein om negen uur en nog een om kwart over elf."
+        },
+        {
+          "speaker": "Julia",
+          "text": "¿Es rápido el tren de las nueve?",
+          "translation": "Is de trein van negen uur snel?"
+        },
+        {
+          "speaker": "Empleado",
+          "text": "Sí, es muy rápido. Llega a las once y media.",
+          "translation": "Ja, die is heel snel. Hij komt om half twaalf aan."
+        },
+        {
+          "speaker": "Julia",
+          "text": "Muy bien. De ida y vuelta, por favor. Vuelvo el domingo.",
+          "translation": "Goed. Een retour, alstublieft. Ik kom zondag terug."
+        },
+        {
+          "speaker": "Empleado",
+          "text": "Son ochenta y dos euros.",
+          "translation": "Dat is tweeëntachtig euro."
+        },
+        {
+          "speaker": "Julia",
+          "text": "Aquí tiene. ¿Y qué tiempo hace en Sevilla?",
+          "translation": "Alstublieft. En wat voor weer is het in Sevilla?"
+        },
+        {
+          "speaker": "Empleado",
+          "text": "Hace sol y mucho calor. ¿Qué va a hacer allí?",
+          "translation": "De zon schijnt en het is heel warm. Wat gaat u daar doen?"
+        },
+        {
+          "speaker": "Julia",
+          "text": "Voy a visitar a una amiga. ¡Vamos a comer muy bien!",
+          "translation": "Ik ga een vriendin bezoeken. We gaan heel lekker eten!"
+        },
+        {
+          "speaker": "Empleado",
+          "text": "¡Buen viaje! El tren sale del andén tres.",
+          "translation": "Goede reis! De trein vertrekt van perron drie."
+        }
+      ],
+      "glossary": [
+        {
+          "word": "vuelvo",
+          "meaning": "ik kom terug"
+        },
+        {
+          "word": "el empleado",
+          "meaning": "de medewerker"
+        }
+      ],
+      "voices": {
+        "Julia": "vrouw",
+        "Empleado": "man"
+      }
+    }
+  },
+  "exercises": [
+    {
+      "id": "nl-es.A1.reizen.r.001",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "En verano vamos a viajar a Mallorca. Vamos a ir en avión y a dormir en un hotel cerca del mar.",
+        "text": "Hoe gaan ze naar Mallorca?"
+      },
+      "choices": ["met de auto", "met de boot", "met het vliegtuig"],
+      "answers": ["met het vliegtuig"],
+      "grammarTags": ["ir-a", "travel"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.reizen.r.002",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "—¿Qué tiempo hace en Bilbao?\n—Llueve y hace un poco de frío.",
+        "text": "Wat voor weer is het in Bilbao?"
+      },
+      "choices": ["koud met sneeuw", "regenachtig en koel", "zonnig en warm"],
+      "answers": ["regenachtig en koel"],
+      "grammarTags": ["weather"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.reizen.r.003",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "El próximo tren para Valencia sale a las doce y veinte del andén cuatro.",
+        "text": "Van welk perron vertrekt de trein?"
+      },
+      "choices": ["perron 20", "perron 12", "perron 4"],
+      "answers": ["perron 4"],
+      "grammarTags": ["travel", "numbers"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.reizen.r.004",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "La semana que viene no voy a trabajar. Voy a descansar en casa y a leer mucho.",
+        "text": "Wat is deze persoon van plan?"
+      },
+      "choices": ["hard werken", "op reis gaan", "thuis uitrusten"],
+      "answers": ["thuis uitrusten"],
+      "grammarTags": ["ir-a"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.reizen.r.005",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "—Un billete para Toledo, por favor.\n—¿De ida y vuelta?\n—No, de ida.",
+        "text": "Wat voor kaartje wil de klant?"
+      },
+      "choices": ["twee kaartjes", "een retour", "een enkele reis"],
+      "answers": ["een enkele reis"],
+      "grammarTags": ["travel"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.reizen.r.006",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "En primavera hace buen tiempo en Granada. En verano hace mucho calor y en invierno hace frío.",
+        "text": "Wanneer is het lekker weer in Granada?"
+      },
+      "choices": ["in de lente", "in de winter", "in de zomer"],
+      "answers": ["in de lente"],
+      "grammarTags": ["weather"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.reizen.r.007",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "¡Mi maleta no está aquí! Tengo el pasaporte y el billete, pero no tengo ropa.",
+        "text": "Wat is deze persoon kwijt?"
+      },
+      "choices": ["het paspoort", "het kaartje", "de koffer"],
+      "answers": ["de koffer"],
+      "grammarTags": ["travel"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.reizen.r.008",
+      "skill": "reading",
+      "type": "text-answer",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "El avión sale a las seis de la tarde. Vamos a llegar al aeropuerto a las cuatro.",
+        "text": "Hoeveel uur van tevoren zijn ze op het vliegveld? Antwoord met een getal in cijfers."
+      },
+      "answers": ["2"],
+      "acceptAlso": ["2 uur"],
+      "grammarTags": ["time", "travel"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.reizen.r.009",
+      "skill": "reading",
+      "type": "text-answer",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Mañana Luis va a visitar el museo, Carmen va a nadar en el mar y Pedro va a dormir.",
+        "text": "Wie gaat naar het museum? Antwoord met één naam."
+      },
+      "answers": ["Luis"],
+      "grammarTags": ["ir-a"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.reizen.r.010",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Hoy hace mucho viento y el barco no sale. Vamos a ir a la isla mañana.",
+        "text": "Waarom vertrekt de boot niet?"
+      },
+      "choices": ["omdat het hard waait", "omdat het regent", "omdat het koud is"],
+      "answers": ["omdat het hard waait"],
+      "grammarTags": ["weather", "travel"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.reizen.w.001",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Morgen ga ik naar Madrid reizen."
+      },
+      "answers": ["Mañana voy a viajar a Madrid."],
+      "acceptAlso": ["Voy a viajar a Madrid mañana.", "Mañana yo voy a viajar a Madrid."],
+      "grammarTags": ["ir-a", "travel"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.reizen.w.002",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Wat ga je morgen doen?"
+      },
+      "answers": ["¿Qué vas a hacer mañana?"],
+      "acceptAlso": ["¿Mañana qué vas a hacer?"],
+      "grammarTags": ["ir-a", "questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.reizen.w.003",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Vandaag is het warm."
+      },
+      "answers": ["Hoy hace calor."],
+      "acceptAlso": ["Hace calor hoy."],
+      "grammarTags": ["weather"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.reizen.w.004",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Een kaartje naar Sevilla, alstublieft."
+      },
+      "answers": ["Un billete para Sevilla, por favor."],
+      "acceptAlso": ["Un billete a Sevilla, por favor."],
+      "grammarTags": ["travel"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.reizen.w.005",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "De trein vertrekt om acht uur."
+      },
+      "answers": ["El tren sale a las ocho."],
+      "grammarTags": ["travel", "time"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.reizen.w.006",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Wij gaan een hotel reserveren."
+      },
+      "answers": ["Vamos a reservar un hotel."],
+      "acceptAlso": ["Nosotros vamos a reservar un hotel.", "Nosotras vamos a reservar un hotel."],
+      "grammarTags": ["ir-a"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.reizen.w.007",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul de juiste vorm van ir in.",
+      "prompt": {
+        "text": "Mis padres ___ a comprar un coche."
+      },
+      "answers": ["van"],
+      "grammarTags": ["ir-a"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.reizen.w.008",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul het woord in dat ontbreekt.",
+      "prompt": {
+        "text": "Voy ___ visitar a mi tía."
+      },
+      "answers": ["a"],
+      "grammarTags": ["ir-a"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.reizen.w.009",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul hace of está in.",
+      "prompt": {
+        "text": "En invierno ___ frío."
+      },
+      "answers": ["hace"],
+      "grammarTags": ["weather"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.reizen.w.010",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul het woord in dat ontbreekt.",
+      "prompt": {
+        "text": "No voy en tren: voy ___ avión."
+      },
+      "answers": ["en"],
+      "grammarTags": ["travel"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.reizen.l.001",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat voor weer is het?",
+      "prompt": {
+        "audio": "audio/A1/reizen/l001.ogg"
+      },
+      "transcript": "Hoy hace sol, pero hace mucho viento.",
+      "choices": ["zon en wind", "regen en wind", "zon en geen wind"],
+      "answers": ["zon en wind"],
+      "grammarTags": ["weather"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.reizen.l.002",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Hoe laat vertrekt de bus?",
+      "prompt": {
+        "audio": "audio/A1/reizen/l002.ogg"
+      },
+      "transcript": "El autobús para Toledo sale a las diez menos cuarto.",
+      "choices": ["9.45 uur", "10.15 uur", "10.45 uur"],
+      "answers": ["9.45 uur"],
+      "grammarTags": ["time", "travel"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.reizen.l.003",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat gaat de vrouw in de vakantie doen?",
+      "prompt": {
+        "audio": "audio/A1/reizen/l003.ogg"
+      },
+      "transcript": "En las vacaciones voy a visitar a mi hermana en Francia.",
+      "choices": ["thuisblijven", "naar het strand gaan", "haar zus bezoeken"],
+      "answers": ["haar zus bezoeken"],
+      "grammarTags": ["ir-a"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.reizen.l.004",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat kost het kaartje?",
+      "prompt": {
+        "audio": "audio/A1/reizen/l004.ogg"
+      },
+      "transcript": "Un billete de ida y vuelta cuesta treinta y ocho euros.",
+      "choices": ["28 euro", "48 euro", "38 euro"],
+      "answers": ["38 euro"],
+      "grammarTags": ["numbers", "travel"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.reizen.l.005",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat moet de man meenemen?",
+      "prompt": {
+        "audio": "audio/A1/reizen/l005.ogg"
+      },
+      "transcript": "¿Tienes tu pasaporte? ¡El avión sale a las tres!",
+      "choices": ["zijn telefoon", "zijn koffer", "zijn paspoort"],
+      "answers": ["zijn paspoort"],
+      "grammarTags": ["travel"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.reizen.l.006",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. In welk seizoen gaan ze op reis?",
+      "prompt": {
+        "audio": "audio/A1/reizen/l006.ogg"
+      },
+      "transcript": "Vamos a ir a la montaña en otoño.",
+      "choices": ["in de winter", "in de herfst", "in de zomer"],
+      "answers": ["in de herfst"],
+      "grammarTags": ["ir-a", "travel"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.reizen.l.007",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/reizen/l007.ogg"
+      },
+      "transcript": "¿Qué tiempo hace hoy?",
+      "answers": ["¿Qué tiempo hace hoy?"],
+      "grammarTags": ["weather", "questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.reizen.l.008",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/reizen/l008.ogg"
+      },
+      "transcript": "Voy a comprar los billetes.",
+      "answers": ["Voy a comprar los billetes."],
+      "grammarTags": ["ir-a", "travel"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.reizen.l.009",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/reizen/l009.ogg"
+      },
+      "transcript": "En invierno nieva mucho.",
+      "answers": ["En invierno nieva mucho."],
+      "grammarTags": ["weather"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.reizen.l.010",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/reizen/l010.ogg"
+      },
+      "transcript": "El tren llega a las siete.",
+      "answers": ["El tren llega a las siete."],
+      "grammarTags": ["travel", "time"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.reizen.s.001",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Twee kaartjes naar Madrid, alstublieft.",
+      "prompt": {
+        "text": "Twee kaartjes naar Madrid, alstublieft.",
+        "audio": "audio/A1/reizen/s001.ogg"
+      },
+      "transcript": "Dos billetes para Madrid, por favor.",
+      "answers": ["Dos billetes para Madrid, por favor."],
+      "acceptAlso": ["Dos billetes a Madrid, por favor."],
+      "grammarTags": ["travel"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.reizen.s.002",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Wat voor weer is het?",
+      "prompt": {
+        "text": "Wat voor weer is het?",
+        "audio": "audio/A1/reizen/s002.ogg"
+      },
+      "transcript": "¿Qué tiempo hace?",
+      "answers": ["¿Qué tiempo hace?"],
+      "grammarTags": ["weather", "questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.reizen.s.003",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Het regent.",
+      "prompt": {
+        "text": "Het regent.",
+        "audio": "audio/A1/reizen/s003.ogg"
+      },
+      "transcript": "Llueve.",
+      "answers": ["Llueve."],
+      "acceptAlso": ["Está lloviendo."],
+      "grammarTags": ["weather"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.reizen.s.004",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik ga mijn ouders bezoeken.",
+      "prompt": {
+        "text": "Ik ga mijn ouders bezoeken.",
+        "audio": "audio/A1/reizen/s004.ogg"
+      },
+      "transcript": "Voy a visitar a mis padres.",
+      "answers": ["Voy a visitar a mis padres."],
+      "acceptAlso": ["Yo voy a visitar a mis padres."],
+      "grammarTags": ["ir-a"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.reizen.s.005",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Hoe laat vertrekt de trein?",
+      "prompt": {
+        "text": "Hoe laat vertrekt de trein?",
+        "audio": "audio/A1/reizen/s005.ogg"
+      },
+      "transcript": "¿A qué hora sale el tren?",
+      "answers": ["¿A qué hora sale el tren?"],
+      "grammarTags": ["travel", "questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.reizen.s.006",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Vandaag is het heel koud.",
+      "prompt": {
+        "text": "Vandaag is het heel koud.",
+        "audio": "audio/A1/reizen/s006.ogg"
+      },
+      "transcript": "Hoy hace mucho frío.",
+      "answers": ["Hoy hace mucho frío."],
+      "acceptAlso": ["Hace mucho frío hoy."],
+      "grammarTags": ["weather"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.reizen.s.007",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Wij gaan met de auto.",
+      "prompt": {
+        "text": "Wij gaan met de auto.",
+        "audio": "audio/A1/reizen/s007.ogg"
+      },
+      "transcript": "Vamos en coche.",
+      "answers": ["Vamos en coche."],
+      "acceptAlso": ["Nosotros vamos en coche.", "Nosotras vamos en coche."],
+      "grammarTags": ["travel"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.reizen.s.008",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik ga morgen niet werken.",
+      "prompt": {
+        "text": "Ik ga morgen niet werken.",
+        "audio": "audio/A1/reizen/s008.ogg"
+      },
+      "transcript": "Mañana no voy a trabajar.",
+      "answers": ["Mañana no voy a trabajar."],
+      "acceptAlso": ["No voy a trabajar mañana."],
+      "grammarTags": ["ir-a"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.reizen.s.009",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik reis graag met de trein.",
+      "prompt": {
+        "text": "Ik reis graag met de trein.",
+        "audio": "audio/A1/reizen/s009.ogg"
+      },
+      "transcript": "Me gusta viajar en tren.",
+      "answers": ["Me gusta viajar en tren."],
+      "acceptAlso": ["A mí me gusta viajar en tren."],
+      "grammarTags": ["gustar", "travel"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.reizen.s.010",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Mijn koffer is zwart.",
+      "prompt": {
+        "text": "Mijn koffer is zwart.",
+        "audio": "audio/A1/reizen/s010.ogg"
+      },
+      "transcript": "Mi maleta es negra.",
+      "answers": ["Mi maleta es negra."],
+      "grammarTags": ["travel", "colours"],
+      "placement": false
+    }
+  ]
+}

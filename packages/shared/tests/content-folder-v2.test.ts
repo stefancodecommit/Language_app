@@ -86,6 +86,18 @@ describe('course folder with chapters', () => {
     );
   });
 
+  it('leaves a level out, with a warning, when it has neither chapters nor a level file', () => {
+    for (const f of ['01-kennismaken.json', '02-familie.json']) {
+      edit(`nl-es/A1/${f}`, (c) => (c.review = { status: 'concept', aiDrafted: true }));
+    }
+    const r = validateCourseFolder(dir, 'nl-es', { includeConcept: false });
+    expect(r.issues).toEqual([]);
+    expect(r.course!.levels).toEqual(['B1']);
+    expect(r.warnings.map(formatIssue)).toContain(
+      'nl-es/A1 › (folder): no reviewed chapters yet; the level is left out',
+    );
+  });
+
   it('still fails the whole course for a broken format-1 level file (001 rule 7)', () => {
     edit('nl-es/B1.json', (l) => delete l.exercises[0].answers);
     const r = validateCourseFolder(dir, 'nl-es', { includeConcept: true });

@@ -23,10 +23,30 @@ describe('runSpeechEval', () => {
     const out = join(dir, 'out');
     // Four recordings: three spoken correctly (one recognised with low confidence), one wrong.
     const recordings = [
-      { file: 'a.wav', exerciseId: 'nl-es.A1.s.0001', spokenCorrectly: true, speaker: 'S1' },
-      { file: 'b.wav', exerciseId: 'nl-es.A1.s.0003', spokenCorrectly: true, speaker: 'S2' },
-      { file: 'c.wav', exerciseId: 'nl-es.A1.s.0004', spokenCorrectly: true, speaker: 'S1' },
-      { file: 'd.wav', exerciseId: 'nl-es.A1.s.0001', spokenCorrectly: false, speaker: 'S2' },
+      {
+        file: 'a.wav',
+        exerciseId: 'nl-es.A1.kennismaken.s.001',
+        spokenCorrectly: true,
+        speaker: 'S1',
+      },
+      {
+        file: 'b.wav',
+        exerciseId: 'nl-es.A1.kennismaken.s.002',
+        spokenCorrectly: true,
+        speaker: 'S2',
+      },
+      {
+        file: 'c.wav',
+        exerciseId: 'nl-es.A1.kennismaken.s.003',
+        spokenCorrectly: true,
+        speaker: 'S1',
+      },
+      {
+        file: 'd.wav',
+        exerciseId: 'nl-es.A1.kennismaken.s.001',
+        spokenCorrectly: false,
+        speaker: 'S2',
+      },
     ];
     const { mkdirSync } = await import('node:fs');
     mkdirSync(fixtures, { recursive: true });
@@ -34,9 +54,9 @@ describe('runSpeechEval', () => {
     writeFileSync(join(fixtures, 'manifest.json'), JSON.stringify({ recordings }));
 
     const heard: Record<string, { text: string; confidence: number }> = {
-      'a.wav': { text: 'Buenos días, ¿qué tal?', confidence: 0.9 },
-      'b.wav': { text: 'Muchas gracias', confidence: 0.35 },
-      'c.wav': { text: 'Tengo hambre', confidence: 0.8 },
+      'a.wav': { text: 'Buenos días', confidence: 0.9 },
+      'b.wav': { text: 'Me llamo Pablo', confidence: 0.35 },
+      'c.wav': { text: 'Soy holandés', confidence: 0.8 },
       'd.wav': { text: 'Buenas noches', confidence: 0.9 },
     };
     let current = '';

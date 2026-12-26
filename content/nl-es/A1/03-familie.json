@@ -1,0 +1,1148 @@
+{
+  "formatVersion": 2,
+  "id": "nl-es.A1.familie",
+  "courseId": "nl-es",
+  "level": "A1",
+  "number": 3,
+  "title": "Familie",
+  "goal": "Je kunt je familie voorstellen, zeggen hoe oud iemand is en iemand kort beschrijven.",
+  "cefr": "A1 Productie: personen en familie beschrijven in eenvoudige zinnen",
+  "curriculum": [
+    "PCIC A1 Gramática 5 (los posesivos)",
+    "PCIC A1 Gramática 9.1.1 (presente: tener)",
+    "PCIC A1 Gramática 2.2 (género del adjetivo)",
+    "PCIC A1 Funciones 1.6 (describir)",
+    "PCIC A1 Nociones específicas 4.1 (relaciones familiares)",
+    "PCIC A1 Nociones específicas 3.1.6 (edad)"
+  ],
+  "review": {
+    "status": "concept",
+    "aiDrafted": true
+  },
+  "sources": [],
+  "lesson": {
+    "grammar": {
+      "title": "Tener, leeftijd en bezit: mi, tu, su",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "{{Tener}} betekent \"hebben\". Het is onregelmatig, dus leer de vormen uit je hoofd. Je gebruikt het ook voor leeftijd: letterlijk \"heb\" je jaren."
+        },
+        {
+          "type": "table",
+          "head": ["", "tener (hebben)", "ser (zijn)"],
+          "rows": [
+            ["ik", "{{tengo}}", "{{soy}}"],
+            ["jij", "{{tienes}}", "{{eres}}"],
+            ["hij, zij, u", "{{tiene}}", "{{es}}"],
+            ["wij", "{{tenemos}}", "{{somos}}"],
+            ["jullie", "{{tenéis}}", "{{sois}}"],
+            ["zij, u (meervoud)", "{{tienen}}", "{{son}}"]
+          ]
+        },
+        {
+          "type": "example",
+          "target": "Tengo dos hermanos.",
+          "translation": "Ik heb twee broers (of: een broer en een zus).",
+          "audio": "audio/A1/familie/g01.ogg"
+        },
+        {
+          "type": "example",
+          "target": "¿Cuántos años tienes? Tengo treinta años.",
+          "translation": "Hoe oud ben je? Ik ben dertig.",
+          "audio": "audio/A1/familie/g02.ogg"
+        },
+        {
+          "type": "p",
+          "text": "Een bezittelijk woord krijgt een -s als het woord erachter meervoud is."
+        },
+        {
+          "type": "table",
+          "head": ["", "enkelvoud", "meervoud"],
+          "rows": [
+            ["mijn", "{{mi hermano}}", "{{mis hermanos}}"],
+            ["jouw", "{{tu hija}}", "{{tus hijas}}"],
+            ["zijn, haar, hun, uw", "{{su abuelo}}", "{{sus abuelos}}"],
+            [
+              "ons, onze",
+              "{{nuestro primo}}, {{nuestra prima}}",
+              "{{nuestros primos}}, {{nuestras primas}}"
+            ]
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "{{Su}} kan \"zijn\", \"haar\", \"hun\" of \"uw\" betekenen. Uit de rest van het gesprek blijkt wie je bedoelt."
+        },
+        {
+          "type": "p",
+          "text": "Een bijvoeglijk naamwoord past zich aan: {{alto}} (man), {{alta}} (vrouw), {{altos}} en {{altas}} (meervoud). {{Joven}} en {{mayor}} zijn voor mannen en vrouwen gelijk."
+        },
+        {
+          "type": "list",
+          "items": [
+            "{{Está casado}}: hij is getrouwd (hier gebruik je {{está}}, niet {{es}})",
+            "{{Es soltero}}: hij is vrijgezel"
+          ]
+        },
+        {
+          "type": "example",
+          "target": "Mi madre es alta y mis hermanas son bajas.",
+          "translation": "Mijn moeder is lang en mijn zussen zijn klein.",
+          "audio": "audio/A1/familie/g03.ogg"
+        }
+      ]
+    },
+    "vocabulary": [
+      {
+        "id": "nl-es.A1.familie.v.001",
+        "term": "la familia",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de familie, het gezin",
+        "forms": ["familia", "familias"],
+        "audio": "audio/A1/familie/v001.ogg",
+        "example": {
+          "text": "Mi familia es muy simpática.",
+          "translation": "Mijn familie is erg aardig.",
+          "audio": "audio/A1/familie/v001-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.familie.v.002",
+        "term": "el padre",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de vader",
+        "forms": ["padre"],
+        "audio": "audio/A1/familie/v002.ogg",
+        "example": {
+          "text": "Mi padre es profesor.",
+          "translation": "Mijn vader is leraar.",
+          "audio": "audio/A1/familie/v002-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.familie.v.003",
+        "term": "la madre",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de moeder",
+        "forms": ["madre", "madres"],
+        "audio": "audio/A1/familie/v003.ogg",
+        "example": {
+          "text": "Mi madre se llama Rosa.",
+          "translation": "Mijn moeder heet Rosa.",
+          "audio": "audio/A1/familie/v003-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.familie.v.004",
+        "term": "los padres",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de ouders",
+        "forms": ["padres"],
+        "audio": "audio/A1/familie/v004.ogg",
+        "example": {
+          "text": "Mis padres viven en Granada.",
+          "translation": "Mijn ouders wonen in Granada.",
+          "audio": "audio/A1/familie/v004-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.familie.v.005",
+        "term": "el hermano",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de broer",
+        "forms": ["hermano", "hermanos"],
+        "audio": "audio/A1/familie/v005.ogg",
+        "example": {
+          "text": "Mi hermano tiene diez años.",
+          "translation": "Mijn broer is tien jaar.",
+          "audio": "audio/A1/familie/v005-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.familie.v.006",
+        "term": "la hermana",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de zus",
+        "forms": ["hermana", "hermanas"],
+        "audio": "audio/A1/familie/v006.ogg",
+        "example": {
+          "text": "Mi hermana es médica.",
+          "translation": "Mijn zus is arts.",
+          "audio": "audio/A1/familie/v006-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.familie.v.007",
+        "term": "el hijo",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de zoon",
+        "forms": ["hijo", "hijos"],
+        "audio": "audio/A1/familie/v007.ogg",
+        "example": {
+          "text": "Tenemos un hijo.",
+          "translation": "Wij hebben een zoon.",
+          "audio": "audio/A1/familie/v007-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.familie.v.008",
+        "term": "la hija",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de dochter",
+        "forms": ["hija", "hijas"],
+        "audio": "audio/A1/familie/v008.ogg",
+        "example": {
+          "text": "Su hija es estudiante.",
+          "translation": "Haar dochter is student.",
+          "audio": "audio/A1/familie/v008-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.familie.v.009",
+        "term": "el abuelo",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de opa",
+        "forms": ["abuelo", "abuelos"],
+        "audio": "audio/A1/familie/v009.ogg",
+        "example": {
+          "text": "Mi abuelo tiene ochenta años.",
+          "translation": "Mijn opa is tachtig jaar.",
+          "audio": "audio/A1/familie/v009-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.familie.v.010",
+        "term": "la abuela",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de oma",
+        "forms": ["abuela", "abuelas"],
+        "audio": "audio/A1/familie/v010.ogg",
+        "example": {
+          "text": "Mi abuela es de Toledo.",
+          "translation": "Mijn oma komt uit Toledo.",
+          "audio": "audio/A1/familie/v010-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.familie.v.011",
+        "term": "el nieto",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de kleinzoon",
+        "forms": ["nieto", "nieta", "nietos", "nietas"],
+        "audio": "audio/A1/familie/v011.ogg",
+        "example": {
+          "text": "Mis abuelos tienen seis nietos.",
+          "translation": "Mijn opa en oma hebben zes kleinkinderen.",
+          "audio": "audio/A1/familie/v011-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.familie.v.012",
+        "term": "el tío",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de oom",
+        "forms": ["tío", "tíos"],
+        "audio": "audio/A1/familie/v012.ogg",
+        "example": {
+          "text": "Mi tío vive en Francia.",
+          "translation": "Mijn oom woont in Frankrijk.",
+          "audio": "audio/A1/familie/v012-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.familie.v.013",
+        "term": "la tía",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de tante",
+        "forms": ["tía", "tías"],
+        "audio": "audio/A1/familie/v013.ogg",
+        "example": {
+          "text": "Mi tía no tiene hijos.",
+          "translation": "Mijn tante heeft geen kinderen.",
+          "audio": "audio/A1/familie/v013-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.familie.v.014",
+        "term": "el primo",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de neef (zoon van oom of tante)",
+        "forms": ["primo", "primos"],
+        "audio": "audio/A1/familie/v014.ogg",
+        "example": {
+          "text": "Mi primo es muy alto.",
+          "translation": "Mijn neef is heel lang.",
+          "audio": "audio/A1/familie/v014-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.familie.v.015",
+        "term": "la prima",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de nicht (dochter van oom of tante)",
+        "forms": ["prima", "primas"],
+        "audio": "audio/A1/familie/v015.ogg",
+        "example": {
+          "text": "Mis primas son belgas.",
+          "translation": "Mijn nichten zijn Belgisch.",
+          "audio": "audio/A1/familie/v015-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.familie.v.016",
+        "term": "el marido",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de man, de echtgenoot",
+        "forms": ["marido", "maridos"],
+        "audio": "audio/A1/familie/v016.ogg",
+        "example": {
+          "text": "Mi marido es inglés.",
+          "translation": "Mijn man is Engels.",
+          "audio": "audio/A1/familie/v016-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.familie.v.017",
+        "term": "la mujer",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de vrouw, de echtgenote",
+        "forms": ["mujer", "mujeres"],
+        "audio": "audio/A1/familie/v017.ogg",
+        "example": {
+          "text": "La mujer de Pablo es alemana.",
+          "translation": "De vrouw van Pablo is Duits.",
+          "audio": "audio/A1/familie/v017-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.familie.v.018",
+        "term": "el hombre",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de man",
+        "forms": ["hombre", "hombres"],
+        "audio": "audio/A1/familie/v018.ogg",
+        "example": {
+          "text": "Es un hombre muy simpático.",
+          "translation": "Het is een heel aardige man.",
+          "audio": "audio/A1/familie/v018-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.familie.v.019",
+        "term": "el novio",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de vriend (relatie)",
+        "forms": ["novio", "novia", "novios", "novias"],
+        "audio": "audio/A1/familie/v019.ogg",
+        "example": {
+          "text": "Mi hermana tiene novio.",
+          "translation": "Mijn zus heeft een vriend.",
+          "audio": "audio/A1/familie/v019-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.familie.v.020",
+        "term": "el niño",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het kind, de jongen",
+        "forms": ["niño", "niña", "niños", "niñas"],
+        "audio": "audio/A1/familie/v020.ogg",
+        "example": {
+          "text": "El niño tiene cinco años.",
+          "translation": "De jongen is vijf jaar.",
+          "audio": "audio/A1/familie/v020-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.familie.v.021",
+        "term": "el bebé",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de baby",
+        "forms": ["bebé", "bebés"],
+        "audio": "audio/A1/familie/v021.ogg",
+        "example": {
+          "text": "El bebé tiene tres meses.",
+          "translation": "De baby is drie maanden oud.",
+          "audio": "audio/A1/familie/v021-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.familie.v.022",
+        "term": "el perro",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de hond",
+        "forms": ["perro", "perra", "perros", "perras"],
+        "audio": "audio/A1/familie/v022.ogg",
+        "example": {
+          "text": "Nuestro perro se llama Toby.",
+          "translation": "Onze hond heet Toby.",
+          "audio": "audio/A1/familie/v022-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.familie.v.023",
+        "term": "el gato",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de kat",
+        "forms": ["gato", "gata", "gatos", "gatas"],
+        "audio": "audio/A1/familie/v023.ogg",
+        "example": {
+          "text": "Mi abuela tiene dos gatos.",
+          "translation": "Mijn oma heeft twee katten.",
+          "audio": "audio/A1/familie/v023-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.familie.v.024",
+        "term": "tener",
+        "partOfSpeech": "verb",
+        "meaning": "hebben",
+        "forms": ["tener", "tengo", "tienes", "tiene", "tenemos", "tenéis", "tienen"],
+        "audio": "audio/A1/familie/v024.ogg",
+        "example": {
+          "text": "¿Tienes hermanos?",
+          "translation": "Heb je broers of zussen?",
+          "audio": "audio/A1/familie/v024-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.familie.v.025",
+        "term": "¿cuántos años tienes?",
+        "partOfSpeech": "phrase",
+        "meaning": "hoe oud ben je?",
+        "forms": ["años"],
+        "audio": "audio/A1/familie/v025.ogg",
+        "example": {
+          "text": "Hola, Ana. ¿Cuántos años tienes?",
+          "translation": "Hoi Ana. Hoe oud ben je?",
+          "audio": "audio/A1/familie/v025-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.familie.v.026",
+        "term": "casado",
+        "partOfSpeech": "adjective",
+        "meaning": "getrouwd",
+        "forms": ["casado", "casada", "casados", "casadas"],
+        "audio": "audio/A1/familie/v026.ogg",
+        "example": {
+          "text": "Mi tío está casado.",
+          "translation": "Mijn oom is getrouwd.",
+          "audio": "audio/A1/familie/v026-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.familie.v.027",
+        "term": "soltero",
+        "partOfSpeech": "adjective",
+        "meaning": "ongetrouwd, vrijgezel",
+        "forms": ["soltero", "soltera", "solteros", "solteras"],
+        "audio": "audio/A1/familie/v027.ogg",
+        "example": {
+          "text": "Mi prima es soltera.",
+          "translation": "Mijn nicht is vrijgezel.",
+          "audio": "audio/A1/familie/v027-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.familie.v.028",
+        "term": "joven",
+        "partOfSpeech": "adjective",
+        "meaning": "jong",
+        "forms": ["joven", "jóvenes"],
+        "audio": "audio/A1/familie/v028.ogg",
+        "example": {
+          "text": "Tu madre es muy joven.",
+          "translation": "Je moeder is heel jong.",
+          "audio": "audio/A1/familie/v028-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.familie.v.029",
+        "term": "mayor",
+        "partOfSpeech": "adjective",
+        "meaning": "oud, ouder",
+        "forms": ["mayor", "mayores"],
+        "audio": "audio/A1/familie/v029.ogg",
+        "example": {
+          "text": "Mi hermano mayor se llama Luis.",
+          "translation": "Mijn oudere broer heet Luis.",
+          "audio": "audio/A1/familie/v029-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.familie.v.030",
+        "term": "alto",
+        "partOfSpeech": "adjective",
+        "meaning": "lang, groot",
+        "forms": ["alto", "alta", "altos", "altas"],
+        "audio": "audio/A1/familie/v030.ogg",
+        "example": {
+          "text": "Tus hijos son muy altos.",
+          "translation": "Je kinderen zijn heel lang.",
+          "audio": "audio/A1/familie/v030-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.familie.v.031",
+        "term": "bajo",
+        "partOfSpeech": "adjective",
+        "meaning": "klein (van persoon)",
+        "forms": ["bajo", "baja", "bajos", "bajas"],
+        "audio": "audio/A1/familie/v031.ogg",
+        "example": {
+          "text": "Mi abuela es baja.",
+          "translation": "Mijn oma is klein.",
+          "audio": "audio/A1/familie/v031-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.familie.v.032",
+        "term": "guapo",
+        "partOfSpeech": "adjective",
+        "meaning": "knap, mooi",
+        "forms": ["guapo", "guapa", "guapos", "guapas"],
+        "audio": "audio/A1/familie/v032.ogg",
+        "example": {
+          "text": "Tu novio es muy guapo.",
+          "translation": "Je vriend is heel knap.",
+          "audio": "audio/A1/familie/v032-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.familie.v.033",
+        "term": "simpático",
+        "partOfSpeech": "adjective",
+        "meaning": "aardig",
+        "forms": ["simpático", "simpática", "simpáticos", "simpáticas"],
+        "audio": "audio/A1/familie/v033.ogg",
+        "example": {
+          "text": "Sus primos son simpáticos.",
+          "translation": "Zijn neven zijn aardig.",
+          "audio": "audio/A1/familie/v033-ex.ogg"
+        }
+      }
+    ],
+    "text": {
+      "kind": "text",
+      "title": "Mi familia",
+      "audio": "audio/A1/familie/text.ogg",
+      "lines": [
+        {
+          "text": "Me llamo Sofía y tengo veintiocho años.",
+          "translation": "Ik heet Sofía en ik ben achtentwintig jaar."
+        },
+        {
+          "text": "Vivo en Valencia con mi marido, Javier, y nuestra hija, Elena.",
+          "translation": "Ik woon in Valencia met mijn man, Javier, en onze dochter, Elena."
+        },
+        {
+          "text": "Elena tiene tres años y es muy simpática.",
+          "translation": "Elena is drie jaar en is heel aardig."
+        },
+        {
+          "text": "Mis padres se llaman Rosa y Antonio. Viven en Granada.",
+          "translation": "Mijn ouders heten Rosa en Antonio. Ze wonen in Granada."
+        },
+        {
+          "text": "Mi padre es profesor y mi madre es médica.",
+          "translation": "Mijn vader is leraar en mijn moeder is arts."
+        },
+        {
+          "text": "Tengo dos hermanos: Luis y Carmen.",
+          "translation": "Ik heb een broer en een zus: Luis en Carmen."
+        },
+        {
+          "text": "Luis es alto y guapo. Es soltero.",
+          "translation": "Luis is lang en knap. Hij is vrijgezel."
+        },
+        {
+          "text": "Carmen tiene un novio francés.",
+          "translation": "Carmen heeft een Franse vriend."
+        },
+        {
+          "text": "Mi abuela tiene ochenta y cinco años y tiene tres gatos.",
+          "translation": "Mijn oma is vijfentachtig jaar en heeft drie katten."
+        },
+        {
+          "text": "¿Y tú? ¿Cómo es tu familia?",
+          "translation": "En jij? Hoe is jouw familie?"
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "nl-es.A1.familie.r.001",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Soy Marcos. Tengo treinta y cuatro años. Mi mujer se llama Laura y tenemos dos hijas.",
+        "text": "Hoeveel dochters heeft Marcos?"
+      },
+      "choices": ["twee", "drie", "vier"],
+      "answers": ["twee"],
+      "grammarTags": ["tener", "family"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.familie.r.002",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Mi hermano mayor se llama Diego. Tiene veinte años. Mi hermana Eva tiene doce años.",
+        "text": "Wie is ouder?"
+      },
+      "choices": ["ze zijn even oud", "Eva", "Diego"],
+      "answers": ["Diego"],
+      "grammarTags": ["family", "numbers"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.familie.r.003",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "El padre de mi madre se llama Antonio.",
+        "text": "Wie is Antonio?"
+      },
+      "choices": ["mijn oom", "mijn neef", "mijn opa"],
+      "answers": ["mijn opa"],
+      "grammarTags": ["family"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.familie.r.004",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Mi tía Rosa es la hermana de mi padre. Su hijo, Pablo, tiene quince años.",
+        "text": "Wie is Pablo?"
+      },
+      "choices": ["mijn broer", "mijn oom", "mijn neef"],
+      "answers": ["mijn neef"],
+      "grammarTags": ["family"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.familie.r.005",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Mis abuelos tienen un perro y dos gatos. Su perro se llama Rex.",
+        "text": "Van wie is Rex?"
+      },
+      "choices": ["van mijn opa en oma", "van mij", "van mijn ouders"],
+      "answers": ["van mijn opa en oma"],
+      "grammarTags": ["possessives"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.familie.r.006",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "—¿Tienes hermanos?\n—No, pero tengo muchos primos.",
+        "text": "Wat klopt?"
+      },
+      "choices": [
+        "Hij heeft geen broers of zussen.",
+        "Hij heeft geen neven of nichten.",
+        "Hij heeft veel broers."
+      ],
+      "answers": ["Hij heeft geen broers of zussen."],
+      "grammarTags": ["tener"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.familie.r.007",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Mi prima Ana es alta y muy simpática. Su hermana Eva es baja.",
+        "text": "Hoe is Eva?"
+      },
+      "choices": ["klein", "lang", "oud"],
+      "answers": ["klein"],
+      "grammarTags": ["family", "gender-agreement"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.familie.r.008",
+      "skill": "reading",
+      "type": "text-answer",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "El bebé de Carmen se llama Hugo. Tiene seis meses.",
+        "text": "Hoeveel maanden oud is Hugo? Antwoord met een getal in cijfers."
+      },
+      "answers": ["6"],
+      "grammarTags": ["numbers"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.familie.r.009",
+      "skill": "reading",
+      "type": "text-answer",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Nuestra hija se llama Alba y nuestro hijo se llama Leo. Alba tiene dos años y Leo tiene siete.",
+        "text": "Hoe heet het oudste kind?"
+      },
+      "answers": ["Leo"],
+      "grammarTags": ["family"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.familie.r.010",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Luis está casado con Marta. Los padres de Marta viven en Bilbao.",
+        "text": "Wie is Marta?"
+      },
+      "choices": ["de moeder van Luis", "de vrouw van Luis", "de zus van Luis"],
+      "answers": ["de vrouw van Luis"],
+      "grammarTags": ["family"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.familie.w.001",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik heb een broer."
+      },
+      "answers": ["Tengo un hermano."],
+      "acceptAlso": ["Yo tengo un hermano."],
+      "grammarTags": ["tener", "family"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.familie.w.002",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Hoe oud ben je?"
+      },
+      "answers": ["¿Cuántos años tienes?"],
+      "acceptAlso": ["¿Cuántos años tienes tú?"],
+      "grammarTags": ["tener", "questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.familie.w.003",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Mijn ouders wonen in Granada."
+      },
+      "answers": ["Mis padres viven en Granada."],
+      "grammarTags": ["possessives"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.familie.w.004",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Mijn oma is tachtig jaar."
+      },
+      "answers": ["Mi abuela tiene ochenta años."],
+      "grammarTags": ["tener", "numbers"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.familie.w.005",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Onze dochter is lang."
+      },
+      "answers": ["Nuestra hija es alta."],
+      "grammarTags": ["possessives", "gender-agreement"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.familie.w.006",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Wij hebben twee katten."
+      },
+      "answers": ["Tenemos dos gatos."],
+      "acceptAlso": ["Nosotros tenemos dos gatos.", "Nosotras tenemos dos gatos."],
+      "grammarTags": ["tener"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.familie.w.007",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul de juiste vorm van tener in.",
+      "prompt": {
+        "text": "Mis tíos ___ tres hijos."
+      },
+      "answers": ["tienen"],
+      "grammarTags": ["tener"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.familie.w.008",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul mi of mis in.",
+      "prompt": {
+        "text": "___ hermanas son muy simpáticas."
+      },
+      "answers": ["Mis"],
+      "grammarTags": ["possessives"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.familie.w.009",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul de juiste vorm van tener in.",
+      "prompt": {
+        "text": "¿Tú ___ hijos?"
+      },
+      "answers": ["tienes"],
+      "grammarTags": ["tener"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.familie.w.010",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul de juiste vorm van alto in.",
+      "prompt": {
+        "text": "Mi madre es ___."
+      },
+      "answers": ["alta"],
+      "grammarTags": ["gender-agreement"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.familie.l.001",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Hoe oud is de broer?",
+      "prompt": {
+        "audio": "audio/A1/familie/l001.ogg"
+      },
+      "transcript": "Mi hermano se llama Daniel y tiene dieciséis años.",
+      "choices": ["26", "6", "16"],
+      "answers": ["16"],
+      "grammarTags": ["numbers", "family"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.familie.l.002",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Over wie gaat het?",
+      "prompt": {
+        "audio": "audio/A1/familie/l002.ogg"
+      },
+      "transcript": "Es la madre de mi padre. Tiene setenta años.",
+      "choices": ["over oma", "over een nicht", "over tante"],
+      "answers": ["over oma"],
+      "grammarTags": ["family"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.familie.l.003",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Hoeveel kinderen heeft de vrouw?",
+      "prompt": {
+        "audio": "audio/A1/familie/l003.ogg"
+      },
+      "transcript": "Tengo tres hijos: un niño y dos niñas.",
+      "choices": ["twee", "drie", "vier"],
+      "answers": ["drie"],
+      "grammarTags": ["tener"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.familie.l.004",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat voor dier heeft de familie?",
+      "prompt": {
+        "audio": "audio/A1/familie/l004.ogg"
+      },
+      "transcript": "Tenemos un gato. Se llama Tigre.",
+      "choices": ["een hond", "geen dier", "een kat"],
+      "answers": ["een kat"],
+      "grammarTags": ["tener"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.familie.l.005",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Is de man getrouwd?",
+      "prompt": {
+        "audio": "audio/A1/familie/l005.ogg"
+      },
+      "transcript": "No tengo mujer. Soy soltero.",
+      "choices": ["Nee, hij is vrijgezel.", "Dat zegt hij niet.", "Ja, met een Spaanse."],
+      "answers": ["Nee, hij is vrijgezel."],
+      "grammarTags": ["family"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.familie.l.006",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Hoe is de zus van Pablo?",
+      "prompt": {
+        "audio": "audio/A1/familie/l006.ogg"
+      },
+      "transcript": "La hermana de Pablo es joven y muy alta.",
+      "choices": ["jong en lang", "jong en klein", "oud en lang"],
+      "answers": ["jong en lang"],
+      "grammarTags": ["gender-agreement"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.familie.l.007",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/familie/l007.ogg"
+      },
+      "transcript": "Tengo dos hermanas.",
+      "answers": ["Tengo dos hermanas."],
+      "grammarTags": ["tener"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.familie.l.008",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/familie/l008.ogg"
+      },
+      "transcript": "¿Cuántos años tiene tu hijo?",
+      "answers": ["¿Cuántos años tiene tu hijo?"],
+      "grammarTags": ["tener", "questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.familie.l.009",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/familie/l009.ogg"
+      },
+      "transcript": "Mi abuelo es muy simpático.",
+      "answers": ["Mi abuelo es muy simpático."],
+      "grammarTags": ["family"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.familie.l.010",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/familie/l010.ogg"
+      },
+      "transcript": "Nuestros primos viven en Madrid.",
+      "answers": ["Nuestros primos viven en Madrid."],
+      "grammarTags": ["possessives"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.familie.s.001",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik ben dertig jaar.",
+      "prompt": {
+        "text": "Ik ben dertig jaar.",
+        "audio": "audio/A1/familie/s001.ogg"
+      },
+      "transcript": "Tengo treinta años.",
+      "answers": ["Tengo treinta años."],
+      "acceptAlso": ["Yo tengo treinta años."],
+      "grammarTags": ["tener", "numbers"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.familie.s.002",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Heb je broers of zussen?",
+      "prompt": {
+        "text": "Heb je broers of zussen?",
+        "audio": "audio/A1/familie/s002.ogg"
+      },
+      "transcript": "¿Tienes hermanos?",
+      "answers": ["¿Tienes hermanos?"],
+      "acceptAlso": ["¿Tú tienes hermanos?", "¿Tienes hermanos o hermanas?"],
+      "grammarTags": ["tener", "questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.familie.s.003",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Mijn zus heet Carmen.",
+      "prompt": {
+        "text": "Mijn zus heet Carmen.",
+        "audio": "audio/A1/familie/s003.ogg"
+      },
+      "transcript": "Mi hermana se llama Carmen.",
+      "answers": ["Mi hermana se llama Carmen."],
+      "grammarTags": ["family"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.familie.s.004",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: mijn vader en mijn moeder",
+      "prompt": {
+        "text": "mijn vader en mijn moeder",
+        "audio": "audio/A1/familie/s004.ogg"
+      },
+      "transcript": "mi padre y mi madre",
+      "answers": ["mi padre y mi madre"],
+      "grammarTags": ["possessives"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.familie.s.005",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Wij hebben een zoon en een dochter.",
+      "prompt": {
+        "text": "Wij hebben een zoon en een dochter.",
+        "audio": "audio/A1/familie/s005.ogg"
+      },
+      "transcript": "Tenemos un hijo y una hija.",
+      "answers": ["Tenemos un hijo y una hija."],
+      "acceptAlso": [
+        "Nosotros tenemos un hijo y una hija.",
+        "Nosotras tenemos un hijo y una hija."
+      ],
+      "grammarTags": ["tener"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.familie.s.006",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Mijn broer is heel lang.",
+      "prompt": {
+        "text": "Mijn broer is heel lang.",
+        "audio": "audio/A1/familie/s006.ogg"
+      },
+      "transcript": "Mi hermano es muy alto.",
+      "answers": ["Mi hermano es muy alto."],
+      "grammarTags": ["gender-agreement"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.familie.s.007",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Hoe oud is je hond?",
+      "prompt": {
+        "text": "Hoe oud is je hond?",
+        "audio": "audio/A1/familie/s007.ogg"
+      },
+      "transcript": "¿Cuántos años tiene tu perro?",
+      "answers": ["¿Cuántos años tiene tu perro?"],
+      "grammarTags": ["tener", "questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.familie.s.008",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik heb geen kinderen.",
+      "prompt": {
+        "text": "Ik heb geen kinderen.",
+        "audio": "audio/A1/familie/s008.ogg"
+      },
+      "transcript": "No tengo hijos.",
+      "answers": ["No tengo hijos."],
+      "acceptAlso": ["Yo no tengo hijos."],
+      "grammarTags": ["tener"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.familie.s.009",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Mijn opa en oma wonen in Sevilla.",
+      "prompt": {
+        "text": "Mijn opa en oma wonen in Sevilla.",
+        "audio": "audio/A1/familie/s009.ogg"
+      },
+      "transcript": "Mis abuelos viven en Sevilla.",
+      "answers": ["Mis abuelos viven en Sevilla."],
+      "grammarTags": ["possessives"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.familie.s.010",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Haar man is Frans.",
+      "prompt": {
+        "text": "Haar man is Frans.",
+        "audio": "audio/A1/familie/s010.ogg"
+      },
+      "transcript": "Su marido es francés.",
+      "answers": ["Su marido es francés."],
+      "grammarTags": ["possessives", "nationalities"],
+      "placement": false
+    }
+  ]
+}

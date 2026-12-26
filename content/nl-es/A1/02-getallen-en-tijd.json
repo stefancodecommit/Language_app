@@ -1,0 +1,1132 @@
+{
+  "formatVersion": 2,
+  "id": "nl-es.A1.getallen-en-tijd",
+  "courseId": "nl-es",
+  "level": "A1",
+  "number": 2,
+  "title": "Getallen en tijd",
+  "goal": "Je kunt tot honderd tellen, zeggen hoe laat het is en vertellen op welke dag en hoe laat iets is.",
+  "cefr": "A1 Informatie uitwisselen: omgaan met getallen, dagen en kloktijden",
+  "curriculum": [
+    "PCIC A1 Gramática 6.1 (cuantificadores: numerales)",
+    "PCIC A1 Gramática 3.1 (artículo definido)",
+    "PCIC A1 Funciones 1.2 (pedir información)",
+    "PCIC A1 Nociones generales 2.1 (cantidad numérica)",
+    "PCIC A1 Nociones generales 4.2 (localización en el tiempo)"
+  ],
+  "review": {
+    "status": "concept",
+    "aiDrafted": true
+  },
+  "sources": [],
+  "lesson": {
+    "grammar": {
+      "title": "Hoe laat is het? Es la una, son las dos",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Vanaf dertig schrijf je de getallen los, met {{y}}: {{treinta y uno}} (31), {{cuarenta y dos}} (42). De getallen tot en met dertig zijn één woord: {{dieciséis}} (16), {{veinticinco}} (25)."
+        },
+        {
+          "type": "table",
+          "head": ["10–50", "60–100"],
+          "rows": [
+            ["{{diez}} (10)", "{{sesenta}} (60)"],
+            ["{{veinte}} (20)", "{{setenta}} (70)"],
+            ["{{treinta}} (30)", "{{ochenta}} (80)"],
+            ["{{cuarenta}} (40)", "{{noventa}} (90)"],
+            ["{{cincuenta}} (50)", "{{cien}} (100)"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Voor de tijd gebruik je {{ser}}. Bij één uur zeg je {{es la}}, bij alle andere uren {{son las}}."
+        },
+        {
+          "type": "example",
+          "target": "Es la una y media.",
+          "translation": "Het is half twee.",
+          "audio": "audio/A1/getallen-en-tijd/g01.ogg"
+        },
+        {
+          "type": "example",
+          "target": "Son las cuatro menos cuarto.",
+          "translation": "Het is kwart voor vier.",
+          "audio": "audio/A1/getallen-en-tijd/g02.ogg"
+        },
+        {
+          "type": "tip",
+          "text": "Let op bij halve uren: {{las dos y media}} is half drie, niet half twee. Je noemt in het Spaans het uur dat al voorbij is."
+        },
+        {
+          "type": "p",
+          "text": "Wil je zeggen hoe laat iets begint of is, dan gebruik je {{a}}: {{a la una}}, {{a las ocho}}."
+        },
+        {
+          "type": "example",
+          "target": "La clase es a las nueve de la mañana.",
+          "translation": "De les is om negen uur 's ochtends.",
+          "audio": "audio/A1/getallen-en-tijd/g03.ogg"
+        },
+        {
+          "type": "p",
+          "text": "Voor een dag zet je {{el}}: {{el lunes}} is \"op maandag\" of \"aanstaande maandag\". Zeg je welke dag het vandaag is, dan laat je {{el}} weg."
+        },
+        {
+          "type": "example",
+          "target": "Hoy es lunes. El examen es el jueves.",
+          "translation": "Vandaag is het maandag. Het examen is donderdag.",
+          "audio": "audio/A1/getallen-en-tijd/g04.ogg"
+        }
+      ]
+    },
+    "vocabulary": [
+      {
+        "id": "nl-es.A1.getallen-en-tijd.v.001",
+        "term": "el lunes",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "(op) maandag",
+        "forms": ["lunes"],
+        "audio": "audio/A1/getallen-en-tijd/v001.ogg",
+        "example": {
+          "text": "La clase es el lunes.",
+          "translation": "De les is op maandag.",
+          "audio": "audio/A1/getallen-en-tijd/v001-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.getallen-en-tijd.v.002",
+        "term": "el martes",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "(op) dinsdag",
+        "forms": ["martes"],
+        "audio": "audio/A1/getallen-en-tijd/v002.ogg",
+        "example": {
+          "text": "Hoy es martes.",
+          "translation": "Vandaag is het dinsdag.",
+          "audio": "audio/A1/getallen-en-tijd/v002-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.getallen-en-tijd.v.003",
+        "term": "el miércoles",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "(op) woensdag",
+        "forms": ["miércoles"],
+        "audio": "audio/A1/getallen-en-tijd/v003.ogg",
+        "example": {
+          "text": "El examen es el miércoles.",
+          "translation": "Het examen is op woensdag.",
+          "audio": "audio/A1/getallen-en-tijd/v003-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.getallen-en-tijd.v.004",
+        "term": "el jueves",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "(op) donderdag",
+        "forms": ["jueves"],
+        "audio": "audio/A1/getallen-en-tijd/v004.ogg",
+        "example": {
+          "text": "Mañana es jueves.",
+          "translation": "Morgen is het donderdag.",
+          "audio": "audio/A1/getallen-en-tijd/v004-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.getallen-en-tijd.v.005",
+        "term": "el viernes",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "(op) vrijdag",
+        "forms": ["viernes"],
+        "audio": "audio/A1/getallen-en-tijd/v005.ogg",
+        "example": {
+          "text": "El concierto es el viernes.",
+          "translation": "Het concert is op vrijdag.",
+          "audio": "audio/A1/getallen-en-tijd/v005-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.getallen-en-tijd.v.006",
+        "term": "el sábado",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "(op) zaterdag",
+        "forms": ["sábado", "sábados"],
+        "audio": "audio/A1/getallen-en-tijd/v006.ogg",
+        "example": {
+          "text": "La fiesta es el sábado.",
+          "translation": "Het feest is op zaterdag.",
+          "audio": "audio/A1/getallen-en-tijd/v006-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.getallen-en-tijd.v.007",
+        "term": "el domingo",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "(op) zondag",
+        "forms": ["domingo", "domingos"],
+        "audio": "audio/A1/getallen-en-tijd/v007.ogg",
+        "example": {
+          "text": "Hoy es domingo.",
+          "translation": "Vandaag is het zondag.",
+          "audio": "audio/A1/getallen-en-tijd/v007-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.getallen-en-tijd.v.008",
+        "term": "el día",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de dag",
+        "forms": ["día", "días"],
+        "audio": "audio/A1/getallen-en-tijd/v008.ogg",
+        "example": {
+          "text": "El lunes es un día largo.",
+          "translation": "Maandag is een lange dag.",
+          "audio": "audio/A1/getallen-en-tijd/v008-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.getallen-en-tijd.v.009",
+        "term": "la semana",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de week",
+        "forms": ["semana", "semanas"],
+        "audio": "audio/A1/getallen-en-tijd/v009.ogg",
+        "example": {
+          "text": "El examen es en una semana.",
+          "translation": "Het examen is over een week.",
+          "audio": "audio/A1/getallen-en-tijd/v009-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.getallen-en-tijd.v.010",
+        "term": "el fin de semana",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het weekend",
+        "forms": ["fin", "fines", "semana"],
+        "audio": "audio/A1/getallen-en-tijd/v010.ogg",
+        "example": {
+          "text": "El fin de semana es corto.",
+          "translation": "Het weekend is kort.",
+          "audio": "audio/A1/getallen-en-tijd/v010-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.getallen-en-tijd.v.011",
+        "term": "el mes",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de maand",
+        "forms": ["mes", "meses"],
+        "audio": "audio/A1/getallen-en-tijd/v011.ogg",
+        "example": {
+          "text": "Es un mes muy largo.",
+          "translation": "Het is een heel lange maand.",
+          "audio": "audio/A1/getallen-en-tijd/v011-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.getallen-en-tijd.v.012",
+        "term": "el año",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het jaar",
+        "forms": ["año", "años"],
+        "audio": "audio/A1/getallen-en-tijd/v012.ogg",
+        "example": {
+          "text": "Es un año muy largo.",
+          "translation": "Het is een heel lang jaar.",
+          "audio": "audio/A1/getallen-en-tijd/v012-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.getallen-en-tijd.v.013",
+        "term": "la hora",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "het uur",
+        "forms": ["hora", "horas"],
+        "audio": "audio/A1/getallen-en-tijd/v013.ogg",
+        "example": {
+          "text": "La clase es de una hora.",
+          "translation": "De les duurt een uur.",
+          "audio": "audio/A1/getallen-en-tijd/v013-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.getallen-en-tijd.v.014",
+        "term": "el minuto",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de minuut",
+        "forms": ["minuto", "minutos"],
+        "audio": "audio/A1/getallen-en-tijd/v014.ogg",
+        "example": {
+          "text": "Son las tres y diez minutos.",
+          "translation": "Het is tien minuten over drie.",
+          "audio": "audio/A1/getallen-en-tijd/v014-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.getallen-en-tijd.v.015",
+        "term": "el reloj",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het horloge, de klok",
+        "forms": ["reloj", "relojes"],
+        "audio": "audio/A1/getallen-en-tijd/v015.ogg",
+        "example": {
+          "text": "Mi reloj es muy bonito.",
+          "translation": "Mijn horloge is heel mooi.",
+          "audio": "audio/A1/getallen-en-tijd/v015-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.getallen-en-tijd.v.016",
+        "term": "la mañana",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de ochtend",
+        "forms": ["mañana", "mañanas"],
+        "audio": "audio/A1/getallen-en-tijd/v016.ogg",
+        "example": {
+          "text": "Son las diez de la mañana.",
+          "translation": "Het is tien uur 's ochtends.",
+          "audio": "audio/A1/getallen-en-tijd/v016-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.getallen-en-tijd.v.017",
+        "term": "la tarde",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de middag",
+        "forms": ["tarde", "tardes"],
+        "audio": "audio/A1/getallen-en-tijd/v017.ogg",
+        "example": {
+          "text": "Son las cinco de la tarde.",
+          "translation": "Het is vijf uur 's middags.",
+          "audio": "audio/A1/getallen-en-tijd/v017-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.getallen-en-tijd.v.018",
+        "term": "la noche",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de avond, de nacht",
+        "forms": ["noche", "noches"],
+        "audio": "audio/A1/getallen-en-tijd/v018.ogg",
+        "example": {
+          "text": "El concierto es a las nueve de la noche.",
+          "translation": "Het concert is om negen uur 's avonds.",
+          "audio": "audio/A1/getallen-en-tijd/v018-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.getallen-en-tijd.v.019",
+        "term": "hoy",
+        "partOfSpeech": "adverb",
+        "meaning": "vandaag",
+        "forms": ["hoy"],
+        "audio": "audio/A1/getallen-en-tijd/v019.ogg",
+        "example": {
+          "text": "Hoy es viernes.",
+          "translation": "Vandaag is het vrijdag.",
+          "audio": "audio/A1/getallen-en-tijd/v019-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.getallen-en-tijd.v.020",
+        "term": "mañana",
+        "partOfSpeech": "adverb",
+        "meaning": "morgen",
+        "forms": ["mañana"],
+        "audio": "audio/A1/getallen-en-tijd/v020.ogg",
+        "example": {
+          "text": "Mañana es sábado.",
+          "translation": "Morgen is het zaterdag.",
+          "audio": "audio/A1/getallen-en-tijd/v020-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.getallen-en-tijd.v.021",
+        "term": "y cuarto",
+        "partOfSpeech": "phrase",
+        "meaning": "kwart over",
+        "forms": ["cuarto"],
+        "audio": "audio/A1/getallen-en-tijd/v021.ogg",
+        "example": {
+          "text": "Son las seis y cuarto.",
+          "translation": "Het is kwart over zes.",
+          "audio": "audio/A1/getallen-en-tijd/v021-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.getallen-en-tijd.v.022",
+        "term": "y media",
+        "partOfSpeech": "phrase",
+        "meaning": "half (een half uur na het hele uur)",
+        "forms": ["media"],
+        "audio": "audio/A1/getallen-en-tijd/v022.ogg",
+        "example": {
+          "text": "Son las siete y media.",
+          "translation": "Het is half acht.",
+          "audio": "audio/A1/getallen-en-tijd/v022-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.getallen-en-tijd.v.023",
+        "term": "menos cuarto",
+        "partOfSpeech": "phrase",
+        "meaning": "kwart voor",
+        "forms": ["menos", "cuarto"],
+        "audio": "audio/A1/getallen-en-tijd/v023.ogg",
+        "example": {
+          "text": "Es la una menos cuarto.",
+          "translation": "Het is kwart voor één.",
+          "audio": "audio/A1/getallen-en-tijd/v023-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.getallen-en-tijd.v.024",
+        "term": "en punto",
+        "partOfSpeech": "phrase",
+        "meaning": "precies (op het hele uur)",
+        "forms": ["punto"],
+        "audio": "audio/A1/getallen-en-tijd/v024.ogg",
+        "example": {
+          "text": "La clase es a las ocho en punto.",
+          "translation": "De les is om acht uur precies.",
+          "audio": "audio/A1/getallen-en-tijd/v024-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.getallen-en-tijd.v.025",
+        "term": "¿qué hora es?",
+        "partOfSpeech": "phrase",
+        "meaning": "hoe laat is het?",
+        "forms": ["qué", "hora", "es"],
+        "audio": "audio/A1/getallen-en-tijd/v025.ogg",
+        "example": {
+          "text": "Perdón, ¿qué hora es?",
+          "translation": "Pardon, hoe laat is het?",
+          "audio": "audio/A1/getallen-en-tijd/v025-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.getallen-en-tijd.v.026",
+        "term": "¿a qué hora es?",
+        "partOfSpeech": "phrase",
+        "meaning": "hoe laat is het (begint het)?",
+        "forms": ["a", "qué", "hora", "es"],
+        "audio": "audio/A1/getallen-en-tijd/v026.ogg",
+        "example": {
+          "text": "¿A qué hora es la clase?",
+          "translation": "Hoe laat is de les?",
+          "audio": "audio/A1/getallen-en-tijd/v026-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.getallen-en-tijd.v.027",
+        "term": "la fiesta",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "het feest",
+        "forms": ["fiesta", "fiestas"],
+        "audio": "audio/A1/getallen-en-tijd/v027.ogg",
+        "example": {
+          "text": "La fiesta es a las diez.",
+          "translation": "Het feest is om tien uur.",
+          "audio": "audio/A1/getallen-en-tijd/v027-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.getallen-en-tijd.v.028",
+        "term": "el cumpleaños",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de verjaardag",
+        "forms": ["cumpleaños"],
+        "audio": "audio/A1/getallen-en-tijd/v028.ogg",
+        "example": {
+          "text": "Hoy es mi cumpleaños.",
+          "translation": "Vandaag ben ik jarig.",
+          "audio": "audio/A1/getallen-en-tijd/v028-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.getallen-en-tijd.v.029",
+        "term": "el concierto",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het concert",
+        "forms": ["concierto", "conciertos"],
+        "audio": "audio/A1/getallen-en-tijd/v029.ogg",
+        "example": {
+          "text": "¿Cuándo es el concierto?",
+          "translation": "Wanneer is het concert?",
+          "audio": "audio/A1/getallen-en-tijd/v029-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.getallen-en-tijd.v.030",
+        "term": "el examen",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het examen",
+        "forms": ["examen", "exámenes"],
+        "audio": "audio/A1/getallen-en-tijd/v030.ogg",
+        "example": {
+          "text": "El examen es muy largo.",
+          "translation": "Het examen is heel lang.",
+          "audio": "audio/A1/getallen-en-tijd/v030-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.getallen-en-tijd.v.031",
+        "term": "largo",
+        "partOfSpeech": "adjective",
+        "meaning": "lang",
+        "forms": ["largo", "larga", "largos", "largas"],
+        "audio": "audio/A1/getallen-en-tijd/v031.ogg",
+        "example": {
+          "text": "La clase es larga.",
+          "translation": "De les is lang.",
+          "audio": "audio/A1/getallen-en-tijd/v031-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.getallen-en-tijd.v.032",
+        "term": "corto",
+        "partOfSpeech": "adjective",
+        "meaning": "kort",
+        "forms": ["corto", "corta", "cortos", "cortas"],
+        "audio": "audio/A1/getallen-en-tijd/v032.ogg",
+        "example": {
+          "text": "El concierto es corto.",
+          "translation": "Het concert is kort.",
+          "audio": "audio/A1/getallen-en-tijd/v032-ex.ogg"
+        }
+      }
+    ],
+    "text": {
+      "kind": "dialogue",
+      "title": "¿Cuándo es la fiesta?",
+      "audio": "audio/A1/getallen-en-tijd/text.ogg",
+      "lines": [
+        {
+          "speaker": "Ana",
+          "text": "¡Hola, Pablo! El sábado es mi cumpleaños.",
+          "translation": "Hoi Pablo! Zaterdag ben ik jarig."
+        },
+        {
+          "speaker": "Pablo",
+          "text": "¡Qué bien! ¿Cuándo es la fiesta?",
+          "translation": "Wat leuk! Wanneer is het feest?"
+        },
+        {
+          "speaker": "Ana",
+          "text": "Es el sábado, a las nueve y media de la noche.",
+          "translation": "Het is zaterdag, om half tien 's avonds."
+        },
+        {
+          "speaker": "Pablo",
+          "text": "¿El sábado? El concierto de Marta es el sábado.",
+          "translation": "Zaterdag? Het concert van Marta is zaterdag."
+        },
+        {
+          "speaker": "Ana",
+          "text": "¿A qué hora es?",
+          "translation": "Hoe laat is het?"
+        },
+        {
+          "speaker": "Pablo",
+          "text": "Es a las siete. Es un concierto corto, de una hora.",
+          "translation": "Het is om zeven uur. Het is een kort concert, van een uur."
+        },
+        {
+          "speaker": "Ana",
+          "text": "¡Perfecto!",
+          "translation": "Perfect!"
+        },
+        {
+          "speaker": "Pablo",
+          "text": "¿Y qué hora es ahora?",
+          "translation": "En hoe laat is het nu?"
+        },
+        {
+          "speaker": "Ana",
+          "text": "Son las once menos cuarto.",
+          "translation": "Het is kwart voor elf."
+        },
+        {
+          "speaker": "Pablo",
+          "text": "¡La clase es a las once! ¡Hasta luego!",
+          "translation": "De les is om elf uur! Tot ziens!"
+        }
+      ],
+      "glossary": [
+        {
+          "word": "perfecto",
+          "meaning": "perfect"
+        }
+      ],
+      "voices": {
+        "Ana": "vrouw",
+        "Pablo": "man"
+      }
+    }
+  },
+  "exercises": [
+    {
+      "id": "nl-es.A1.getallen-en-tijd.r.001",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Hoy es martes. Mañana es el examen de español. Es a las nueve y cuarto de la mañana.",
+        "text": "Wanneer is het examen?"
+      },
+      "choices": [
+        "woensdag om kwart over negen",
+        "woensdag om kwart voor negen",
+        "dinsdag om kwart over negen"
+      ],
+      "answers": ["woensdag om kwart over negen"],
+      "grammarTags": ["days", "time"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.r.002",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "El concierto es el viernes a las ocho y media de la noche.",
+        "text": "Hoe laat is het concert?"
+      },
+      "choices": ["om half acht", "om half negen", "om acht uur"],
+      "answers": ["om half negen"],
+      "grammarTags": ["time"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.r.003",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "La clase de inglés es el lunes y el miércoles. La clase de español es el martes y el jueves.",
+        "text": "Op welke dag is er Spaanse les?"
+      },
+      "choices": ["woensdag", "donderdag", "maandag"],
+      "answers": ["donderdag"],
+      "grammarTags": ["days"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.r.004",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "—¿Qué hora es?\n—Es la una menos cuarto.\n—¡La clase es a la una!",
+        "text": "Over hoeveel minuten is de les?"
+      },
+      "choices": ["over 45 minuten", "over 30 minuten", "over 15 minuten"],
+      "answers": ["over 15 minuten"],
+      "grammarTags": ["time"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.r.005",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Mi número de teléfono es el sesenta y uno, treinta y cuatro, noventa y dos.",
+        "text": "Welk nummer is het?"
+      },
+      "choices": ["61 43 92", "71 34 92", "61 34 92"],
+      "answers": ["61 34 92"],
+      "grammarTags": ["numbers"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.r.006",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "La fiesta de Lucía es el fin de semana. No es el sábado.",
+        "text": "Op welke dag is het feest?"
+      },
+      "choices": ["zaterdag", "zondag", "vrijdag"],
+      "answers": ["zondag"],
+      "grammarTags": ["days"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.r.007",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Hoy es viernes. Son las seis de la tarde. ¡Es fin de semana!",
+        "text": "Welk deel van de dag is het?"
+      },
+      "choices": ["de vroege ochtend", "middernacht", "het eind van de middag"],
+      "answers": ["het eind van de middag"],
+      "grammarTags": ["time"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.r.008",
+      "skill": "reading",
+      "type": "text-answer",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "La clase es de cuarenta y cinco minutos. El concierto es de noventa minutos.",
+        "text": "Hoeveel minuten duurt het concert? Antwoord met een getal in cijfers."
+      },
+      "answers": ["90"],
+      "grammarTags": ["numbers"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.r.009",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "—¿Cuándo es tu cumpleaños?\n—Es mañana. Hoy es miércoles.",
+        "text": "Op welke dag is de verjaardag?"
+      },
+      "choices": ["vrijdag", "woensdag", "donderdag"],
+      "answers": ["donderdag"],
+      "grammarTags": ["days"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.r.010",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "La clase es a las diez en punto. Ahora son las diez y diez.",
+        "text": "Wat klopt er?"
+      },
+      "choices": ["de les is morgen", "de les is al begonnen", "de les begint zo"],
+      "answers": ["de les is al begonnen"],
+      "grammarTags": ["time"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.w.001",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Hoe laat is het?"
+      },
+      "answers": ["¿Qué hora es?"],
+      "grammarTags": ["time", "questions"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.w.002",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Het is half vier."
+      },
+      "answers": ["Son las tres y media."],
+      "grammarTags": ["time"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.w.003",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Vandaag is het maandag."
+      },
+      "answers": ["Hoy es lunes."],
+      "grammarTags": ["days"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.w.004",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Het feest is op zaterdag."
+      },
+      "answers": ["La fiesta es el sábado."],
+      "grammarTags": ["days"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.w.005",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "De les is om negen uur."
+      },
+      "answers": ["La clase es a las nueve."],
+      "grammarTags": ["time"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.w.006",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Hoe laat is het concert?"
+      },
+      "answers": ["¿A qué hora es el concierto?"],
+      "grammarTags": ["time", "questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.w.007",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Schrijf het getal in woorden: 47.",
+      "prompt": {
+        "text": "cuarenta y ___"
+      },
+      "answers": ["siete"],
+      "grammarTags": ["numbers"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.w.008",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul es la of son las in.",
+      "prompt": {
+        "text": "___ una y cuarto."
+      },
+      "answers": ["Es la"],
+      "grammarTags": ["time"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.w.009",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Schrijf het getal in woorden: 85.",
+      "prompt": {
+        "text": "___ y cinco"
+      },
+      "answers": ["ochenta"],
+      "grammarTags": ["numbers"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.w.010",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul de volgende dag in.",
+      "prompt": {
+        "text": "Hoy es miércoles. Mañana es ___."
+      },
+      "answers": ["jueves"],
+      "grammarTags": ["days"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.l.001",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Hoe laat is het?",
+      "prompt": {
+        "audio": "audio/A1/getallen-en-tijd/l001.ogg"
+      },
+      "transcript": "Son las cinco y media.",
+      "choices": ["5.30 uur", "4.30 uur", "5.15 uur"],
+      "answers": ["5.30 uur"],
+      "grammarTags": ["time"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.l.002",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Welk getal hoor je?",
+      "prompt": {
+        "audio": "audio/A1/getallen-en-tijd/l002.ogg"
+      },
+      "transcript": "Sesenta y siete.",
+      "choices": ["67", "77", "57"],
+      "answers": ["67"],
+      "grammarTags": ["numbers"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.l.003",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wanneer is het examen?",
+      "prompt": {
+        "audio": "audio/A1/getallen-en-tijd/l003.ogg"
+      },
+      "transcript": "El examen es el jueves a las once de la mañana.",
+      "choices": ["woensdag", "donderdag", "dinsdag"],
+      "answers": ["donderdag"],
+      "grammarTags": ["days"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.l.004",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Hoe laat begint de les?",
+      "prompt": {
+        "audio": "audio/A1/getallen-en-tijd/l004.ogg"
+      },
+      "transcript": "La clase es a las cuatro menos cuarto.",
+      "choices": ["16.15 uur", "16.45 uur", "15.45 uur"],
+      "answers": ["15.45 uur"],
+      "grammarTags": ["time"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.l.005",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Welke dag is het vandaag?",
+      "prompt": {
+        "audio": "audio/A1/getallen-en-tijd/l005.ogg"
+      },
+      "transcript": "Mañana es domingo.",
+      "choices": ["maandag", "zaterdag", "zondag"],
+      "answers": ["zaterdag"],
+      "grammarTags": ["days"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.l.006",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat is het telefoonnummer?",
+      "prompt": {
+        "audio": "audio/A1/getallen-en-tijd/l006.ogg"
+      },
+      "transcript": "Mi número es el noventa y tres, doce, cincuenta.",
+      "choices": ["93 2 15", "83 12 50", "93 12 50"],
+      "answers": ["93 12 50"],
+      "grammarTags": ["numbers"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.l.007",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/getallen-en-tijd/l007.ogg"
+      },
+      "transcript": "¿Qué hora es?",
+      "answers": ["¿Qué hora es?"],
+      "grammarTags": ["time"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.l.008",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/getallen-en-tijd/l008.ogg"
+      },
+      "transcript": "Hoy es viernes.",
+      "answers": ["Hoy es viernes."],
+      "grammarTags": ["days"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.l.009",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/getallen-en-tijd/l009.ogg"
+      },
+      "transcript": "Son las dos y media.",
+      "answers": ["Son las dos y media."],
+      "grammarTags": ["time"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.l.010",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/getallen-en-tijd/l010.ogg"
+      },
+      "transcript": "La fiesta es el domingo.",
+      "answers": ["La fiesta es el domingo."],
+      "grammarTags": ["days"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.s.001",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Pardon, hoe laat is het?",
+      "prompt": {
+        "text": "Pardon, hoe laat is het?",
+        "audio": "audio/A1/getallen-en-tijd/s001.ogg"
+      },
+      "transcript": "Perdón, ¿qué hora es?",
+      "answers": ["Perdón, ¿qué hora es?"],
+      "grammarTags": ["time", "questions"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.s.002",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Het is één uur.",
+      "prompt": {
+        "text": "Het is één uur.",
+        "audio": "audio/A1/getallen-en-tijd/s002.ogg"
+      },
+      "transcript": "Es la una.",
+      "answers": ["Es la una."],
+      "grammarTags": ["time"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.s.003",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Het is kwart over acht.",
+      "prompt": {
+        "text": "Het is kwart over acht.",
+        "audio": "audio/A1/getallen-en-tijd/s003.ogg"
+      },
+      "transcript": "Son las ocho y cuarto.",
+      "answers": ["Son las ocho y cuarto."],
+      "grammarTags": ["time"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.s.004",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Morgen is het dinsdag.",
+      "prompt": {
+        "text": "Morgen is het dinsdag.",
+        "audio": "audio/A1/getallen-en-tijd/s004.ogg"
+      },
+      "transcript": "Mañana es martes.",
+      "answers": ["Mañana es martes."],
+      "grammarTags": ["days"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.s.005",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Vandaag ben ik jarig.",
+      "prompt": {
+        "text": "Vandaag ben ik jarig.",
+        "audio": "audio/A1/getallen-en-tijd/s005.ogg"
+      },
+      "transcript": "Hoy es mi cumpleaños.",
+      "answers": ["Hoy es mi cumpleaños."],
+      "grammarTags": ["days"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.s.006",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: De les is op woensdag.",
+      "prompt": {
+        "text": "De les is op woensdag.",
+        "audio": "audio/A1/getallen-en-tijd/s006.ogg"
+      },
+      "transcript": "La clase es el miércoles.",
+      "answers": ["La clase es el miércoles."],
+      "grammarTags": ["days"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.s.007",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Het concert is om tien uur 's avonds.",
+      "prompt": {
+        "text": "Het concert is om tien uur 's avonds.",
+        "audio": "audio/A1/getallen-en-tijd/s007.ogg"
+      },
+      "transcript": "El concierto es a las diez de la noche.",
+      "answers": ["El concierto es a las diez de la noche."],
+      "grammarTags": ["time"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.s.008",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Hoe laat is het examen?",
+      "prompt": {
+        "text": "Hoe laat is het examen?",
+        "audio": "audio/A1/getallen-en-tijd/s008.ogg"
+      },
+      "transcript": "¿A qué hora es el examen?",
+      "answers": ["¿A qué hora es el examen?"],
+      "grammarTags": ["time", "questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.s.009",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: drieëndertig",
+      "prompt": {
+        "text": "drieëndertig",
+        "audio": "audio/A1/getallen-en-tijd/s009.ogg"
+      },
+      "transcript": "treinta y tres",
+      "answers": ["treinta y tres"],
+      "grammarTags": ["numbers"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.getallen-en-tijd.s.010",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Het is kwart voor zes.",
+      "prompt": {
+        "text": "Het is kwart voor zes.",
+        "audio": "audio/A1/getallen-en-tijd/s010.ogg"
+      },
+      "transcript": "Son las seis menos cuarto.",
+      "answers": ["Son las seis menos cuarto."],
+      "grammarTags": ["time"],
+      "placement": false
+    }
+  ]
+}

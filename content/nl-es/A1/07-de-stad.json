@@ -1,0 +1,1198 @@
+{
+  "formatVersion": 2,
+  "id": "nl-es.A1.de-stad",
+  "courseId": "nl-es",
+  "level": "A1",
+  "number": 7,
+  "title": "De stad",
+  "goal": "Je kunt de weg vragen, een eenvoudige routebeschrijving begrijpen en zeggen waar je naartoe gaat.",
+  "cefr": "A1 Gesprekken: de weg vragen en eenvoudige aanwijzingen volgen",
+  "curriculum": [
+    "PCIC A1 Gramática 9.3 (el imperativo)",
+    "PCIC A1 Gramática 9.1.1 (presente: ir)",
+    "PCIC A1 Funciones 4.1 (dar una instrucción)",
+    "PCIC A1 Nociones generales 3.6 (orientación, dirección)",
+    "PCIC A1 Nociones generales 3.4 (distancia)",
+    "PCIC A1 Nociones específicas 20.3.1 (ciudad)"
+  ],
+  "review": {
+    "status": "concept",
+    "aiDrafted": true
+  },
+  "sources": [],
+  "lesson": {
+    "grammar": {
+      "title": "Ir a en de gebiedende wijs",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Met {{ir a}} zeg je waar je naartoe gaat. {{Ir}} is onregelmatig."
+        },
+        {
+          "type": "table",
+          "head": ["", "ir (gaan)"],
+          "rows": [
+            ["ik", "{{voy}}"],
+            ["jij", "{{vas}}"],
+            ["hij, zij, u", "{{va}}"],
+            ["wij", "{{vamos}}"],
+            ["jullie", "{{vais}}"],
+            ["zij, u (meervoud)", "{{van}}"]
+          ]
+        },
+        {
+          "type": "example",
+          "target": "Voy a la estación. ¿Adónde vas tú?",
+          "translation": "Ik ga naar het station. Waar ga jij heen?",
+          "audio": "audio/A1/de-stad/g01.ogg"
+        },
+        {
+          "type": "p",
+          "text": "{{A}} en {{el}} worden samen {{al}}: {{voy al museo}}. Bij {{la}} verandert er niets: {{voy a la plaza}}."
+        },
+        {
+          "type": "p",
+          "text": "Als je iemand de weg wijst, gebruik je de gebiedende wijs. Tegen een vriend gebruik je de vorm bij {{tú}}, tegen een onbekende of ouder iemand de vorm bij {{usted}}."
+        },
+        {
+          "type": "table",
+          "head": ["", "tú", "usted"],
+          "rows": [
+            ["girar (afslaan)", "{{gira}}", "{{gire}}"],
+            ["tomar (nemen)", "{{toma}}", "{{tome}}"],
+            ["cruzar (oversteken)", "{{cruza}}", "{{cruce}}"],
+            ["seguir (doorgaan)", "{{sigue}}", "{{siga}}"],
+            ["mirar (kijken)", "{{mira}}", "{{mire}}"]
+          ]
+        },
+        {
+          "type": "example",
+          "target": "Siga todo recto y gire a la derecha.",
+          "translation": "Ga rechtdoor en sla rechtsaf. (u)",
+          "audio": "audio/A1/de-stad/g02.ogg"
+        },
+        {
+          "type": "example",
+          "target": "Toma la primera calle a la izquierda.",
+          "translation": "Neem de eerste straat links. (jij)",
+          "audio": "audio/A1/de-stad/g03.ogg"
+        },
+        {
+          "type": "tip",
+          "text": "Bij {{tú}} is de gebiedende wijs vaak gelijk aan de vorm van hij of zij: {{él gira}}, {{¡gira!}}"
+        },
+        {
+          "type": "list",
+          "items": [
+            "{{primero}}, {{primera}}: eerste",
+            "{{segundo}}, {{segunda}}: tweede",
+            "{{tercero}}, {{tercera}}: derde"
+          ]
+        }
+      ]
+    },
+    "vocabulary": [
+      {
+        "id": "nl-es.A1.de-stad.v.001",
+        "term": "ir",
+        "partOfSpeech": "verb",
+        "meaning": "gaan",
+        "forms": ["ir", "voy", "vas", "va", "vamos", "vais", "van"],
+        "audio": "audio/A1/de-stad/v001.ogg",
+        "example": {
+          "text": "Voy al supermercado.",
+          "translation": "Ik ga naar de supermarkt.",
+          "audio": "audio/A1/de-stad/v001-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.de-stad.v.002",
+        "term": "la ciudad",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de stad",
+        "forms": ["ciudad", "ciudades"],
+        "audio": "audio/A1/de-stad/v002.ogg",
+        "example": {
+          "text": "Sevilla es una ciudad muy bonita.",
+          "translation": "Sevilla is een heel mooie stad.",
+          "audio": "audio/A1/de-stad/v002-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.de-stad.v.003",
+        "term": "la estación",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "het station",
+        "forms": ["estación", "estaciones"],
+        "audio": "audio/A1/de-stad/v003.ogg",
+        "example": {
+          "text": "La estación está lejos.",
+          "translation": "Het station is ver weg.",
+          "audio": "audio/A1/de-stad/v003-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.de-stad.v.004",
+        "term": "el museo",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het museum",
+        "forms": ["museo", "museos"],
+        "audio": "audio/A1/de-stad/v004.ogg",
+        "example": {
+          "text": "El museo está en la plaza.",
+          "translation": "Het museum is op het plein.",
+          "audio": "audio/A1/de-stad/v004-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.de-stad.v.005",
+        "term": "el banco",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de bank (voor geld)",
+        "forms": ["banco", "bancos"],
+        "audio": "audio/A1/de-stad/v005.ogg",
+        "example": {
+          "text": "El banco está al lado del hotel.",
+          "translation": "De bank is naast het hotel.",
+          "audio": "audio/A1/de-stad/v005-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.de-stad.v.006",
+        "term": "la farmacia",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de apotheek",
+        "forms": ["farmacia", "farmacias"],
+        "audio": "audio/A1/de-stad/v006.ogg",
+        "example": {
+          "text": "¿Hay una farmacia cerca de aquí?",
+          "translation": "Is er hier in de buurt een apotheek?",
+          "audio": "audio/A1/de-stad/v006-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.de-stad.v.007",
+        "term": "el supermercado",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de supermarkt",
+        "forms": ["supermercado", "supermercados"],
+        "audio": "audio/A1/de-stad/v007.ogg",
+        "example": {
+          "text": "El supermercado está en mi calle.",
+          "translation": "De supermarkt is in mijn straat.",
+          "audio": "audio/A1/de-stad/v007-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.de-stad.v.008",
+        "term": "el mercado",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de markt",
+        "forms": ["mercado", "mercados"],
+        "audio": "audio/A1/de-stad/v008.ogg",
+        "example": {
+          "text": "Los jueves hay mercado.",
+          "translation": "Op donderdag is er markt.",
+          "audio": "audio/A1/de-stad/v008-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.de-stad.v.009",
+        "term": "la iglesia",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de kerk",
+        "forms": ["iglesia", "iglesias"],
+        "audio": "audio/A1/de-stad/v009.ogg",
+        "example": {
+          "text": "La iglesia es muy antigua.",
+          "translation": "De kerk is heel oud.",
+          "audio": "audio/A1/de-stad/v009-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.de-stad.v.010",
+        "term": "el parque",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het park",
+        "forms": ["parque", "parques"],
+        "audio": "audio/A1/de-stad/v010.ogg",
+        "example": {
+          "text": "Vamos al parque con los niños.",
+          "translation": "We gaan met de kinderen naar het park.",
+          "audio": "audio/A1/de-stad/v010-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.de-stad.v.011",
+        "term": "el cine",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de bioscoop",
+        "forms": ["cine", "cines"],
+        "audio": "audio/A1/de-stad/v011.ogg",
+        "example": {
+          "text": "¿Vas al cine el sábado?",
+          "translation": "Ga je zaterdag naar de bioscoop?",
+          "audio": "audio/A1/de-stad/v011-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.de-stad.v.012",
+        "term": "la biblioteca",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de bibliotheek",
+        "forms": ["biblioteca", "bibliotecas"],
+        "audio": "audio/A1/de-stad/v012.ogg",
+        "example": {
+          "text": "Estudio en la biblioteca.",
+          "translation": "Ik studeer in de bibliotheek.",
+          "audio": "audio/A1/de-stad/v012-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.de-stad.v.013",
+        "term": "el hotel",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het hotel",
+        "forms": ["hotel", "hoteles"],
+        "audio": "audio/A1/de-stad/v013.ogg",
+        "example": {
+          "text": "Mi hotel está en el centro.",
+          "translation": "Mijn hotel is in het centrum.",
+          "audio": "audio/A1/de-stad/v013-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.de-stad.v.014",
+        "term": "la playa",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "het strand",
+        "forms": ["playa", "playas"],
+        "audio": "audio/A1/de-stad/v014.ogg",
+        "example": {
+          "text": "Los domingos vamos a la playa.",
+          "translation": "Op zondag gaan we naar het strand.",
+          "audio": "audio/A1/de-stad/v014-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.de-stad.v.015",
+        "term": "el aeropuerto",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het vliegveld",
+        "forms": ["aeropuerto", "aeropuertos"],
+        "audio": "audio/A1/de-stad/v015.ogg",
+        "example": {
+          "text": "El aeropuerto está lejos de la ciudad.",
+          "translation": "Het vliegveld is ver van de stad.",
+          "audio": "audio/A1/de-stad/v015-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.de-stad.v.016",
+        "term": "la parada",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de halte",
+        "forms": ["parada", "paradas"],
+        "audio": "audio/A1/de-stad/v016.ogg",
+        "example": {
+          "text": "La parada está delante del banco.",
+          "translation": "De halte is voor de bank.",
+          "audio": "audio/A1/de-stad/v016-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.de-stad.v.017",
+        "term": "el autobús",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de bus",
+        "forms": ["autobús", "autobuses"],
+        "audio": "audio/A1/de-stad/v017.ogg",
+        "example": {
+          "text": "El autobús llega a las diez.",
+          "translation": "De bus komt om tien uur.",
+          "audio": "audio/A1/de-stad/v017-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.de-stad.v.018",
+        "term": "el metro",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de metro",
+        "forms": ["metro", "metros"],
+        "audio": "audio/A1/de-stad/v018.ogg",
+        "example": {
+          "text": "Voy al trabajo en metro.",
+          "translation": "Ik ga met de metro naar mijn werk.",
+          "audio": "audio/A1/de-stad/v018-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.de-stad.v.019",
+        "term": "el semáforo",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het stoplicht",
+        "forms": ["semáforo", "semáforos"],
+        "audio": "audio/A1/de-stad/v019.ogg",
+        "example": {
+          "text": "Gira en el semáforo.",
+          "translation": "Sla bij het stoplicht af.",
+          "audio": "audio/A1/de-stad/v019-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.de-stad.v.020",
+        "term": "la esquina",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de hoek (van de straat)",
+        "forms": ["esquina", "esquinas"],
+        "audio": "audio/A1/de-stad/v020.ogg",
+        "example": {
+          "text": "El café está en la esquina.",
+          "translation": "Het café is op de hoek.",
+          "audio": "audio/A1/de-stad/v020-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.de-stad.v.021",
+        "term": "el puente",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de brug",
+        "forms": ["puente", "puentes"],
+        "audio": "audio/A1/de-stad/v021.ogg",
+        "example": {
+          "text": "Cruza el puente.",
+          "translation": "Steek de brug over.",
+          "audio": "audio/A1/de-stad/v021-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.de-stad.v.022",
+        "term": "el mapa",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de plattegrond, de kaart",
+        "forms": ["mapa", "mapas"],
+        "audio": "audio/A1/de-stad/v022.ogg",
+        "example": {
+          "text": "Mira el mapa.",
+          "translation": "Kijk op de plattegrond.",
+          "audio": "audio/A1/de-stad/v022-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.de-stad.v.023",
+        "term": "el turista",
+        "partOfSpeech": "noun",
+        "gender": "mf",
+        "meaning": "de toerist",
+        "forms": ["turista", "turistas"],
+        "audio": "audio/A1/de-stad/v023.ogg",
+        "example": {
+          "text": "En la ciudad hay muchos turistas.",
+          "translation": "In de stad zijn veel toeristen.",
+          "audio": "audio/A1/de-stad/v023-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.de-stad.v.024",
+        "term": "girar",
+        "partOfSpeech": "verb",
+        "meaning": "afslaan",
+        "forms": ["girar", "giro", "giras", "gira", "giramos", "giráis", "giran", "gire"],
+        "audio": "audio/A1/de-stad/v024.ogg",
+        "example": {
+          "text": "Gira a la derecha.",
+          "translation": "Sla rechtsaf.",
+          "audio": "audio/A1/de-stad/v024-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.de-stad.v.025",
+        "term": "cruzar",
+        "partOfSpeech": "verb",
+        "meaning": "oversteken",
+        "forms": ["cruzar", "cruzo", "cruzas", "cruza", "cruzamos", "cruzáis", "cruzan", "cruce"],
+        "audio": "audio/A1/de-stad/v025.ogg",
+        "example": {
+          "text": "Cruce la plaza.",
+          "translation": "Steek het plein over.",
+          "audio": "audio/A1/de-stad/v025-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.de-stad.v.026",
+        "term": "seguir",
+        "partOfSpeech": "verb",
+        "meaning": "doorgaan, volgen",
+        "forms": ["seguir", "sigo", "sigues", "sigue", "seguimos", "seguís", "siguen", "siga"],
+        "audio": "audio/A1/de-stad/v026.ogg",
+        "example": {
+          "text": "Sigue todo recto.",
+          "translation": "Ga rechtdoor.",
+          "audio": "audio/A1/de-stad/v026-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.de-stad.v.027",
+        "term": "mirar",
+        "partOfSpeech": "verb",
+        "meaning": "kijken (naar)",
+        "forms": ["mirar", "miro", "miras", "mira", "miramos", "miráis", "miran", "mire"],
+        "audio": "audio/A1/de-stad/v027.ogg",
+        "example": {
+          "text": "Mire, el museo está allí.",
+          "translation": "Kijkt u, het museum is daar.",
+          "audio": "audio/A1/de-stad/v027-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.de-stad.v.028",
+        "term": "el pueblo",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het dorp",
+        "forms": ["pueblo", "pueblos"],
+        "audio": "audio/A1/de-stad/v028.ogg",
+        "example": {
+          "text": "Mis abuelos viven en un pueblo.",
+          "translation": "Mijn opa en oma wonen in een dorp.",
+          "audio": "audio/A1/de-stad/v028-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.de-stad.v.029",
+        "term": "todo recto",
+        "partOfSpeech": "phrase",
+        "meaning": "rechtdoor",
+        "forms": ["recto"],
+        "audio": "audio/A1/de-stad/v029.ogg",
+        "example": {
+          "text": "Sigue todo recto, por favor.",
+          "translation": "Ga rechtdoor, alsjeblieft.",
+          "audio": "audio/A1/de-stad/v029-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.de-stad.v.030",
+        "term": "a pie",
+        "partOfSpeech": "phrase",
+        "meaning": "te voet",
+        "forms": ["pie"],
+        "audio": "audio/A1/de-stad/v030.ogg",
+        "example": {
+          "text": "Voy a la escuela a pie.",
+          "translation": "Ik ga te voet naar school.",
+          "audio": "audio/A1/de-stad/v030-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.de-stad.v.031",
+        "term": "¿adónde vas?",
+        "partOfSpeech": "phrase",
+        "meaning": "waar ga je heen?",
+        "forms": ["adónde", "vas"],
+        "audio": "audio/A1/de-stad/v031.ogg",
+        "example": {
+          "text": "Hola, Luis. ¿Adónde vas?",
+          "translation": "Hoi Luis. Waar ga je heen?",
+          "audio": "audio/A1/de-stad/v031-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.de-stad.v.032",
+        "term": "¿cómo se va a…?",
+        "partOfSpeech": "phrase",
+        "meaning": "hoe kom je bij…?",
+        "forms": ["va"],
+        "audio": "audio/A1/de-stad/v032.ogg",
+        "example": {
+          "text": "¿Cómo se va a la estación?",
+          "translation": "Hoe kom je bij het station?",
+          "audio": "audio/A1/de-stad/v032-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.de-stad.v.033",
+        "term": "perdone",
+        "partOfSpeech": "phrase",
+        "meaning": "pardon (u)",
+        "forms": ["perdone"],
+        "audio": "audio/A1/de-stad/v033.ogg",
+        "example": {
+          "text": "Perdone, ¿dónde está el metro?",
+          "translation": "Pardon, waar is de metro?",
+          "audio": "audio/A1/de-stad/v033-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.de-stad.v.034",
+        "term": "aquí",
+        "partOfSpeech": "adverb",
+        "meaning": "hier",
+        "forms": ["aquí"],
+        "audio": "audio/A1/de-stad/v034.ogg",
+        "example": {
+          "text": "El banco está aquí.",
+          "translation": "De bank is hier.",
+          "audio": "audio/A1/de-stad/v034-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.de-stad.v.035",
+        "term": "allí",
+        "partOfSpeech": "adverb",
+        "meaning": "daar",
+        "forms": ["allí"],
+        "audio": "audio/A1/de-stad/v035.ogg",
+        "example": {
+          "text": "La parada está allí.",
+          "translation": "De halte is daar.",
+          "audio": "audio/A1/de-stad/v035-ex.ogg"
+        }
+      }
+    ],
+    "text": {
+      "kind": "dialogue",
+      "title": "¿Dónde está el museo?",
+      "audio": "audio/A1/de-stad/text.ogg",
+      "lines": [
+        {
+          "speaker": "Turista",
+          "text": "Perdone, señora. ¿Cómo se va al museo?",
+          "translation": "Pardon, mevrouw. Hoe kom ik bij het museum?"
+        },
+        {
+          "speaker": "Señora",
+          "text": "¿Al museo? Está cerca. ¿Va a pie?",
+          "translation": "Bij het museum? Dat is dichtbij. Gaat u te voet?"
+        },
+        {
+          "speaker": "Turista",
+          "text": "Sí, voy a pie.",
+          "translation": "Ja, ik ga te voet."
+        },
+        {
+          "speaker": "Señora",
+          "text": "Muy bien. Siga todo recto y cruce la plaza.",
+          "translation": "Goed. Ga rechtdoor en steek het plein over."
+        },
+        {
+          "speaker": "Turista",
+          "text": "Todo recto… y cruzo la plaza.",
+          "translation": "Rechtdoor… en ik steek het plein over."
+        },
+        {
+          "speaker": "Señora",
+          "text": "Después, tome la segunda calle a la izquierda.",
+          "translation": "Neem daarna de tweede straat links."
+        },
+        {
+          "speaker": "Turista",
+          "text": "¿La segunda a la izquierda?",
+          "translation": "De tweede links?"
+        },
+        {
+          "speaker": "Señora",
+          "text": "Sí. El museo está en la esquina, al lado de una iglesia.",
+          "translation": "Ja. Het museum is op de hoek, naast een kerk."
+        },
+        {
+          "speaker": "Turista",
+          "text": "¿Y hay una farmacia cerca del museo?",
+          "translation": "En is er een apotheek dicht bij het museum?"
+        },
+        {
+          "speaker": "Señora",
+          "text": "Sí, mire: está aquí, delante del banco.",
+          "translation": "Ja, kijk: die is hier, voor de bank."
+        },
+        {
+          "speaker": "Turista",
+          "text": "¡Muchas gracias!",
+          "translation": "Dank u wel!"
+        },
+        {
+          "speaker": "Señora",
+          "text": "De nada. ¡Hasta luego!",
+          "translation": "Graag gedaan. Tot ziens!"
+        }
+      ],
+      "voices": {
+        "Turista": "man",
+        "Señora": "vrouw"
+      }
+    }
+  },
+  "exercises": [
+    {
+      "id": "nl-es.A1.de-stad.r.001",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Sigue todo recto, cruza el puente y gira a la derecha. El cine está en la esquina.",
+        "text": "Wat doe je na de brug?"
+      },
+      "choices": ["rechtdoor gaan", "linksaf slaan", "rechtsaf slaan"],
+      "answers": ["rechtsaf slaan"],
+      "grammarTags": ["imperative", "directions"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.de-stad.r.002",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "—Perdone, ¿hay un banco cerca de aquí?\n—Sí, está en la plaza, al lado de la farmacia.",
+        "text": "Waar is de bank?"
+      },
+      "choices": ["ver van het plein", "achter de apotheek", "naast de apotheek"],
+      "answers": ["naast de apotheek"],
+      "grammarTags": ["places", "prepositions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.de-stad.r.003",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Los lunes voy al trabajo en autobús, pero los viernes voy a pie.",
+        "text": "Hoe gaat deze persoon op vrijdag?"
+      },
+      "choices": ["met de bus", "met de metro", "te voet"],
+      "answers": ["te voet"],
+      "grammarTags": ["travel"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.de-stad.r.004",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "—¿Adónde vas?\n—Voy a la biblioteca. Mañana tengo un examen.",
+        "text": "Waarom gaat deze persoon naar de bibliotheek?"
+      },
+      "choices": ["om te leren", "om te werken", "om uit te rusten"],
+      "answers": ["om te leren"],
+      "grammarTags": ["places"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.de-stad.r.005",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Tome la primera calle a la izquierda y después la segunda a la derecha.",
+        "text": "Waar sla je het eerst af?"
+      },
+      "choices": ["naar links", "naar rechts", "je gaat rechtdoor"],
+      "answers": ["naar links"],
+      "grammarTags": ["imperative", "directions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.de-stad.r.006",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "La estación está muy lejos. Tome el metro; la parada está delante del hotel.",
+        "text": "Welk advies krijgt deze persoon?"
+      },
+      "choices": ["de bus nemen", "te voet gaan", "de metro nemen"],
+      "answers": ["de metro nemen"],
+      "grammarTags": ["imperative", "travel"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.de-stad.r.007",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "El sábado vamos al mercado por la mañana y al cine por la noche.",
+        "text": "Waar gaan ze 's avonds heen?"
+      },
+      "choices": ["naar de markt", "naar de bioscoop", "naar het park"],
+      "answers": ["naar de bioscoop"],
+      "grammarTags": ["places"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.de-stad.r.008",
+      "skill": "reading",
+      "type": "text-answer",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "En mi calle hay un supermercado, una iglesia y dos farmacias.",
+        "text": "Hoeveel apotheken zijn er? Antwoord met een getal in cijfers."
+      },
+      "answers": ["2"],
+      "grammarTags": ["places", "numbers"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.de-stad.r.009",
+      "skill": "reading",
+      "type": "text-answer",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Ana va a la playa. Pablo va al museo. Marta va al parque con los niños.",
+        "text": "Wie gaat er met kinderen op stap? Antwoord met één naam."
+      },
+      "answers": ["Marta"],
+      "grammarTags": ["places"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.de-stad.r.010",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "El hotel está cerca de la playa y lejos del aeropuerto.",
+        "text": "Wat is ver van het hotel?"
+      },
+      "choices": ["het vliegveld", "het centrum", "het strand"],
+      "answers": ["het vliegveld"],
+      "grammarTags": ["places", "prepositions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.de-stad.w.001",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik ga naar het station."
+      },
+      "answers": ["Voy a la estación."],
+      "acceptAlso": ["Yo voy a la estación."],
+      "grammarTags": ["places"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.de-stad.w.002",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Waar ga je heen?"
+      },
+      "answers": ["¿Adónde vas?"],
+      "acceptAlso": ["¿A dónde vas?", "¿Adónde vas tú?"],
+      "grammarTags": ["questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.de-stad.w.003",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Is er een apotheek dichtbij?"
+      },
+      "answers": ["¿Hay una farmacia cerca?"],
+      "acceptAlso": ["¿Hay una farmacia cerca de aquí?", "¿Hay alguna farmacia cerca?"],
+      "grammarTags": ["hay", "questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.de-stad.w.004",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Wij gaan naar het park."
+      },
+      "answers": ["Vamos al parque."],
+      "acceptAlso": ["Nosotros vamos al parque.", "Nosotras vamos al parque."],
+      "grammarTags": ["places"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.de-stad.w.005",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Sla rechtsaf. (jij)"
+      },
+      "answers": ["Gira a la derecha."],
+      "grammarTags": ["imperative", "directions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.de-stad.w.006",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ga rechtdoor. (u)"
+      },
+      "answers": ["Siga todo recto."],
+      "acceptAlso": ["Siga recto."],
+      "grammarTags": ["imperative", "directions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.de-stad.w.007",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul de juiste vorm van ir in.",
+      "prompt": {
+        "text": "Mis hijos ___ a la escuela en autobús."
+      },
+      "answers": ["van"],
+      "grammarTags": ["present"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.de-stad.w.008",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul al of a la in.",
+      "prompt": {
+        "text": "El domingo voy ___ museo."
+      },
+      "answers": ["al"],
+      "grammarTags": ["places"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.de-stad.w.009",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul al of a la in.",
+      "prompt": {
+        "text": "¿Vas ___ playa mañana?"
+      },
+      "answers": ["a la"],
+      "grammarTags": ["places"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.de-stad.w.010",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul de gebiedende wijs van cruzar in (tú).",
+      "prompt": {
+        "text": "___ la plaza y gira a la izquierda."
+      },
+      "answers": ["Cruza"],
+      "grammarTags": ["imperative"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.de-stad.l.001",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Waar gaat de man heen?",
+      "prompt": {
+        "audio": "audio/A1/de-stad/l001.ogg"
+      },
+      "transcript": "Hola, Carmen. Voy al supermercado.",
+      "choices": ["naar de markt", "naar het museum", "naar de supermarkt"],
+      "answers": ["naar de supermarkt"],
+      "grammarTags": ["places"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.de-stad.l.002",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat moet je doen?",
+      "prompt": {
+        "audio": "audio/A1/de-stad/l002.ogg"
+      },
+      "transcript": "Gire a la izquierda en el semáforo.",
+      "choices": [
+        "rechtsaf bij het stoplicht",
+        "linksaf bij het stoplicht",
+        "rechtdoor bij het stoplicht"
+      ],
+      "answers": ["linksaf bij het stoplicht"],
+      "grammarTags": ["imperative", "directions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.de-stad.l.003",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Waar is de halte?",
+      "prompt": {
+        "audio": "audio/A1/de-stad/l003.ogg"
+      },
+      "transcript": "La parada del autobús está delante de la iglesia.",
+      "choices": ["achter de kerk", "naast het hotel", "voor de kerk"],
+      "answers": ["voor de kerk"],
+      "grammarTags": ["prepositions", "places"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.de-stad.l.004",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Welke straat moet je nemen?",
+      "prompt": {
+        "audio": "audio/A1/de-stad/l004.ogg"
+      },
+      "transcript": "Tome la tercera calle a la derecha.",
+      "choices": ["de derde links", "de derde rechts", "de tweede rechts"],
+      "answers": ["de derde rechts"],
+      "grammarTags": ["directions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.de-stad.l.005",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Hoe gaat de vrouw naar haar werk?",
+      "prompt": {
+        "audio": "audio/A1/de-stad/l005.ogg"
+      },
+      "transcript": "Mi oficina está lejos y voy en metro todos los días.",
+      "choices": ["met de metro", "te voet", "met de bus"],
+      "answers": ["met de metro"],
+      "grammarTags": ["travel"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.de-stad.l.006",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat zoekt de man?",
+      "prompt": {
+        "audio": "audio/A1/de-stad/l006.ogg"
+      },
+      "transcript": "Perdone, ¿cómo se va a la biblioteca?",
+      "choices": ["de bibliotheek", "de bioscoop", "de apotheek"],
+      "answers": ["de bibliotheek"],
+      "grammarTags": ["questions", "places"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.de-stad.l.007",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/de-stad/l007.ogg"
+      },
+      "transcript": "¿Dónde está la estación?",
+      "answers": ["¿Dónde está la estación?"],
+      "grammarTags": ["questions", "places"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.de-stad.l.008",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/de-stad/l008.ogg"
+      },
+      "transcript": "Sigue todo recto.",
+      "answers": ["Sigue todo recto."],
+      "grammarTags": ["imperative", "directions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.de-stad.l.009",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/de-stad/l009.ogg"
+      },
+      "transcript": "Voy al cine con mi hermana.",
+      "answers": ["Voy al cine con mi hermana."],
+      "grammarTags": ["places"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.de-stad.l.010",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/de-stad/l010.ogg"
+      },
+      "transcript": "El banco está en la esquina.",
+      "answers": ["El banco está en la esquina."],
+      "grammarTags": ["places"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.de-stad.s.001",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Pardon, waar is het museum? (u)",
+      "prompt": {
+        "text": "Pardon, waar is het museum? (u)",
+        "audio": "audio/A1/de-stad/s001.ogg"
+      },
+      "transcript": "Perdone, ¿dónde está el museo?",
+      "answers": ["Perdone, ¿dónde está el museo?"],
+      "acceptAlso": ["Perdón, ¿dónde está el museo?"],
+      "grammarTags": ["questions", "places"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.de-stad.s.002",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Hoe kom ik bij het station?",
+      "prompt": {
+        "text": "Hoe kom ik bij het station?",
+        "audio": "audio/A1/de-stad/s002.ogg"
+      },
+      "transcript": "¿Cómo se va a la estación?",
+      "answers": ["¿Cómo se va a la estación?"],
+      "acceptAlso": ["¿Cómo voy a la estación?"],
+      "grammarTags": ["questions", "directions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.de-stad.s.003",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik ga naar de bioscoop.",
+      "prompt": {
+        "text": "Ik ga naar de bioscoop.",
+        "audio": "audio/A1/de-stad/s003.ogg"
+      },
+      "transcript": "Voy al cine.",
+      "answers": ["Voy al cine."],
+      "acceptAlso": ["Yo voy al cine."],
+      "grammarTags": ["places"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.de-stad.s.004",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ga rechtdoor. (jij)",
+      "prompt": {
+        "text": "Ga rechtdoor. (jij)",
+        "audio": "audio/A1/de-stad/s004.ogg"
+      },
+      "transcript": "Sigue todo recto.",
+      "answers": ["Sigue todo recto."],
+      "acceptAlso": ["Sigue recto.", "Ve todo recto."],
+      "grammarTags": ["imperative", "directions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.de-stad.s.005",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Neem de eerste straat rechts. (u)",
+      "prompt": {
+        "text": "Neem de eerste straat rechts. (u)",
+        "audio": "audio/A1/de-stad/s005.ogg"
+      },
+      "transcript": "Tome la primera calle a la derecha.",
+      "answers": ["Tome la primera calle a la derecha."],
+      "acceptAlso": ["Tome la primera a la derecha."],
+      "grammarTags": ["imperative", "directions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.de-stad.s.006",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Is er een bank in de buurt?",
+      "prompt": {
+        "text": "Is er een bank in de buurt?",
+        "audio": "audio/A1/de-stad/s006.ogg"
+      },
+      "transcript": "¿Hay un banco cerca?",
+      "answers": ["¿Hay un banco cerca?"],
+      "acceptAlso": ["¿Hay un banco cerca de aquí?", "¿Hay algún banco cerca?"],
+      "grammarTags": ["hay", "questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.de-stad.s.007",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Het hotel is heel dichtbij.",
+      "prompt": {
+        "text": "Het hotel is heel dichtbij.",
+        "audio": "audio/A1/de-stad/s007.ogg"
+      },
+      "transcript": "El hotel está muy cerca.",
+      "answers": ["El hotel está muy cerca."],
+      "grammarTags": ["estar", "places"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.de-stad.s.008",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: We gaan te voet.",
+      "prompt": {
+        "text": "We gaan te voet.",
+        "audio": "audio/A1/de-stad/s008.ogg"
+      },
+      "transcript": "Vamos a pie.",
+      "answers": ["Vamos a pie."],
+      "acceptAlso": ["Nosotros vamos a pie.", "Nosotras vamos a pie.", "Vamos andando."],
+      "grammarTags": ["travel"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.de-stad.s.009",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Steek het plein over. (jij)",
+      "prompt": {
+        "text": "Steek het plein over. (jij)",
+        "audio": "audio/A1/de-stad/s009.ogg"
+      },
+      "transcript": "Cruza la plaza.",
+      "answers": ["Cruza la plaza."],
+      "grammarTags": ["imperative", "directions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.de-stad.s.010",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: De halte is naast het park.",
+      "prompt": {
+        "text": "De halte is naast het park.",
+        "audio": "audio/A1/de-stad/s010.ogg"
+      },
+      "transcript": "La parada está al lado del parque.",
+      "answers": ["La parada está al lado del parque."],
+      "grammarTags": ["prepositions"],
+      "placement": false
+    }
+  ]
+}

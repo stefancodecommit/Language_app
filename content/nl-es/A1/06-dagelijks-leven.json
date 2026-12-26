@@ -1,0 +1,1271 @@
+{
+  "formatVersion": 2,
+  "id": "nl-es.A1.dagelijks-leven",
+  "courseId": "nl-es",
+  "level": "A1",
+  "number": 6,
+  "title": "Dagelijks leven",
+  "goal": "Je kunt vertellen wat je op een gewone dag doet, hoe laat en hoe vaak.",
+  "cefr": "A1 Productie: de dagelijkse routine beschrijven",
+  "curriculum": [
+    "PCIC A1 Gramática 9.1.1 (presente: verbos regulares)",
+    "PCIC A1 Gramática 7.1.4 (valores de se: verbos reflexivos)",
+    "PCIC A1 Funciones 1.3 (dar información)",
+    "PCIC A1 Nociones generales 4.3.12 (frecuencia)",
+    "PCIC A1 Nociones específicas 7.3 (actividad laboral)",
+    "PCIC A1 Nociones específicas 13.6 (higiene)"
+  ],
+  "review": {
+    "status": "concept",
+    "aiDrafted": true
+  },
+  "sources": [],
+  "lesson": {
+    "grammar": {
+      "title": "Regelmatige en wederkerende werkwoorden",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Regelmatige werkwoorden eindigen op {{-ar}}, {{-er}} of {{-ir}}. Je haalt die uitgang weg en zet er een nieuwe achter."
+        },
+        {
+          "type": "table",
+          "head": ["", "trabajar (werken)", "comer (eten)", "escribir (schrijven)"],
+          "rows": [
+            ["ik", "{{trabajo}}", "{{como}}", "{{escribo}}"],
+            ["jij", "{{trabajas}}", "{{comes}}", "{{escribes}}"],
+            ["hij, zij, u", "{{trabaja}}", "{{come}}", "{{escribe}}"],
+            ["wij", "{{trabajamos}}", "{{comemos}}", "{{escribimos}}"],
+            ["jullie", "{{trabajáis}}", "{{coméis}}", "{{escribís}}"],
+            ["zij, u (meervoud)", "{{trabajan}}", "{{comen}}", "{{escriben}}"]
+          ]
+        },
+        {
+          "type": "example",
+          "target": "Trabajo en una oficina y como a las dos.",
+          "translation": "Ik werk op een kantoor en eet om twee uur.",
+          "audio": "audio/A1/dagelijks-leven/g01.ogg"
+        },
+        {
+          "type": "p",
+          "text": "Bij wederkerende werkwoorden doe je iets bij jezelf. Ze eindigen op {{-se}}. Net als bij {{llamarse}} zet je {{me}}, {{te}}, {{se}}, {{nos}}, {{os}} of {{se}} voor het werkwoord."
+        },
+        {
+          "type": "example",
+          "target": "Me levanto a las siete y me ducho.",
+          "translation": "Ik sta om zeven uur op en ga douchen.",
+          "audio": "audio/A1/dagelijks-leven/g02.ogg"
+        },
+        {
+          "type": "example",
+          "target": "Mis hijos se acuestan a las nueve.",
+          "translation": "Mijn kinderen gaan om negen uur naar bed.",
+          "audio": "audio/A1/dagelijks-leven/g03.ogg"
+        },
+        {
+          "type": "tip",
+          "text": "In {{acostarse}} verandert de o in ue: {{me acuesto}}, {{te acuestas}}, {{se acuesta}}, maar {{nos acostamos}}."
+        },
+        {
+          "type": "p",
+          "text": "Zo zeg je hoe vaak je iets doet:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "{{los lunes}} (elke maandag); vergelijk {{el lunes}} (aanstaande maandag)",
+            "{{siempre}} (altijd)",
+            "{{normalmente}} (meestal)",
+            "{{a veces}} (soms)",
+            "{{nunca}} (nooit): {{Nunca desayuno}} of {{No desayuno nunca}}"
+          ]
+        }
+      ]
+    },
+    "vocabulary": [
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.001",
+        "term": "levantarse",
+        "partOfSpeech": "verb",
+        "meaning": "opstaan",
+        "forms": [
+          "levantarse",
+          "levanto",
+          "levantas",
+          "levanta",
+          "levantamos",
+          "levantáis",
+          "levantan"
+        ],
+        "audio": "audio/A1/dagelijks-leven/v001.ogg",
+        "example": {
+          "text": "Me levanto a las siete.",
+          "translation": "Ik sta om zeven uur op.",
+          "audio": "audio/A1/dagelijks-leven/v001-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.002",
+        "term": "ducharse",
+        "partOfSpeech": "verb",
+        "meaning": "douchen",
+        "forms": [
+          "ducharse",
+          "duchar",
+          "ducharme",
+          "ducho",
+          "duchas",
+          "ducha",
+          "duchamos",
+          "ducháis",
+          "duchan"
+        ],
+        "audio": "audio/A1/dagelijks-leven/v002.ogg",
+        "example": {
+          "text": "Mi marido se ducha por la noche.",
+          "translation": "Mijn man doucht 's avonds.",
+          "audio": "audio/A1/dagelijks-leven/v002-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.003",
+        "term": "acostarse",
+        "partOfSpeech": "verb",
+        "meaning": "naar bed gaan",
+        "forms": [
+          "acostarse",
+          "acuesto",
+          "acuestas",
+          "acuesta",
+          "acostamos",
+          "acostáis",
+          "acuestan"
+        ],
+        "audio": "audio/A1/dagelijks-leven/v003.ogg",
+        "example": {
+          "text": "¿A qué hora te acuestas?",
+          "translation": "Hoe laat ga je naar bed?",
+          "audio": "audio/A1/dagelijks-leven/v003-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.004",
+        "term": "desayunar",
+        "partOfSpeech": "verb",
+        "meaning": "ontbijten",
+        "forms": [
+          "desayunar",
+          "desayuno",
+          "desayunas",
+          "desayuna",
+          "desayunamos",
+          "desayunáis",
+          "desayunan"
+        ],
+        "audio": "audio/A1/dagelijks-leven/v004.ogg",
+        "example": {
+          "text": "Desayuno pan con queso.",
+          "translation": "Ik ontbijt met brood met kaas.",
+          "audio": "audio/A1/dagelijks-leven/v004-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.005",
+        "term": "comer",
+        "partOfSpeech": "verb",
+        "meaning": "eten, lunchen",
+        "forms": ["comer", "como", "comes", "come", "comemos", "coméis", "comen"],
+        "audio": "audio/A1/dagelijks-leven/v005.ogg",
+        "example": {
+          "text": "Comemos a las dos y media.",
+          "translation": "Wij eten om half drie.",
+          "audio": "audio/A1/dagelijks-leven/v005-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.006",
+        "term": "cenar",
+        "partOfSpeech": "verb",
+        "meaning": "avondeten",
+        "forms": ["cenar", "ceno", "cenas", "cena", "cenamos", "cenáis", "cenan"],
+        "audio": "audio/A1/dagelijks-leven/v006.ogg",
+        "example": {
+          "text": "Mis padres cenan a las nueve.",
+          "translation": "Mijn ouders eten 's avonds om negen uur.",
+          "audio": "audio/A1/dagelijks-leven/v006-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.007",
+        "term": "beber",
+        "partOfSpeech": "verb",
+        "meaning": "drinken",
+        "forms": ["beber", "bebo", "bebes", "bebe", "bebemos", "bebéis", "beben"],
+        "audio": "audio/A1/dagelijks-leven/v007.ogg",
+        "example": {
+          "text": "No bebo café por la noche.",
+          "translation": "Ik drink 's avonds geen koffie.",
+          "audio": "audio/A1/dagelijks-leven/v007-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.008",
+        "term": "trabajar",
+        "partOfSpeech": "verb",
+        "meaning": "werken",
+        "forms": [
+          "trabajar",
+          "trabajo",
+          "trabajas",
+          "trabaja",
+          "trabajamos",
+          "trabajáis",
+          "trabajan"
+        ],
+        "audio": "audio/A1/dagelijks-leven/v008.ogg",
+        "example": {
+          "text": "Mi hermana trabaja en un hospital.",
+          "translation": "Mijn zus werkt in een ziekenhuis.",
+          "audio": "audio/A1/dagelijks-leven/v008-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.009",
+        "term": "estudiar",
+        "partOfSpeech": "verb",
+        "meaning": "studeren, leren",
+        "forms": [
+          "estudiar",
+          "estudio",
+          "estudias",
+          "estudia",
+          "estudiamos",
+          "estudiáis",
+          "estudian"
+        ],
+        "audio": "audio/A1/dagelijks-leven/v009.ogg",
+        "example": {
+          "text": "Estudio español los lunes.",
+          "translation": "Ik leer op maandag Spaans.",
+          "audio": "audio/A1/dagelijks-leven/v009-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.010",
+        "term": "hablar",
+        "partOfSpeech": "verb",
+        "meaning": "spreken, praten",
+        "forms": ["hablar", "hablo", "hablas", "habla", "hablamos", "habláis", "hablan"],
+        "audio": "audio/A1/dagelijks-leven/v010.ogg",
+        "example": {
+          "text": "¿Hablas inglés?",
+          "translation": "Spreek je Engels?",
+          "audio": "audio/A1/dagelijks-leven/v010-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.011",
+        "term": "leer",
+        "partOfSpeech": "verb",
+        "meaning": "lezen",
+        "forms": ["leer", "leo", "lees", "lee", "leemos", "leéis", "leen"],
+        "audio": "audio/A1/dagelijks-leven/v011.ogg",
+        "example": {
+          "text": "Leo un libro en la cama.",
+          "translation": "Ik lees een boek in bed.",
+          "audio": "audio/A1/dagelijks-leven/v011-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.012",
+        "term": "escribir",
+        "partOfSpeech": "verb",
+        "meaning": "schrijven",
+        "forms": [
+          "escribir",
+          "escribo",
+          "escribes",
+          "escribe",
+          "escribimos",
+          "escribís",
+          "escriben"
+        ],
+        "audio": "audio/A1/dagelijks-leven/v012.ogg",
+        "example": {
+          "text": "Mi amigo escribe un correo.",
+          "translation": "Mijn vriend schrijft een e-mail.",
+          "audio": "audio/A1/dagelijks-leven/v012-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.013",
+        "term": "escuchar",
+        "partOfSpeech": "verb",
+        "meaning": "luisteren (naar)",
+        "forms": [
+          "escuchar",
+          "escucho",
+          "escuchas",
+          "escucha",
+          "escuchamos",
+          "escucháis",
+          "escuchan"
+        ],
+        "audio": "audio/A1/dagelijks-leven/v013.ogg",
+        "example": {
+          "text": "Escuchamos la radio en la cocina.",
+          "translation": "Wij luisteren in de keuken naar de radio.",
+          "audio": "audio/A1/dagelijks-leven/v013-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.014",
+        "term": "cocinar",
+        "partOfSpeech": "verb",
+        "meaning": "koken",
+        "forms": ["cocinar", "cocino", "cocinas", "cocina", "cocinamos", "cocináis", "cocinan"],
+        "audio": "audio/A1/dagelijks-leven/v014.ogg",
+        "example": {
+          "text": "Mi padre cocina muy bien.",
+          "translation": "Mijn vader kookt heel goed.",
+          "audio": "audio/A1/dagelijks-leven/v014-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.015",
+        "term": "limpiar",
+        "partOfSpeech": "verb",
+        "meaning": "schoonmaken",
+        "forms": ["limpiar", "limpio", "limpias", "limpia", "limpiamos", "limpiáis", "limpian"],
+        "audio": "audio/A1/dagelijks-leven/v015.ogg",
+        "example": {
+          "text": "Los sábados limpio la casa.",
+          "translation": "Op zaterdag maak ik het huis schoon.",
+          "audio": "audio/A1/dagelijks-leven/v015-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.016",
+        "term": "descansar",
+        "partOfSpeech": "verb",
+        "meaning": "uitrusten",
+        "forms": [
+          "descansar",
+          "descanso",
+          "descansas",
+          "descansa",
+          "descansamos",
+          "descansáis",
+          "descansan"
+        ],
+        "audio": "audio/A1/dagelijks-leven/v016.ogg",
+        "example": {
+          "text": "Los domingos descansamos.",
+          "translation": "Op zondag rusten we uit.",
+          "audio": "audio/A1/dagelijks-leven/v016-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.017",
+        "term": "llegar",
+        "partOfSpeech": "verb",
+        "meaning": "aankomen",
+        "forms": ["llegar", "llego", "llegas", "llega", "llegamos", "llegáis", "llegan"],
+        "audio": "audio/A1/dagelijks-leven/v017.ogg",
+        "example": {
+          "text": "Llego a casa a las seis.",
+          "translation": "Ik kom om zes uur thuis.",
+          "audio": "audio/A1/dagelijks-leven/v017-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.018",
+        "term": "terminar",
+        "partOfSpeech": "verb",
+        "meaning": "eindigen, klaar zijn",
+        "forms": [
+          "terminar",
+          "termino",
+          "terminas",
+          "termina",
+          "terminamos",
+          "termináis",
+          "terminan"
+        ],
+        "audio": "audio/A1/dagelijks-leven/v018.ogg",
+        "example": {
+          "text": "La clase termina a las once.",
+          "translation": "De les eindigt om elf uur.",
+          "audio": "audio/A1/dagelijks-leven/v018-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.019",
+        "term": "el trabajo",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het werk",
+        "forms": ["trabajo", "trabajos"],
+        "audio": "audio/A1/dagelijks-leven/v019.ogg",
+        "example": {
+          "text": "Me gusta mi trabajo.",
+          "translation": "Ik vind mijn werk leuk.",
+          "audio": "audio/A1/dagelijks-leven/v019-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.020",
+        "term": "la oficina",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "het kantoor",
+        "forms": ["oficina", "oficinas"],
+        "audio": "audio/A1/dagelijks-leven/v020.ogg",
+        "example": {
+          "text": "La oficina está en el centro.",
+          "translation": "Het kantoor is in het centrum.",
+          "audio": "audio/A1/dagelijks-leven/v020-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.021",
+        "term": "el hospital",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het ziekenhuis",
+        "forms": ["hospital", "hospitales"],
+        "audio": "audio/A1/dagelijks-leven/v021.ogg",
+        "example": {
+          "text": "El hospital está cerca de mi casa.",
+          "translation": "Het ziekenhuis is dicht bij mijn huis.",
+          "audio": "audio/A1/dagelijks-leven/v021-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.022",
+        "term": "la escuela",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de school",
+        "forms": ["escuela", "escuelas"],
+        "audio": "audio/A1/dagelijks-leven/v022.ogg",
+        "example": {
+          "text": "Los niños están en la escuela.",
+          "translation": "De kinderen zijn op school.",
+          "audio": "audio/A1/dagelijks-leven/v022-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.023",
+        "term": "la universidad",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de universiteit",
+        "forms": ["universidad", "universidades"],
+        "audio": "audio/A1/dagelijks-leven/v023.ogg",
+        "example": {
+          "text": "Mi primo estudia en la universidad.",
+          "translation": "Mijn neef studeert aan de universiteit.",
+          "audio": "audio/A1/dagelijks-leven/v023-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.024",
+        "term": "el desayuno",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het ontbijt",
+        "forms": ["desayuno", "desayunos"],
+        "audio": "audio/A1/dagelijks-leven/v024.ogg",
+        "example": {
+          "text": "El desayuno es a las ocho.",
+          "translation": "Het ontbijt is om acht uur.",
+          "audio": "audio/A1/dagelijks-leven/v024-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.025",
+        "term": "la cena",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "het avondeten",
+        "forms": ["cena", "cenas"],
+        "audio": "audio/A1/dagelijks-leven/v025.ogg",
+        "example": {
+          "text": "La cena está en la mesa.",
+          "translation": "Het avondeten staat op tafel.",
+          "audio": "audio/A1/dagelijks-leven/v025-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.026",
+        "term": "el libro",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het boek",
+        "forms": ["libro", "libros"],
+        "audio": "audio/A1/dagelijks-leven/v026.ogg",
+        "example": {
+          "text": "Es un libro muy bonito.",
+          "translation": "Het is een heel mooi boek.",
+          "audio": "audio/A1/dagelijks-leven/v026-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.027",
+        "term": "el periódico",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de krant",
+        "forms": ["periódico", "periódicos"],
+        "audio": "audio/A1/dagelijks-leven/v027.ogg",
+        "example": {
+          "text": "Mi abuelo lee el periódico.",
+          "translation": "Mijn opa leest de krant.",
+          "audio": "audio/A1/dagelijks-leven/v027-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.028",
+        "term": "el correo",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de (e-)mail",
+        "forms": ["correo", "correos"],
+        "audio": "audio/A1/dagelijks-leven/v028.ogg",
+        "example": {
+          "text": "Escribo muchos correos.",
+          "translation": "Ik schrijf veel e-mails.",
+          "audio": "audio/A1/dagelijks-leven/v028-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.029",
+        "term": "la radio",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de radio",
+        "forms": ["radio", "radios"],
+        "audio": "audio/A1/dagelijks-leven/v029.ogg",
+        "example": {
+          "text": "La radio está en la cocina.",
+          "translation": "De radio staat in de keuken.",
+          "audio": "audio/A1/dagelijks-leven/v029-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.030",
+        "term": "siempre",
+        "partOfSpeech": "adverb",
+        "meaning": "altijd",
+        "forms": ["siempre"],
+        "audio": "audio/A1/dagelijks-leven/v030.ogg",
+        "example": {
+          "text": "Siempre desayuno en casa.",
+          "translation": "Ik ontbijt altijd thuis.",
+          "audio": "audio/A1/dagelijks-leven/v030-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.031",
+        "term": "normalmente",
+        "partOfSpeech": "adverb",
+        "meaning": "meestal, normaal",
+        "forms": ["normalmente"],
+        "audio": "audio/A1/dagelijks-leven/v031.ogg",
+        "example": {
+          "text": "Normalmente como en la oficina.",
+          "translation": "Meestal eet ik op kantoor.",
+          "audio": "audio/A1/dagelijks-leven/v031-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.032",
+        "term": "a veces",
+        "partOfSpeech": "phrase",
+        "meaning": "soms",
+        "forms": ["veces"],
+        "audio": "audio/A1/dagelijks-leven/v032.ogg",
+        "example": {
+          "text": "A veces trabajo en casa.",
+          "translation": "Soms werk ik thuis.",
+          "audio": "audio/A1/dagelijks-leven/v032-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.033",
+        "term": "nunca",
+        "partOfSpeech": "adverb",
+        "meaning": "nooit",
+        "forms": ["nunca"],
+        "audio": "audio/A1/dagelijks-leven/v033.ogg",
+        "example": {
+          "text": "Nunca bebo cerveza.",
+          "translation": "Ik drink nooit bier.",
+          "audio": "audio/A1/dagelijks-leven/v033-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.034",
+        "term": "todos los días",
+        "partOfSpeech": "phrase",
+        "meaning": "elke dag",
+        "forms": ["todos", "los", "días"],
+        "audio": "audio/A1/dagelijks-leven/v034.ogg",
+        "example": {
+          "text": "Leo el periódico todos los días.",
+          "translation": "Ik lees elke dag de krant.",
+          "audio": "audio/A1/dagelijks-leven/v034-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.035",
+        "term": "temprano",
+        "partOfSpeech": "adverb",
+        "meaning": "vroeg",
+        "forms": ["temprano"],
+        "audio": "audio/A1/dagelijks-leven/v035.ogg",
+        "example": {
+          "text": "Me levanto muy temprano.",
+          "translation": "Ik sta heel vroeg op.",
+          "audio": "audio/A1/dagelijks-leven/v035-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.036",
+        "term": "tarde",
+        "partOfSpeech": "adverb",
+        "meaning": "laat",
+        "forms": ["tarde"],
+        "audio": "audio/A1/dagelijks-leven/v036.ogg",
+        "example": {
+          "text": "Los viernes nos acostamos tarde.",
+          "translation": "Op vrijdag gaan we laat naar bed.",
+          "audio": "audio/A1/dagelijks-leven/v036-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.dagelijks-leven.v.037",
+        "term": "normal",
+        "partOfSpeech": "adjective",
+        "meaning": "gewoon",
+        "forms": ["normal", "normales"],
+        "audio": "audio/A1/dagelijks-leven/v037.ogg",
+        "example": {
+          "text": "Es un día normal.",
+          "translation": "Het is een gewone dag.",
+          "audio": "audio/A1/dagelijks-leven/v037-ex.ogg"
+        }
+      }
+    ],
+    "text": {
+      "kind": "text",
+      "title": "Un día normal",
+      "audio": "audio/A1/dagelijks-leven/text.ogg",
+      "lines": [
+        {
+          "text": "Me llamo Irene y trabajo en un hospital.",
+          "translation": "Ik heet Irene en ik werk in een ziekenhuis."
+        },
+        {
+          "text": "Normalmente me levanto a las seis y media y me ducho.",
+          "translation": "Meestal sta ik om half zeven op en ga ik douchen."
+        },
+        {
+          "text": "Desayuno café con leche y pan con tomate.",
+          "translation": "Ik ontbijt met koffie met melk en brood met tomaat."
+        },
+        {
+          "text": "Llego al trabajo a las ocho en punto.",
+          "translation": "Ik kom om acht uur precies op mijn werk aan."
+        },
+        {
+          "text": "Como con mis compañeros a las dos.",
+          "translation": "Ik lunch om twee uur met mijn collega's."
+        },
+        {
+          "text": "Termino a las cuatro y a veces estudio inglés por la tarde.",
+          "translation": "Ik ben om vier uur klaar en soms leer ik 's middags Engels."
+        },
+        {
+          "text": "Mi marido cocina muy bien y siempre cenamos en casa.",
+          "translation": "Mijn man kookt heel goed en we eten 's avonds altijd thuis."
+        },
+        {
+          "text": "Después de la cena, leo o escucho la radio.",
+          "translation": "Na het avondeten lees ik of luister ik naar de radio."
+        },
+        {
+          "text": "Me acuesto temprano, a las diez y media.",
+          "translation": "Ik ga vroeg naar bed, om half elf."
+        },
+        {
+          "text": "¡Pero los sábados no trabajo! Me levanto tarde y descanso.",
+          "translation": "Maar op zaterdag werk ik niet! Ik sta laat op en rust uit."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "nl-es.A1.dagelijks-leven.r.001",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Me levanto a las siete, me ducho y desayuno. Llego a la oficina a las nueve.",
+        "text": "Wat doet deze persoon na het douchen?"
+      },
+      "choices": ["ontbijten", "opstaan", "naar bed gaan"],
+      "answers": ["ontbijten"],
+      "grammarTags": ["reflexive", "present"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.r.002",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Normalmente como en casa, pero los viernes como en un restaurante con mis compañeros.",
+        "text": "Waar eet deze persoon op vrijdag?"
+      },
+      "choices": ["thuis", "in een restaurant", "op kantoor"],
+      "answers": ["in een restaurant"],
+      "grammarTags": ["frequency", "present"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.r.003",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Mi hermano estudia en la universidad por la mañana y trabaja en un café por la tarde.",
+        "text": "Wat doet de broer 's middags?"
+      },
+      "choices": ["uitrusten", "studeren", "werken"],
+      "answers": ["werken"],
+      "grammarTags": ["present"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.r.004",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Nunca me acuesto antes de las doce. Los sábados me levanto a las once.",
+        "text": "Wat klopt?"
+      },
+      "choices": [
+        "Deze persoon staat op zaterdag vroeg op.",
+        "Deze persoon gaat laat naar bed.",
+        "Deze persoon gaat om tien uur naar bed."
+      ],
+      "answers": ["Deze persoon gaat laat naar bed."],
+      "grammarTags": ["frequency", "reflexive"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.r.005",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "—¿Hablas español?\n—Sí, estudio español todos los días. Mi mujer es de Sevilla.",
+        "text": "Hoe vaak leert deze persoon Spaans?"
+      },
+      "choices": ["op zondag", "elke dag", "soms"],
+      "answers": ["elke dag"],
+      "grammarTags": ["frequency"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.r.006",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Mis padres cenan a las ocho y después leen. Nunca escuchan la radio.",
+        "text": "Wat doen de ouders na het avondeten?"
+      },
+      "choices": ["lezen", "naar de radio luisteren", "koken"],
+      "answers": ["lezen"],
+      "grammarTags": ["present"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.r.007",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Los domingos descansamos. No cocinamos: comemos en la casa de mis abuelos.",
+        "text": "Waar eten ze op zondag?"
+      },
+      "choices": ["thuis", "bij opa en oma", "in een restaurant"],
+      "answers": ["bij opa en oma"],
+      "grammarTags": ["present"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.r.008",
+      "skill": "reading",
+      "type": "text-answer",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Elena trabaja en una escuela. Llega a las ocho y media y termina a las tres.",
+        "text": "Hoe laat is Elena klaar? Antwoord met een getal in cijfers."
+      },
+      "answers": ["3"],
+      "acceptAlso": ["3 uur", "15", "15 uur"],
+      "grammarTags": ["time"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.r.009",
+      "skill": "reading",
+      "type": "text-answer",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "En nuestra casa cocina Luis, limpia Marta y yo leo el periódico.",
+        "text": "Wie maakt er schoon? Antwoord met één naam."
+      },
+      "answers": ["Marta"],
+      "grammarTags": ["present"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.r.010",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "A veces trabajo en casa. Desayuno tarde, escribo correos en la cama y no me ducho antes de las doce.",
+        "text": "Wat doet deze persoon in bed?"
+      },
+      "choices": ["de krant lezen", "e-mails schrijven", "ontbijten"],
+      "answers": ["e-mails schrijven"],
+      "grammarTags": ["present"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.w.001",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik sta om acht uur op."
+      },
+      "answers": ["Me levanto a las ocho."],
+      "acceptAlso": ["Yo me levanto a las ocho."],
+      "grammarTags": ["reflexive", "time"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.w.002",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik werk op een kantoor."
+      },
+      "answers": ["Trabajo en una oficina."],
+      "acceptAlso": ["Yo trabajo en una oficina."],
+      "grammarTags": ["present"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.w.003",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Spreek je Spaans?"
+      },
+      "answers": ["¿Hablas español?"],
+      "acceptAlso": ["¿Tú hablas español?"],
+      "grammarTags": ["present", "questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.w.004",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Wij eten om twee uur."
+      },
+      "answers": ["Comemos a las dos."],
+      "acceptAlso": ["Nosotros comemos a las dos.", "Nosotras comemos a las dos."],
+      "grammarTags": ["present", "time"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.w.005",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Hoe laat ga je naar bed?"
+      },
+      "answers": ["¿A qué hora te acuestas?"],
+      "acceptAlso": ["¿A qué hora te acuestas tú?"],
+      "grammarTags": ["reflexive", "questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.w.006",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Mijn opa leest elke dag de krant."
+      },
+      "answers": ["Mi abuelo lee el periódico todos los días."],
+      "acceptAlso": [
+        "Todos los días mi abuelo lee el periódico.",
+        "Mi abuelo lee todos los días el periódico."
+      ],
+      "grammarTags": ["present", "frequency"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.w.007",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul de juiste vorm van trabajar in.",
+      "prompt": {
+        "text": "Mis padres ___ en un hospital."
+      },
+      "answers": ["trabajan"],
+      "grammarTags": ["present"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.w.008",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul de juiste vorm van beber in.",
+      "prompt": {
+        "text": "Yo no ___ vino."
+      },
+      "answers": ["bebo"],
+      "grammarTags": ["present"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.w.009",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul me, te, se, nos of os in.",
+      "prompt": {
+        "text": "Nosotros ___ levantamos temprano."
+      },
+      "answers": ["nos"],
+      "grammarTags": ["reflexive"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.w.010",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul de juiste vorm van vivir in.",
+      "prompt": {
+        "text": "Nosotros ___ en el centro."
+      },
+      "answers": ["vivimos"],
+      "grammarTags": ["present"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.l.001",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Hoe laat staat de vrouw op?",
+      "prompt": {
+        "audio": "audio/A1/dagelijks-leven/l001.ogg"
+      },
+      "transcript": "Me levanto todos los días a las seis y cuarto.",
+      "choices": ["5.45 uur", "6.15 uur", "6.45 uur"],
+      "answers": ["6.15 uur"],
+      "grammarTags": ["time", "reflexive"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.l.002",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Waar werkt de man?",
+      "prompt": {
+        "audio": "audio/A1/dagelijks-leven/l002.ogg"
+      },
+      "transcript": "Trabajo en una escuela. Soy profesor de inglés.",
+      "choices": ["op een school", "in een ziekenhuis", "op een kantoor"],
+      "answers": ["op een school"],
+      "grammarTags": ["work"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.l.003",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Hoe vaak kookt de vrouw?",
+      "prompt": {
+        "audio": "audio/A1/dagelijks-leven/l003.ogg"
+      },
+      "transcript": "Mi marido cocina todos los días. Yo no cocino nunca.",
+      "choices": ["elke dag", "soms", "nooit"],
+      "answers": ["nooit"],
+      "grammarTags": ["frequency"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.l.004",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat doet de familie op zondag?",
+      "prompt": {
+        "audio": "audio/A1/dagelijks-leven/l004.ogg"
+      },
+      "transcript": "Los domingos nos levantamos tarde y descansamos en casa.",
+      "choices": ["vroeg opstaan", "thuis uitrusten", "het huis schoonmaken"],
+      "answers": ["thuis uitrusten"],
+      "grammarTags": ["present"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.l.005",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat ontbijt de man?",
+      "prompt": {
+        "audio": "audio/A1/dagelijks-leven/l005.ogg"
+      },
+      "transcript": "Normalmente desayuno un té y dos huevos.",
+      "choices": ["thee en brood", "thee en eieren", "koffie en eieren"],
+      "answers": ["thee en eieren"],
+      "grammarTags": ["food"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.l.006",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat doet de vrouw 's avonds?",
+      "prompt": {
+        "audio": "audio/A1/dagelijks-leven/l006.ogg"
+      },
+      "transcript": "Por la noche ceno con mis hijos y después leo un libro.",
+      "choices": ["e-mails schrijven", "naar de radio luisteren", "een boek lezen"],
+      "answers": ["een boek lezen"],
+      "grammarTags": ["present"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.l.007",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/dagelijks-leven/l007.ogg"
+      },
+      "transcript": "Me ducho por la mañana.",
+      "answers": ["Me ducho por la mañana."],
+      "grammarTags": ["reflexive"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.l.008",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/dagelijks-leven/l008.ogg"
+      },
+      "transcript": "¿A qué hora cenas?",
+      "answers": ["¿A qué hora cenas?"],
+      "grammarTags": ["questions", "time"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.l.009",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/dagelijks-leven/l009.ogg"
+      },
+      "transcript": "Mi hermana escucha la radio.",
+      "answers": ["Mi hermana escucha la radio."],
+      "grammarTags": ["present"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.l.010",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/dagelijks-leven/l010.ogg"
+      },
+      "transcript": "A veces como en la oficina.",
+      "answers": ["A veces como en la oficina."],
+      "grammarTags": ["frequency"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.s.001",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik sta vroeg op.",
+      "prompt": {
+        "text": "Ik sta vroeg op.",
+        "audio": "audio/A1/dagelijks-leven/s001.ogg"
+      },
+      "transcript": "Me levanto temprano.",
+      "answers": ["Me levanto temprano."],
+      "acceptAlso": ["Yo me levanto temprano."],
+      "grammarTags": ["reflexive"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.s.002",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik ontbijt thuis.",
+      "prompt": {
+        "text": "Ik ontbijt thuis.",
+        "audio": "audio/A1/dagelijks-leven/s002.ogg"
+      },
+      "transcript": "Desayuno en casa.",
+      "answers": ["Desayuno en casa."],
+      "acceptAlso": ["Yo desayuno en casa."],
+      "grammarTags": ["present"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.s.003",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Werk je op zaterdag?",
+      "prompt": {
+        "text": "Werk je op zaterdag?",
+        "audio": "audio/A1/dagelijks-leven/s003.ogg"
+      },
+      "transcript": "¿Trabajas los sábados?",
+      "answers": ["¿Trabajas los sábados?"],
+      "acceptAlso": ["¿Trabajas el sábado?", "¿Tú trabajas los sábados?"],
+      "grammarTags": ["present", "questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.s.004",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik drink nooit koffie.",
+      "prompt": {
+        "text": "Ik drink nooit koffie.",
+        "audio": "audio/A1/dagelijks-leven/s004.ogg"
+      },
+      "transcript": "Nunca bebo café.",
+      "answers": ["Nunca bebo café."],
+      "acceptAlso": ["No bebo café nunca.", "No bebo nunca café.", "Nunca tomo café."],
+      "grammarTags": ["frequency"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.s.005",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Mijn zus studeert aan de universiteit.",
+      "prompt": {
+        "text": "Mijn zus studeert aan de universiteit.",
+        "audio": "audio/A1/dagelijks-leven/s005.ogg"
+      },
+      "transcript": "Mi hermana estudia en la universidad.",
+      "answers": ["Mi hermana estudia en la universidad."],
+      "grammarTags": ["present"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.s.006",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Wij eten 's avonds om negen uur.",
+      "prompt": {
+        "text": "Wij eten 's avonds om negen uur.",
+        "audio": "audio/A1/dagelijks-leven/s006.ogg"
+      },
+      "transcript": "Cenamos a las nueve.",
+      "answers": ["Cenamos a las nueve."],
+      "acceptAlso": [
+        "Nosotros cenamos a las nueve.",
+        "Nosotras cenamos a las nueve.",
+        "Cenamos a las nueve de la noche."
+      ],
+      "grammarTags": ["present", "time"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.s.007",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik ga om elf uur naar bed.",
+      "prompt": {
+        "text": "Ik ga om elf uur naar bed.",
+        "audio": "audio/A1/dagelijks-leven/s007.ogg"
+      },
+      "transcript": "Me acuesto a las once.",
+      "answers": ["Me acuesto a las once."],
+      "acceptAlso": ["Yo me acuesto a las once."],
+      "grammarTags": ["reflexive", "time"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.s.008",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik spreek een beetje Spaans.",
+      "prompt": {
+        "text": "Ik spreek een beetje Spaans.",
+        "audio": "audio/A1/dagelijks-leven/s008.ogg"
+      },
+      "transcript": "Hablo un poco de español.",
+      "answers": ["Hablo un poco de español."],
+      "acceptAlso": ["Yo hablo un poco de español.", "Hablo un poco español."],
+      "grammarTags": ["present"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.s.009",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Mijn moeder luistert altijd naar de radio.",
+      "prompt": {
+        "text": "Mijn moeder luistert altijd naar de radio.",
+        "audio": "audio/A1/dagelijks-leven/s009.ogg"
+      },
+      "transcript": "Mi madre siempre escucha la radio.",
+      "answers": ["Mi madre siempre escucha la radio."],
+      "acceptAlso": ["Mi madre escucha siempre la radio.", "Mi madre escucha la radio siempre."],
+      "grammarTags": ["frequency"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.dagelijks-leven.s.010",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: De les eindigt om één uur.",
+      "prompt": {
+        "text": "De les eindigt om één uur.",
+        "audio": "audio/A1/dagelijks-leven/s010.ogg"
+      },
+      "transcript": "La clase termina a la una.",
+      "answers": ["La clase termina a la una."],
+      "grammarTags": ["time"],
+      "placement": false
+    }
+  ]
+}

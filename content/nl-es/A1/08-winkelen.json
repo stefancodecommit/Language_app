@@ -1,0 +1,1224 @@
+{
+  "formatVersion": 2,
+  "id": "nl-es.A1.winkelen",
+  "courseId": "nl-es",
+  "level": "A1",
+  "number": 8,
+  "title": "Winkelen",
+  "goal": "Je kunt in een winkel iets vragen, over kleur, maat en prijs praten en betalen.",
+  "cefr": "A1 Gesprekken: iets kopen en naar de prijs vragen",
+  "curriculum": [
+    "PCIC A1 Gramática 4 (los demostrativos)",
+    "PCIC A1 Gramática 2.3 (número del adjetivo)",
+    "PCIC A1 Funciones 1.2 (pedir información)",
+    "PCIC A1 Nociones generales 5.12 (color)",
+    "PCIC A1 Nociones generales 6.2 (valor, precio)",
+    "PCIC A1 Nociones específicas 12.2 (ropa, calzado y complementos)",
+    "PCIC A1 Nociones específicas 12.4 (pagos)"
+  ],
+  "review": {
+    "status": "concept",
+    "aiDrafted": true
+  },
+  "sources": [],
+  "lesson": {
+    "grammar": {
+      "title": "Deze, die en kleuren: este, ese, aquel",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Met {{este}} wijs je iets aan dat dicht bij je is, met {{ese}} iets dat verder weg is, vaak bij de ander. {{Aquel}} is voor iets dat ver van jullie allebei is."
+        },
+        {
+          "type": "table",
+          "head": ["", "mannelijk", "vrouwelijk"],
+          "rows": [
+            ["deze, dit", "{{este abrigo}}", "{{esta falda}}"],
+            ["deze (meervoud)", "{{estos zapatos}}", "{{estas camisas}}"],
+            ["die, dat", "{{ese abrigo}}", "{{esa falda}}"],
+            ["die (meervoud)", "{{esos zapatos}}", "{{esas camisas}}"],
+            ["die daar", "{{aquel abrigo}}", "{{aquella falda}}"]
+          ]
+        },
+        {
+          "type": "example",
+          "target": "Esta camisa es bonita, pero esa es muy cara.",
+          "translation": "Dit overhemd is mooi, maar dat is heel duur.",
+          "audio": "audio/A1/winkelen/g01.ogg"
+        },
+        {
+          "type": "p",
+          "text": "Kleuren passen zich aan het woord aan. Kleuren op -o hebben vier vormen: {{rojo}}, {{roja}}, {{rojos}}, {{rojas}}. {{Verde}}, {{azul}}, {{gris}} en {{marrón}} krijgen alleen een meervoud: {{verdes}}, {{azules}}, {{grises}}, {{marrones}}."
+        },
+        {
+          "type": "example",
+          "target": "Quiero una falda roja y unos zapatos azules.",
+          "translation": "Ik wil een rode rok en blauwe schoenen.",
+          "audio": "audio/A1/winkelen/g02.ogg"
+        },
+        {
+          "type": "tip",
+          "text": "De kleur staat achter het woord: {{el vestido negro}} is \"de zwarte jurk\"."
+        },
+        {
+          "type": "p",
+          "text": "Naar de prijs vraag je met {{¿cuánto cuesta?}} (één ding) of {{¿cuánto cuestan?}} (meer dingen)."
+        },
+        {
+          "type": "example",
+          "target": "¿Cuánto cuestan estos zapatos? Cuestan sesenta euros.",
+          "translation": "Hoeveel kosten deze schoenen? Ze kosten zestig euro.",
+          "audio": "audio/A1/winkelen/g03.ogg"
+        },
+        {
+          "type": "p",
+          "text": "{{Lo}}, {{la}}, {{los}} en {{las}} betekenen \"hem\", \"haar\", \"het\" of \"ze\": {{me lo llevo}} (ik neem hem), {{me la llevo}} (bij een vrouwelijk woord)."
+        }
+      ]
+    },
+    "vocabulary": [
+      {
+        "id": "nl-es.A1.winkelen.v.001",
+        "term": "la tienda",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de winkel",
+        "forms": ["tienda", "tiendas"],
+        "audio": "audio/A1/winkelen/v001.ogg",
+        "example": {
+          "text": "Hay una tienda de ropa en la esquina.",
+          "translation": "Er is een kledingwinkel op de hoek.",
+          "audio": "audio/A1/winkelen/v001-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.002",
+        "term": "la ropa",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de kleding",
+        "forms": ["ropa"],
+        "audio": "audio/A1/winkelen/v002.ogg",
+        "example": {
+          "text": "Compro ropa en el mercado.",
+          "translation": "Ik koop kleding op de markt.",
+          "audio": "audio/A1/winkelen/v002-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.003",
+        "term": "la camiseta",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "het T-shirt",
+        "forms": ["camiseta", "camisetas"],
+        "audio": "audio/A1/winkelen/v003.ogg",
+        "example": {
+          "text": "Quiero una camiseta blanca.",
+          "translation": "Ik wil een wit T-shirt.",
+          "audio": "audio/A1/winkelen/v003-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.004",
+        "term": "la camisa",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "het overhemd",
+        "forms": ["camisa", "camisas"],
+        "audio": "audio/A1/winkelen/v004.ogg",
+        "example": {
+          "text": "Mi padre lleva una camisa azul.",
+          "translation": "Mijn vader draagt een blauw overhemd.",
+          "audio": "audio/A1/winkelen/v004-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.005",
+        "term": "el pantalón",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de broek",
+        "forms": ["pantalón", "pantalones"],
+        "audio": "audio/A1/winkelen/v005.ogg",
+        "example": {
+          "text": "Este pantalón es muy largo.",
+          "translation": "Deze broek is heel lang.",
+          "audio": "audio/A1/winkelen/v005-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.006",
+        "term": "la falda",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de rok",
+        "forms": ["falda", "faldas"],
+        "audio": "audio/A1/winkelen/v006.ogg",
+        "example": {
+          "text": "Me gusta esa falda.",
+          "translation": "Ik vind die rok mooi.",
+          "audio": "audio/A1/winkelen/v006-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.007",
+        "term": "el vestido",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de jurk",
+        "forms": ["vestido", "vestidos"],
+        "audio": "audio/A1/winkelen/v007.ogg",
+        "example": {
+          "text": "El vestido negro es elegante.",
+          "translation": "De zwarte jurk is elegant.",
+          "audio": "audio/A1/winkelen/v007-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.008",
+        "term": "elegante",
+        "partOfSpeech": "adjective",
+        "meaning": "elegant",
+        "forms": ["elegante", "elegantes"],
+        "audio": "audio/A1/winkelen/v008.ogg",
+        "example": {
+          "text": "Es una tienda muy elegante.",
+          "translation": "Het is een heel elegante winkel.",
+          "audio": "audio/A1/winkelen/v008-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.009",
+        "term": "el jersey",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de trui",
+        "forms": ["jersey", "jerséis"],
+        "audio": "audio/A1/winkelen/v009.ogg",
+        "example": {
+          "text": "Este jersey cuesta treinta euros.",
+          "translation": "Deze trui kost dertig euro.",
+          "audio": "audio/A1/winkelen/v009-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.010",
+        "term": "la chaqueta",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "het jasje, het vest",
+        "forms": ["chaqueta", "chaquetas"],
+        "audio": "audio/A1/winkelen/v010.ogg",
+        "example": {
+          "text": "¿Dónde está mi chaqueta?",
+          "translation": "Waar is mijn jasje?",
+          "audio": "audio/A1/winkelen/v010-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.011",
+        "term": "el abrigo",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de jas (winterjas)",
+        "forms": ["abrigo", "abrigos"],
+        "audio": "audio/A1/winkelen/v011.ogg",
+        "example": {
+          "text": "Es un abrigo muy caro.",
+          "translation": "Het is een heel dure jas.",
+          "audio": "audio/A1/winkelen/v011-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.012",
+        "term": "el zapato",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de schoen",
+        "forms": ["zapato", "zapatos"],
+        "audio": "audio/A1/winkelen/v012.ogg",
+        "example": {
+          "text": "Mis zapatos son nuevos.",
+          "translation": "Mijn schoenen zijn nieuw.",
+          "audio": "audio/A1/winkelen/v012-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.013",
+        "term": "las zapatillas",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de sportschoenen, de pantoffels",
+        "forms": ["zapatilla", "zapatillas"],
+        "audio": "audio/A1/winkelen/v013.ogg",
+        "example": {
+          "text": "Quiero unas zapatillas blancas.",
+          "translation": "Ik wil witte sportschoenen.",
+          "audio": "audio/A1/winkelen/v013-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.014",
+        "term": "el bolso",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de (hand)tas",
+        "forms": ["bolso", "bolsos"],
+        "audio": "audio/A1/winkelen/v014.ogg",
+        "example": {
+          "text": "El bolso está encima de la silla.",
+          "translation": "De tas staat op de stoel.",
+          "audio": "audio/A1/winkelen/v014-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.015",
+        "term": "la talla",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de maat (van kleding)",
+        "forms": ["talla", "tallas"],
+        "audio": "audio/A1/winkelen/v015.ogg",
+        "example": {
+          "text": "¿Qué talla tiene?",
+          "translation": "Welke maat heeft u?",
+          "audio": "audio/A1/winkelen/v015-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.016",
+        "term": "el color",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de kleur",
+        "forms": ["color", "colores"],
+        "audio": "audio/A1/winkelen/v016.ogg",
+        "example": {
+          "text": "¿De qué color es?",
+          "translation": "Welke kleur heeft het?",
+          "audio": "audio/A1/winkelen/v016-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.017",
+        "term": "rojo",
+        "partOfSpeech": "adjective",
+        "meaning": "rood",
+        "forms": ["rojo", "roja", "rojos", "rojas"],
+        "audio": "audio/A1/winkelen/v017.ogg",
+        "example": {
+          "text": "Tengo un bolso rojo.",
+          "translation": "Ik heb een rode tas.",
+          "audio": "audio/A1/winkelen/v017-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.018",
+        "term": "azul",
+        "partOfSpeech": "adjective",
+        "meaning": "blauw",
+        "forms": ["azul", "azules"],
+        "audio": "audio/A1/winkelen/v018.ogg",
+        "example": {
+          "text": "La puerta azul es de mi casa.",
+          "translation": "De blauwe deur is van mijn huis.",
+          "audio": "audio/A1/winkelen/v018-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.019",
+        "term": "verde",
+        "partOfSpeech": "adjective",
+        "meaning": "groen",
+        "forms": ["verde", "verdes"],
+        "audio": "audio/A1/winkelen/v019.ogg",
+        "example": {
+          "text": "No me gusta el verde.",
+          "translation": "Ik hou niet van groen.",
+          "audio": "audio/A1/winkelen/v019-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.020",
+        "term": "amarillo",
+        "partOfSpeech": "adjective",
+        "meaning": "geel",
+        "forms": ["amarillo", "amarilla", "amarillos", "amarillas"],
+        "audio": "audio/A1/winkelen/v020.ogg",
+        "example": {
+          "text": "El vestido amarillo es de Ana.",
+          "translation": "De gele jurk is van Ana.",
+          "audio": "audio/A1/winkelen/v020-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.021",
+        "term": "negro",
+        "partOfSpeech": "adjective",
+        "meaning": "zwart",
+        "forms": ["negro", "negra", "negros", "negras"],
+        "audio": "audio/A1/winkelen/v021.ogg",
+        "example": {
+          "text": "Nuestro gato es negro.",
+          "translation": "Onze kat is zwart.",
+          "audio": "audio/A1/winkelen/v021-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.022",
+        "term": "gris",
+        "partOfSpeech": "adjective",
+        "meaning": "grijs",
+        "forms": ["gris", "grises"],
+        "audio": "audio/A1/winkelen/v022.ogg",
+        "example": {
+          "text": "Mi abuelo tiene un abrigo gris.",
+          "translation": "Mijn opa heeft een grijze jas.",
+          "audio": "audio/A1/winkelen/v022-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.023",
+        "term": "marrón",
+        "partOfSpeech": "adjective",
+        "meaning": "bruin",
+        "forms": ["marrón", "marrones"],
+        "audio": "audio/A1/winkelen/v023.ogg",
+        "example": {
+          "text": "Los zapatos marrones son baratos.",
+          "translation": "De bruine schoenen zijn goedkoop.",
+          "audio": "audio/A1/winkelen/v023-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.024",
+        "term": "barato",
+        "partOfSpeech": "adjective",
+        "meaning": "goedkoop",
+        "forms": ["barato", "barata", "baratos", "baratas"],
+        "audio": "audio/A1/winkelen/v024.ogg",
+        "example": {
+          "text": "En el mercado la fruta es barata.",
+          "translation": "Op de markt is het fruit goedkoop.",
+          "audio": "audio/A1/winkelen/v024-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.025",
+        "term": "caro",
+        "partOfSpeech": "adjective",
+        "meaning": "duur",
+        "forms": ["caro", "cara", "caros", "caras"],
+        "audio": "audio/A1/winkelen/v025.ogg",
+        "example": {
+          "text": "¡Qué caro!",
+          "translation": "Wat duur!",
+          "audio": "audio/A1/winkelen/v025-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.026",
+        "term": "el precio",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de prijs",
+        "forms": ["precio", "precios"],
+        "audio": "audio/A1/winkelen/v026.ogg",
+        "example": {
+          "text": "¿Cuál es el precio?",
+          "translation": "Wat is de prijs?",
+          "audio": "audio/A1/winkelen/v026-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.027",
+        "term": "costar",
+        "partOfSpeech": "verb",
+        "meaning": "kosten",
+        "forms": ["costar", "cuesta", "cuestan"],
+        "audio": "audio/A1/winkelen/v027.ogg",
+        "example": {
+          "text": "¿Cuánto cuesta este libro?",
+          "translation": "Hoeveel kost dit boek?",
+          "audio": "audio/A1/winkelen/v027-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.028",
+        "term": "comprar",
+        "partOfSpeech": "verb",
+        "meaning": "kopen",
+        "forms": ["comprar", "compro", "compras", "compra", "compramos", "compráis", "compran"],
+        "audio": "audio/A1/winkelen/v028.ogg",
+        "example": {
+          "text": "Compramos el pan en esa tienda.",
+          "translation": "Wij kopen het brood in die winkel.",
+          "audio": "audio/A1/winkelen/v028-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.029",
+        "term": "pagar",
+        "partOfSpeech": "verb",
+        "meaning": "betalen",
+        "forms": ["pagar", "pago", "pagas", "paga", "pagamos", "pagáis", "pagan"],
+        "audio": "audio/A1/winkelen/v029.ogg",
+        "example": {
+          "text": "¿Paga con tarjeta?",
+          "translation": "Betaalt u met pinpas?",
+          "audio": "audio/A1/winkelen/v029-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.030",
+        "term": "llevar",
+        "partOfSpeech": "verb",
+        "meaning": "dragen, meenemen",
+        "forms": ["llevar", "llevo", "llevas", "lleva", "llevamos", "lleváis", "llevan"],
+        "audio": "audio/A1/winkelen/v030.ogg",
+        "example": {
+          "text": "Me llevo esta camisa.",
+          "translation": "Ik neem dit overhemd.",
+          "audio": "audio/A1/winkelen/v030-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.031",
+        "term": "el euro",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de euro",
+        "forms": ["euro", "euros"],
+        "audio": "audio/A1/winkelen/v031.ogg",
+        "example": {
+          "text": "Son veinte euros.",
+          "translation": "Dat is twintig euro.",
+          "audio": "audio/A1/winkelen/v031-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.032",
+        "term": "el dinero",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het geld",
+        "forms": ["dinero"],
+        "audio": "audio/A1/winkelen/v032.ogg",
+        "example": {
+          "text": "No tengo dinero.",
+          "translation": "Ik heb geen geld.",
+          "audio": "audio/A1/winkelen/v032-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.033",
+        "term": "la tarjeta",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de (pin)pas, de kaart",
+        "forms": ["tarjeta", "tarjetas"],
+        "audio": "audio/A1/winkelen/v033.ogg",
+        "example": {
+          "text": "Pago con tarjeta.",
+          "translation": "Ik betaal met pinpas.",
+          "audio": "audio/A1/winkelen/v033-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.034",
+        "term": "en efectivo",
+        "partOfSpeech": "phrase",
+        "meaning": "contant",
+        "forms": ["efectivo"],
+        "audio": "audio/A1/winkelen/v034.ogg",
+        "example": {
+          "text": "¿Paga en efectivo?",
+          "translation": "Betaalt u contant?",
+          "audio": "audio/A1/winkelen/v034-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.035",
+        "term": "el probador",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de paskamer",
+        "forms": ["probador", "probadores"],
+        "audio": "audio/A1/winkelen/v035.ogg",
+        "example": {
+          "text": "El probador está a la derecha.",
+          "translation": "De paskamer is rechts.",
+          "audio": "audio/A1/winkelen/v035-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.036",
+        "term": "el dependiente",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de verkoper",
+        "forms": ["dependiente", "dependienta", "dependientes", "dependientas"],
+        "audio": "audio/A1/winkelen/v036.ogg",
+        "example": {
+          "text": "La dependienta es muy simpática.",
+          "translation": "De verkoopster is heel aardig.",
+          "audio": "audio/A1/winkelen/v036-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.winkelen.v.037",
+        "term": "¿cuánto cuesta?",
+        "partOfSpeech": "phrase",
+        "meaning": "hoeveel kost het?",
+        "forms": ["cuánto", "cuesta"],
+        "audio": "audio/A1/winkelen/v037.ogg",
+        "example": {
+          "text": "Este bolso, ¿cuánto cuesta?",
+          "translation": "Deze tas, hoeveel kost die?",
+          "audio": "audio/A1/winkelen/v037-ex.ogg"
+        }
+      }
+    ],
+    "text": {
+      "kind": "dialogue",
+      "title": "En la tienda de ropa",
+      "audio": "audio/A1/winkelen/text.ogg",
+      "lines": [
+        {
+          "speaker": "Dependienta",
+          "text": "Buenos días. ¿Qué desea?",
+          "translation": "Goedemorgen. Wat wilt u?"
+        },
+        {
+          "speaker": "Tomás",
+          "text": "Buenos días. Quiero un jersey azul.",
+          "translation": "Goedemorgen. Ik wil een blauwe trui."
+        },
+        {
+          "speaker": "Dependienta",
+          "text": "¿Qué talla tiene?",
+          "translation": "Welke maat heeft u?"
+        },
+        {
+          "speaker": "Tomás",
+          "text": "La cuarenta y dos.",
+          "translation": "Maat tweeënveertig."
+        },
+        {
+          "speaker": "Dependienta",
+          "text": "Tenemos este jersey azul y ese gris.",
+          "translation": "We hebben deze blauwe trui en die grijze."
+        },
+        {
+          "speaker": "Tomás",
+          "text": "Me gusta el azul. ¿Cuánto cuesta?",
+          "translation": "Ik vind de blauwe mooi. Hoeveel kost die?"
+        },
+        {
+          "speaker": "Dependienta",
+          "text": "Cuesta treinta y cinco euros. El gris cuesta veinte euros.",
+          "translation": "Die kost vijfendertig euro. De grijze kost twintig euro."
+        },
+        {
+          "speaker": "Tomás",
+          "text": "¿Dónde está el probador?",
+          "translation": "Waar is de paskamer?"
+        },
+        {
+          "speaker": "Dependienta",
+          "text": "Allí, a la izquierda.",
+          "translation": "Daar, aan de linkerkant."
+        },
+        {
+          "speaker": "Tomás",
+          "text": "Está muy bien. Me llevo el azul.",
+          "translation": "Hij zit heel goed. Ik neem de blauwe."
+        },
+        {
+          "speaker": "Dependienta",
+          "text": "Perfecto. ¿Paga en efectivo o con tarjeta?",
+          "translation": "Perfect. Betaalt u contant of met pinpas?"
+        },
+        {
+          "speaker": "Tomás",
+          "text": "Con tarjeta, por favor.",
+          "translation": "Met pinpas, alstublieft."
+        }
+      ],
+      "glossary": [
+        {
+          "word": "perfecto",
+          "meaning": "perfect"
+        },
+        {
+          "word": "desea",
+          "meaning": "u wenst, u wilt"
+        }
+      ],
+      "voices": {
+        "Dependienta": "vrouw",
+        "Tomás": "man"
+      }
+    }
+  },
+  "exercises": [
+    {
+      "id": "nl-es.A1.winkelen.r.001",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "—¿Cuánto cuestan estos zapatos negros?\n—Ochenta euros.\n—¡Qué caros! ¿Y esos marrones?\n—Cuarenta y cinco euros.",
+        "text": "Hoeveel kosten de bruine schoenen?"
+      },
+      "choices": ["54 euro", "80 euro", "45 euro"],
+      "answers": ["45 euro"],
+      "grammarTags": ["demonstratives", "shopping"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.winkelen.r.002",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Esta camiseta es muy bonita, pero no tienen mi talla. Me llevo esa verde.",
+        "text": "Waarom neemt deze persoon het eerste T-shirt niet?"
+      },
+      "choices": ["De maat is er niet.", "Het is te duur.", "De kleur is niet mooi."],
+      "answers": ["De maat is er niet."],
+      "grammarTags": ["shopping"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.winkelen.r.003",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "—¿Paga con tarjeta?\n—No, en efectivo. Aquí tiene veinte euros.",
+        "text": "Hoe betaalt de klant?"
+      },
+      "choices": ["contant", "met pinpas", "niet"],
+      "answers": ["contant"],
+      "grammarTags": ["shopping"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.winkelen.r.004",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Mi hermana lleva una falda roja, una camisa blanca y unos zapatos negros.",
+        "text": "Welke kleur heeft de rok?"
+      },
+      "choices": ["wit", "rood", "zwart"],
+      "answers": ["rood"],
+      "grammarTags": ["colours", "clothes"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.winkelen.r.005",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "En el mercado la ropa es barata. En las tiendas del centro es muy cara.",
+        "text": "Waar is kleding goedkoop?"
+      },
+      "choices": ["op de markt", "in het centrum", "overal"],
+      "answers": ["op de markt"],
+      "grammarTags": ["shopping"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.winkelen.r.006",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Este abrigo cuesta noventa euros y aquel cuesta sesenta. Tengo setenta euros.",
+        "text": "Welke jas kan deze persoon betalen?"
+      },
+      "choices": ["allebei", "die van 60 euro", "die van 90 euro"],
+      "answers": ["die van 60 euro"],
+      "grammarTags": ["demonstratives", "numbers"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.winkelen.r.007",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "—¿De qué color es tu bolso?\n—Es amarillo.\n—¡Mira, está debajo de la mesa!",
+        "text": "Wat zoeken ze?"
+      },
+      "choices": ["een gele tas", "een zwarte tas", "een gele jas"],
+      "answers": ["een gele tas"],
+      "grammarTags": ["colours"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.winkelen.r.008",
+      "skill": "reading",
+      "type": "text-answer",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Compro tres camisetas. Una camiseta cuesta diez euros.",
+        "text": "Hoeveel euro betaalt deze persoon? Antwoord met een getal in cijfers."
+      },
+      "answers": ["30"],
+      "acceptAlso": ["30 euro"],
+      "grammarTags": ["numbers", "shopping"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.winkelen.r.009",
+      "skill": "reading",
+      "type": "text-answer",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Pablo quiere un pantalón gris. Lucía quiere un vestido verde. Ana no quiere ropa: quiere un libro.",
+        "text": "Wie koopt er geen kleding? Antwoord met één naam."
+      },
+      "answers": ["Ana"],
+      "grammarTags": ["clothes"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.winkelen.r.010",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "La tienda está en la calle Mayor. Los sábados trabajamos por la mañana y los domingos descansamos.",
+        "text": "Wanneer is de winkel dicht?"
+      },
+      "choices": ["op maandag", "op zondag", "op zaterdagochtend"],
+      "answers": ["op zondag"],
+      "grammarTags": ["shopping", "days"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.winkelen.w.001",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Hoeveel kost deze jurk?"
+      },
+      "answers": ["¿Cuánto cuesta este vestido?"],
+      "acceptAlso": ["¿Cuánto vale este vestido?"],
+      "grammarTags": ["shopping", "demonstratives"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.winkelen.w.002",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik wil een rode rok."
+      },
+      "answers": ["Quiero una falda roja."],
+      "acceptAlso": ["Yo quiero una falda roja."],
+      "grammarTags": ["colours", "clothes"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.winkelen.w.003",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Deze schoenen zijn heel duur."
+      },
+      "answers": ["Estos zapatos son muy caros."],
+      "grammarTags": ["demonstratives", "gender-agreement"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.winkelen.w.004",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik betaal met pinpas."
+      },
+      "answers": ["Pago con tarjeta."],
+      "acceptAlso": ["Yo pago con tarjeta."],
+      "grammarTags": ["shopping"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.winkelen.w.005",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Waar is de paskamer?"
+      },
+      "answers": ["¿Dónde está el probador?"],
+      "acceptAlso": ["¿Dónde están los probadores?"],
+      "grammarTags": ["questions", "shopping"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.winkelen.w.006",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Wij kopen kleding op de markt."
+      },
+      "answers": ["Compramos ropa en el mercado."],
+      "acceptAlso": [
+        "Nosotros compramos ropa en el mercado.",
+        "Nosotras compramos ropa en el mercado.",
+        "Compramos la ropa en el mercado."
+      ],
+      "grammarTags": ["shopping", "present"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.winkelen.w.007",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul este, esta, estos of estas in.",
+      "prompt": {
+        "text": "___ camisas son muy baratas."
+      },
+      "answers": ["Estas"],
+      "grammarTags": ["demonstratives"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.winkelen.w.008",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul ese, esa, esos of esas in.",
+      "prompt": {
+        "text": "Me gusta ___ abrigo."
+      },
+      "answers": ["ese"],
+      "grammarTags": ["demonstratives"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.winkelen.w.009",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul de juiste vorm van blanco in.",
+      "prompt": {
+        "text": "Quiero unas zapatillas ___."
+      },
+      "answers": ["blancas"],
+      "grammarTags": ["colours", "gender-agreement"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.winkelen.w.010",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul cuesta of cuestan in.",
+      "prompt": {
+        "text": "¿Cuánto ___ estos pantalones?"
+      },
+      "answers": ["cuestan"],
+      "grammarTags": ["shopping"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.winkelen.l.001",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat kost de tas?",
+      "prompt": {
+        "audio": "audio/A1/winkelen/l001.ogg"
+      },
+      "transcript": "Este bolso cuesta cincuenta y cinco euros.",
+      "choices": ["65 euro", "55 euro", "45 euro"],
+      "answers": ["55 euro"],
+      "grammarTags": ["numbers", "shopping"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.winkelen.l.002",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Welke kleur wil de man?",
+      "prompt": {
+        "audio": "audio/A1/winkelen/l002.ogg"
+      },
+      "transcript": "No me gusta el negro. Quiero el jersey verde, por favor.",
+      "choices": ["groen", "grijs", "zwart"],
+      "answers": ["groen"],
+      "grammarTags": ["colours"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.winkelen.l.003",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Welke maat heeft de vrouw?",
+      "prompt": {
+        "audio": "audio/A1/winkelen/l003.ogg"
+      },
+      "transcript": "Tengo la talla treinta y ocho.",
+      "choices": ["48", "38", "36"],
+      "answers": ["38"],
+      "grammarTags": ["numbers", "clothes"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.winkelen.l.004",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat koopt de man?",
+      "prompt": {
+        "audio": "audio/A1/winkelen/l004.ogg"
+      },
+      "transcript": "Me llevo la camisa azul y este pantalón.",
+      "choices": [
+        "een overhemd en een broek",
+        "een T-shirt en een broek",
+        "een overhemd en een jas"
+      ],
+      "answers": ["een overhemd en een broek"],
+      "grammarTags": ["clothes"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.winkelen.l.005",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Hoe betaalt de vrouw?",
+      "prompt": {
+        "audio": "audio/A1/winkelen/l005.ogg"
+      },
+      "transcript": "No pago en efectivo. Aquí tiene mi tarjeta.",
+      "choices": ["later", "contant", "met pinpas"],
+      "answers": ["met pinpas"],
+      "grammarTags": ["shopping"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.winkelen.l.006",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat vindt de vrouw van de jurk?",
+      "prompt": {
+        "audio": "audio/A1/winkelen/l006.ogg"
+      },
+      "transcript": "El vestido es muy bonito, pero es caro.",
+      "choices": ["mooi, maar duur", "mooi en goedkoop", "goedkoop, maar lelijk"],
+      "answers": ["mooi, maar duur"],
+      "grammarTags": ["shopping"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.winkelen.l.007",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/winkelen/l007.ogg"
+      },
+      "transcript": "¿Cuánto cuesta esta falda?",
+      "answers": ["¿Cuánto cuesta esta falda?"],
+      "grammarTags": ["shopping", "demonstratives"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.winkelen.l.008",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/winkelen/l008.ogg"
+      },
+      "transcript": "Los zapatos negros son caros.",
+      "answers": ["Los zapatos negros son caros."],
+      "grammarTags": ["colours"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.winkelen.l.009",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/winkelen/l009.ogg"
+      },
+      "transcript": "Me llevo este jersey.",
+      "answers": ["Me llevo este jersey."],
+      "grammarTags": ["demonstratives", "shopping"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.winkelen.l.010",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/winkelen/l010.ogg"
+      },
+      "transcript": "¿Paga en efectivo?",
+      "answers": ["¿Paga en efectivo?"],
+      "grammarTags": ["shopping", "questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.winkelen.s.001",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Hoeveel kost het?",
+      "prompt": {
+        "text": "Hoeveel kost het?",
+        "audio": "audio/A1/winkelen/s001.ogg"
+      },
+      "transcript": "¿Cuánto cuesta?",
+      "answers": ["¿Cuánto cuesta?"],
+      "acceptAlso": ["¿Cuánto es?", "¿Cuánto vale?"],
+      "grammarTags": ["shopping", "questions"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.winkelen.s.002",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik wil een zwarte broek.",
+      "prompt": {
+        "text": "Ik wil een zwarte broek.",
+        "audio": "audio/A1/winkelen/s002.ogg"
+      },
+      "transcript": "Quiero un pantalón negro.",
+      "answers": ["Quiero un pantalón negro."],
+      "acceptAlso": ["Yo quiero un pantalón negro.", "Quiero unos pantalones negros."],
+      "grammarTags": ["colours", "clothes"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.winkelen.s.003",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Wat duur!",
+      "prompt": {
+        "text": "Wat duur!",
+        "audio": "audio/A1/winkelen/s003.ogg"
+      },
+      "transcript": "¡Qué caro!",
+      "answers": ["¡Qué caro!"],
+      "acceptAlso": ["¡Qué cara!", "¡Es muy caro!"],
+      "grammarTags": ["shopping"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.winkelen.s.004",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik neem deze jas.",
+      "prompt": {
+        "text": "Ik neem deze jas.",
+        "audio": "audio/A1/winkelen/s004.ogg"
+      },
+      "transcript": "Me llevo este abrigo.",
+      "answers": ["Me llevo este abrigo."],
+      "acceptAlso": ["Yo me llevo este abrigo.", "Me llevo esta chaqueta."],
+      "grammarTags": ["demonstratives", "shopping"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.winkelen.s.005",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Betaalt u contant?",
+      "prompt": {
+        "text": "Betaalt u contant?",
+        "audio": "audio/A1/winkelen/s005.ogg"
+      },
+      "transcript": "¿Paga en efectivo?",
+      "answers": ["¿Paga en efectivo?"],
+      "acceptAlso": ["¿Paga usted en efectivo?"],
+      "grammarTags": ["shopping", "questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.winkelen.s.006",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Dit T-shirt is goedkoop.",
+      "prompt": {
+        "text": "Dit T-shirt is goedkoop.",
+        "audio": "audio/A1/winkelen/s006.ogg"
+      },
+      "transcript": "Esta camiseta es barata.",
+      "answers": ["Esta camiseta es barata."],
+      "grammarTags": ["demonstratives"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.winkelen.s.007",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik vind die blauwe schoenen mooi.",
+      "prompt": {
+        "text": "Ik vind die blauwe schoenen mooi.",
+        "audio": "audio/A1/winkelen/s007.ogg"
+      },
+      "transcript": "Me gustan esos zapatos azules.",
+      "answers": ["Me gustan esos zapatos azules."],
+      "acceptAlso": ["Me gustan aquellos zapatos azules."],
+      "grammarTags": ["demonstratives", "gustar", "colours"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.winkelen.s.008",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Welke kleur heeft het?",
+      "prompt": {
+        "text": "Welke kleur heeft het?",
+        "audio": "audio/A1/winkelen/s008.ogg"
+      },
+      "transcript": "¿De qué color es?",
+      "answers": ["¿De qué color es?"],
+      "acceptAlso": ["¿Qué color tiene?"],
+      "grammarTags": ["colours", "questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.winkelen.s.009",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Er is een kledingwinkel op het plein.",
+      "prompt": {
+        "text": "Er is een kledingwinkel op het plein.",
+        "audio": "audio/A1/winkelen/s009.ogg"
+      },
+      "transcript": "Hay una tienda de ropa en la plaza.",
+      "answers": ["Hay una tienda de ropa en la plaza."],
+      "acceptAlso": ["En la plaza hay una tienda de ropa."],
+      "grammarTags": ["hay", "shopping"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.winkelen.s.010",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Dat is veertig euro.",
+      "prompt": {
+        "text": "Dat is veertig euro.",
+        "audio": "audio/A1/winkelen/s010.ogg"
+      },
+      "transcript": "Son cuarenta euros.",
+      "answers": ["Son cuarenta euros."],
+      "acceptAlso": ["Cuesta cuarenta euros."],
+      "grammarTags": ["numbers", "shopping"],
+      "placement": false
+    }
+  ]
+}

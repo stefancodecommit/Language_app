@@ -1,21 +1,19 @@
 /**
  * T051 — 002 US4 end to end: the placement test recommends a starting chapter, earlier chapters
- * are skipped and can still be studied (acceptance scenarios 1–3, quickstart W7). Until A1 is
- * complete the course is a copy of the real one with chapter 1 repeated as chapters 2–4.
+ * are skipped and can still be studied (acceptance scenarios 1–3, quickstart W7), with the real
+ * A1 chapters.
  */
 import { rmSync } from 'node:fs';
 import { test, expect, launchApp } from './fixtures/app.js';
-import { copyChapter, copyContent } from './content.js';
+import { copyContent, editChapters } from './content.js';
 import { answer, skipSetup, takePlacement } from './helpers.js';
 
 function contentWithChapters() {
   const content = copyContent();
-  for (let n = 1; n <= 4; n++) {
-    copyChapter(content, n, (c) => {
-      // A failed synthetic recording can count as skipped, which says nothing about a chapter.
-      for (const e of c.exercises) if (e.skill === 'speaking') e.placement = false;
-    });
-  }
+  editChapters(content, (c) => {
+    // A failed synthetic recording can count as skipped, which says nothing about a chapter.
+    for (const e of c.exercises) if (e.skill === 'speaking') e.placement = false;
+  });
   return content;
 }
 
@@ -29,26 +27,34 @@ test('002 US4/W7: placement recommends a chapter; earlier ones are skipped but s
     const page = await app.firstWindow();
     await skipSetup(page);
     await page.getByRole('button', { name: 'Niveautest doen (± 25 minuten)' }).click();
-    // Knows chapters 1 and 2, nothing after.
-    await takePlacement(page, (id) => /^nl-es\.A1\.(kennismaken|kopie-2)\./.test(id));
+    // Knows chapters 1–6, nothing after.
+    const known = [
+      'kennismaken',
+      'getallen-en-tijd',
+      'familie',
+      'wonen',
+      'eten-en-drinken',
+      'dagelijks-leven',
+    ];
+    await takePlacement(page, (id) => known.includes(id.split('.')[2]!));
 
     // Scenario 1: level and starting chapter, accept or choose another.
     await expect(page.getByText('Aanbevolen niveau: A1 – Beginner')).toBeVisible();
-    await expect(page.getByText('Begin bij: A1 · Hoofdstuk 3: Kopie 3')).toBeVisible();
+    await expect(page.getByText('Begin bij: A1 · Hoofdstuk 7: De stad')).toBeVisible();
     await expect(
       page.getByRole('button', { name: 'Kies een ander niveau of hoofdstuk' }),
     ).toBeVisible();
-    await page.getByRole('button', { name: 'Begin bij hoofdstuk 3' }).click();
-    await expect(page.getByRole('link', { name: 'Verder met hoofdstuk 3: Kopie 3' })).toBeVisible();
+    await page.getByRole('button', { name: 'Begin bij hoofdstuk 7' }).click();
+    await expect(page.getByRole('link', { name: 'Verder met hoofdstuk 7: De stad' })).toBeVisible();
 
     // Scenario 2: earlier chapters are skipped, not finished.
     await page.getByRole('link', { name: 'Cursusoverzicht' }).click();
     const chapters = page.getByRole('region', { name: 'A1 – Beginner' }).getByRole('listitem');
-    await expect(chapters).toHaveCount(4);
-    for (const i of [0, 1])
+    await expect(chapters).toHaveCount(10);
+    for (const i of [0, 1, 2, 3, 4, 5])
       await expect(chapters.nth(i)).toContainText('Overgeslagen via de niveautest');
-    await expect(chapters.nth(2)).toContainText('Volgende stap');
-    await expect(page.getByText('0 van 4 hoofdstukken afgerond')).toBeVisible();
+    await expect(chapters.nth(6)).toContainText('Volgende stap');
+    await expect(page.getByText('0 van 10 hoofdstukken afgerond')).toBeVisible();
 
     // Scenario 3: a skipped chapter can still be finished.
     await chapters.nth(1).getByRole('link').click();

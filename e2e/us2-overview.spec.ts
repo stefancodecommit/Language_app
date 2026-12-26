@@ -1,8 +1,8 @@
 /**
  * T030 — 002 US2 end to end: the course overview, the next step, opening a later chapter, and
  * progress after a restart (acceptance scenarios 1–3 and 5, quickstart W4). Scenario 4 (level-up
- * when all chapters of a level are finished) needs every A1 chapter and is covered by the
- * integration tests until A1 is complete (Phase 8).
+ * when all chapters of a level are finished) would take ten rounds here and is covered by the
+ * integration tests.
  */
 import { test, expect, launchApp } from './fixtures/app.js';
 import { answer, skipSetup } from './helpers.js';
@@ -43,7 +43,9 @@ test('002 US2/W4: overview, next step and progress after a restart', async ({ da
     page.getByRole('heading', { level: 1, name: 'Spaans: cursusoverzicht' }),
   ).toBeVisible();
   const a1 = page.getByRole('region', { name: 'A1 – Beginner' });
+  await expect(a1.getByRole('listitem')).toHaveCount(10);
   await expect(a1.getByRole('listitem').first()).toContainText('Afgerond');
+  await expect(a1.getByRole('listitem').nth(1)).toContainText('Volgende stap');
   await expect(page.getByRole('region', { name: 'B1 – Gemiddeld' })).toContainText(
     'Nog niet beschikbaar',
   );

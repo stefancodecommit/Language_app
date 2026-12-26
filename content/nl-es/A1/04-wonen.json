@@ -1,0 +1,1245 @@
+{
+  "formatVersion": 2,
+  "id": "nl-es.A1.wonen",
+  "courseId": "nl-es",
+  "level": "A1",
+  "number": 4,
+  "title": "Wonen",
+  "goal": "Je kunt vertellen hoe je woont, wat er in huis is en waar iets staat.",
+  "cefr": "A1 Productie: beschrijven waar je woont",
+  "curriculum": [
+    "PCIC A1 Gramática 3.2 (artículo indefinido)",
+    "PCIC A1 Gramática 9.1.1 (presente: estar, haber)",
+    "PCIC A1 Funciones 1.6 (describir)",
+    "PCIC A1 Nociones generales 1.1 (existencia)",
+    "PCIC A1 Nociones generales 3.3 (posición relativa)",
+    "PCIC A1 Nociones específicas 10.2 (características de la vivienda)",
+    "PCIC A1 Nociones específicas 10.4 (objetos domésticos)"
+  ],
+  "review": {
+    "status": "concept",
+    "aiDrafted": true
+  },
+  "sources": [],
+  "lesson": {
+    "grammar": {
+      "title": "Hay en estar: wat is er en waar is het?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "{{Hay}} betekent \"er is\" of \"er zijn\". De vorm verandert nooit. Na {{hay}} komt {{un}}, {{una}}, een getal of een woord zonder lidwoord."
+        },
+        {
+          "type": "example",
+          "target": "En la cocina hay una mesa y cuatro sillas.",
+          "translation": "In de keuken staan een tafel en vier stoelen.",
+          "audio": "audio/A1/wonen/g01.ogg"
+        },
+        {
+          "type": "p",
+          "text": "Met {{estar}} zeg je waar iets of iemand is. Je weet dan al over welk ding of welke persoon het gaat: {{el}}, {{la}}, {{mi}} of een naam."
+        },
+        {
+          "type": "table",
+          "head": ["", "estar"],
+          "rows": [
+            ["ik", "{{estoy}}"],
+            ["jij", "{{estás}}"],
+            ["hij, zij, u", "{{está}}"],
+            ["wij", "{{estamos}}"],
+            ["jullie", "{{estáis}}"],
+            ["zij, u (meervoud)", "{{están}}"]
+          ]
+        },
+        {
+          "type": "example",
+          "target": "La lámpara está encima de la mesa.",
+          "translation": "De lamp staat op de tafel.",
+          "audio": "audio/A1/wonen/g02.ogg"
+        },
+        {
+          "type": "example",
+          "target": "¿Dónde está el baño? Está al lado del dormitorio.",
+          "translation": "Waar is de badkamer? Die is naast de slaapkamer.",
+          "audio": "audio/A1/wonen/g03.ogg"
+        },
+        {
+          "type": "tip",
+          "text": "Vergelijk: {{Hay un baño}} (er is een badkamer) en {{El baño está aquí}} (de badkamer is hier). Waar het Nederlands \"staan\", \"liggen\" of \"hangen\" zegt, gebruikt het Spaans gewoon {{estar}} of {{hay}}."
+        },
+        {
+          "type": "p",
+          "text": "{{De}} en {{el}} worden samen {{del}}: {{al lado del sofá}}. Bij {{la}} verandert er niets: {{al lado de la cama}}."
+        },
+        {
+          "type": "list",
+          "items": [
+            "{{encima de}} (op) en {{debajo de}} (onder)",
+            "{{delante de}} (voor) en {{detrás de}} (achter)",
+            "{{a la derecha de}} (rechts van) en {{a la izquierda de}} (links van)",
+            "{{cerca de}} (dicht bij) en {{lejos de}} (ver van)"
+          ]
+        }
+      ]
+    },
+    "vocabulary": [
+      {
+        "id": "nl-es.A1.wonen.v.001",
+        "term": "la casa",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "het huis",
+        "forms": ["casa", "casas"],
+        "audio": "audio/A1/wonen/v001.ogg",
+        "example": {
+          "text": "Mi casa es pequeña.",
+          "translation": "Mijn huis is klein.",
+          "audio": "audio/A1/wonen/v001-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.002",
+        "term": "el piso",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het appartement, de verdieping",
+        "forms": ["piso", "pisos"],
+        "audio": "audio/A1/wonen/v002.ogg",
+        "example": {
+          "text": "Vivo en un piso en Madrid.",
+          "translation": "Ik woon in een appartement in Madrid.",
+          "audio": "audio/A1/wonen/v002-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.003",
+        "term": "la habitación",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de kamer",
+        "forms": ["habitación", "habitaciones"],
+        "audio": "audio/A1/wonen/v003.ogg",
+        "example": {
+          "text": "La casa tiene cinco habitaciones.",
+          "translation": "Het huis heeft vijf kamers.",
+          "audio": "audio/A1/wonen/v003-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.004",
+        "term": "el dormitorio",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de slaapkamer",
+        "forms": ["dormitorio", "dormitorios"],
+        "audio": "audio/A1/wonen/v004.ogg",
+        "example": {
+          "text": "El dormitorio es grande.",
+          "translation": "De slaapkamer is groot.",
+          "audio": "audio/A1/wonen/v004-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.005",
+        "term": "la cocina",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de keuken",
+        "forms": ["cocina", "cocinas"],
+        "audio": "audio/A1/wonen/v005.ogg",
+        "example": {
+          "text": "La cocina es nueva.",
+          "translation": "De keuken is nieuw.",
+          "audio": "audio/A1/wonen/v005-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.006",
+        "term": "el salón",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de woonkamer",
+        "forms": ["salón", "salones"],
+        "audio": "audio/A1/wonen/v006.ogg",
+        "example": {
+          "text": "Mis padres están en el salón.",
+          "translation": "Mijn ouders zijn in de woonkamer.",
+          "audio": "audio/A1/wonen/v006-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.007",
+        "term": "el baño",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de badkamer, het toilet",
+        "forms": ["baño", "baños"],
+        "audio": "audio/A1/wonen/v007.ogg",
+        "example": {
+          "text": "¿Dónde está el baño?",
+          "translation": "Waar is het toilet?",
+          "audio": "audio/A1/wonen/v007-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.008",
+        "term": "el jardín",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de tuin",
+        "forms": ["jardín", "jardines"],
+        "audio": "audio/A1/wonen/v008.ogg",
+        "example": {
+          "text": "El perro está en el jardín.",
+          "translation": "De hond is in de tuin.",
+          "audio": "audio/A1/wonen/v008-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.009",
+        "term": "el balcón",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het balkon",
+        "forms": ["balcón", "balcones"],
+        "audio": "audio/A1/wonen/v009.ogg",
+        "example": {
+          "text": "Hay dos plantas en el balcón.",
+          "translation": "Er staan twee planten op het balkon.",
+          "audio": "audio/A1/wonen/v009-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.010",
+        "term": "el ascensor",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de lift",
+        "forms": ["ascensor", "ascensores"],
+        "audio": "audio/A1/wonen/v010.ogg",
+        "example": {
+          "text": "No hay ascensor.",
+          "translation": "Er is geen lift.",
+          "audio": "audio/A1/wonen/v010-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.011",
+        "term": "la puerta",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de deur",
+        "forms": ["puerta", "puertas"],
+        "audio": "audio/A1/wonen/v011.ogg",
+        "example": {
+          "text": "La puerta es blanca.",
+          "translation": "De deur is wit.",
+          "audio": "audio/A1/wonen/v011-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.012",
+        "term": "blanco",
+        "partOfSpeech": "adjective",
+        "meaning": "wit",
+        "forms": ["blanco", "blanca", "blancos", "blancas"],
+        "audio": "audio/A1/wonen/v012.ogg",
+        "example": {
+          "text": "Tenemos un sofá blanco.",
+          "translation": "Wij hebben een witte bank.",
+          "audio": "audio/A1/wonen/v012-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.013",
+        "term": "la ventana",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "het raam",
+        "forms": ["ventana", "ventanas"],
+        "audio": "audio/A1/wonen/v013.ogg",
+        "example": {
+          "text": "En el salón hay tres ventanas.",
+          "translation": "In de woonkamer zijn drie ramen.",
+          "audio": "audio/A1/wonen/v013-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.014",
+        "term": "la mesa",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de tafel",
+        "forms": ["mesa", "mesas"],
+        "audio": "audio/A1/wonen/v014.ogg",
+        "example": {
+          "text": "El reloj está encima de la mesa.",
+          "translation": "Het horloge ligt op de tafel.",
+          "audio": "audio/A1/wonen/v014-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.015",
+        "term": "la silla",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de stoel",
+        "forms": ["silla", "sillas"],
+        "audio": "audio/A1/wonen/v015.ogg",
+        "example": {
+          "text": "Hay una silla detrás de la puerta.",
+          "translation": "Er staat een stoel achter de deur.",
+          "audio": "audio/A1/wonen/v015-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.016",
+        "term": "la cama",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "het bed",
+        "forms": ["cama", "camas"],
+        "audio": "audio/A1/wonen/v016.ogg",
+        "example": {
+          "text": "El gato está debajo de la cama.",
+          "translation": "De kat ligt onder het bed.",
+          "audio": "audio/A1/wonen/v016-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.017",
+        "term": "el sofá",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de bank",
+        "forms": ["sofá", "sofás"],
+        "audio": "audio/A1/wonen/v017.ogg",
+        "example": {
+          "text": "El sofá está delante de la ventana.",
+          "translation": "De bank staat voor het raam.",
+          "audio": "audio/A1/wonen/v017-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.018",
+        "term": "el armario",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de kast",
+        "forms": ["armario", "armarios"],
+        "audio": "audio/A1/wonen/v018.ogg",
+        "example": {
+          "text": "En el dormitorio hay un armario.",
+          "translation": "In de slaapkamer staat een kast.",
+          "audio": "audio/A1/wonen/v018-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.019",
+        "term": "la lámpara",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de lamp",
+        "forms": ["lámpara", "lámparas"],
+        "audio": "audio/A1/wonen/v019.ogg",
+        "example": {
+          "text": "La lámpara es muy bonita.",
+          "translation": "De lamp is heel mooi.",
+          "audio": "audio/A1/wonen/v019-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.020",
+        "term": "la televisión",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de televisie",
+        "forms": ["televisión", "televisiones"],
+        "audio": "audio/A1/wonen/v020.ogg",
+        "example": {
+          "text": "No tengo televisión.",
+          "translation": "Ik heb geen televisie.",
+          "audio": "audio/A1/wonen/v020-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.021",
+        "term": "la nevera",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de koelkast",
+        "forms": ["nevera", "neveras"],
+        "audio": "audio/A1/wonen/v021.ogg",
+        "example": {
+          "text": "La nevera está a la derecha.",
+          "translation": "De koelkast staat rechts.",
+          "audio": "audio/A1/wonen/v021-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.022",
+        "term": "la ducha",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de douche",
+        "forms": ["ducha", "duchas"],
+        "audio": "audio/A1/wonen/v022.ogg",
+        "example": {
+          "text": "En el baño hay una ducha.",
+          "translation": "In de badkamer is een douche.",
+          "audio": "audio/A1/wonen/v022-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.023",
+        "term": "la planta",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de plant",
+        "forms": ["planta", "plantas"],
+        "audio": "audio/A1/wonen/v023.ogg",
+        "example": {
+          "text": "La planta está al lado del sofá.",
+          "translation": "De plant staat naast de bank.",
+          "audio": "audio/A1/wonen/v023-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.024",
+        "term": "la calle",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de straat",
+        "forms": ["calle", "calles"],
+        "audio": "audio/A1/wonen/v024.ogg",
+        "example": {
+          "text": "Es una calle muy larga.",
+          "translation": "Het is een heel lange straat.",
+          "audio": "audio/A1/wonen/v024-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.025",
+        "term": "el barrio",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de wijk, de buurt",
+        "forms": ["barrio", "barrios"],
+        "audio": "audio/A1/wonen/v025.ogg",
+        "example": {
+          "text": "Mi barrio está cerca del centro.",
+          "translation": "Mijn wijk is dicht bij het centrum.",
+          "audio": "audio/A1/wonen/v025-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.026",
+        "term": "el centro",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het centrum",
+        "forms": ["centro", "centros"],
+        "audio": "audio/A1/wonen/v026.ogg",
+        "example": {
+          "text": "El piso está en el centro.",
+          "translation": "Het appartement is in het centrum.",
+          "audio": "audio/A1/wonen/v026-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.027",
+        "term": "grande",
+        "partOfSpeech": "adjective",
+        "meaning": "groot",
+        "forms": ["grande", "grandes"],
+        "audio": "audio/A1/wonen/v027.ogg",
+        "example": {
+          "text": "Tienen una casa grande.",
+          "translation": "Ze hebben een groot huis.",
+          "audio": "audio/A1/wonen/v027-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.028",
+        "term": "pequeño",
+        "partOfSpeech": "adjective",
+        "meaning": "klein",
+        "forms": ["pequeño", "pequeña", "pequeños", "pequeñas"],
+        "audio": "audio/A1/wonen/v028.ogg",
+        "example": {
+          "text": "La cocina es pequeña.",
+          "translation": "De keuken is klein.",
+          "audio": "audio/A1/wonen/v028-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.029",
+        "term": "nuevo",
+        "partOfSpeech": "adjective",
+        "meaning": "nieuw",
+        "forms": ["nuevo", "nueva", "nuevos", "nuevas"],
+        "audio": "audio/A1/wonen/v029.ogg",
+        "example": {
+          "text": "Mi piso es nuevo.",
+          "translation": "Mijn appartement is nieuw.",
+          "audio": "audio/A1/wonen/v029-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.030",
+        "term": "antiguo",
+        "partOfSpeech": "adjective",
+        "meaning": "oud (van dingen)",
+        "forms": ["antiguo", "antigua", "antiguos", "antiguas"],
+        "audio": "audio/A1/wonen/v030.ogg",
+        "example": {
+          "text": "Es una casa antigua.",
+          "translation": "Het is een oud huis.",
+          "audio": "audio/A1/wonen/v030-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.031",
+        "term": "encima de",
+        "partOfSpeech": "phrase",
+        "meaning": "op, boven op",
+        "forms": ["encima"],
+        "audio": "audio/A1/wonen/v031.ogg",
+        "example": {
+          "text": "El gato está encima del armario.",
+          "translation": "De kat zit op de kast.",
+          "audio": "audio/A1/wonen/v031-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.032",
+        "term": "debajo de",
+        "partOfSpeech": "phrase",
+        "meaning": "onder",
+        "forms": ["debajo"],
+        "audio": "audio/A1/wonen/v032.ogg",
+        "example": {
+          "text": "El perro está debajo de la mesa.",
+          "translation": "De hond ligt onder de tafel.",
+          "audio": "audio/A1/wonen/v032-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.033",
+        "term": "delante de",
+        "partOfSpeech": "phrase",
+        "meaning": "voor (plaats)",
+        "forms": ["delante"],
+        "audio": "audio/A1/wonen/v033.ogg",
+        "example": {
+          "text": "Estoy delante de tu casa.",
+          "translation": "Ik sta voor je huis.",
+          "audio": "audio/A1/wonen/v033-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.034",
+        "term": "detrás de",
+        "partOfSpeech": "phrase",
+        "meaning": "achter",
+        "forms": ["detrás"],
+        "audio": "audio/A1/wonen/v034.ogg",
+        "example": {
+          "text": "El jardín está detrás de la casa.",
+          "translation": "De tuin is achter het huis.",
+          "audio": "audio/A1/wonen/v034-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.035",
+        "term": "al lado de",
+        "partOfSpeech": "phrase",
+        "meaning": "naast",
+        "forms": ["lado"],
+        "audio": "audio/A1/wonen/v035.ogg",
+        "example": {
+          "text": "La cocina está al lado del salón.",
+          "translation": "De keuken is naast de woonkamer.",
+          "audio": "audio/A1/wonen/v035-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.036",
+        "term": "a la derecha",
+        "partOfSpeech": "phrase",
+        "meaning": "rechts",
+        "forms": ["derecha"],
+        "audio": "audio/A1/wonen/v036.ogg",
+        "example": {
+          "text": "El baño está a la derecha.",
+          "translation": "De badkamer is rechts.",
+          "audio": "audio/A1/wonen/v036-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.037",
+        "term": "a la izquierda",
+        "partOfSpeech": "phrase",
+        "meaning": "links",
+        "forms": ["izquierda"],
+        "audio": "audio/A1/wonen/v037.ogg",
+        "example": {
+          "text": "Mi dormitorio está a la izquierda.",
+          "translation": "Mijn slaapkamer is links.",
+          "audio": "audio/A1/wonen/v037-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.038",
+        "term": "cerca de",
+        "partOfSpeech": "phrase",
+        "meaning": "dicht bij",
+        "forms": ["cerca"],
+        "audio": "audio/A1/wonen/v038.ogg",
+        "example": {
+          "text": "Vivo cerca de mis padres.",
+          "translation": "Ik woon dicht bij mijn ouders.",
+          "audio": "audio/A1/wonen/v038-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.wonen.v.039",
+        "term": "lejos de",
+        "partOfSpeech": "phrase",
+        "meaning": "ver van",
+        "forms": ["lejos"],
+        "audio": "audio/A1/wonen/v039.ogg",
+        "example": {
+          "text": "El barrio está lejos del centro.",
+          "translation": "De wijk is ver van het centrum.",
+          "audio": "audio/A1/wonen/v039-ex.ogg"
+        }
+      }
+    ],
+    "text": {
+      "kind": "dialogue",
+      "title": "Un piso nuevo",
+      "audio": "audio/A1/wonen/text.ogg",
+      "lines": [
+        {
+          "speaker": "Marta",
+          "text": "¡Hola, Pieter! ¿Dónde estás?",
+          "translation": "Hoi Pieter! Waar ben je?"
+        },
+        {
+          "speaker": "Pieter",
+          "text": "Estoy en mi piso nuevo. ¡Es muy bonito!",
+          "translation": "Ik ben in mijn nieuwe appartement. Het is heel mooi!"
+        },
+        {
+          "speaker": "Marta",
+          "text": "¡Qué bien! ¿Cómo es?",
+          "translation": "Wat leuk! Hoe is het?"
+        },
+        {
+          "speaker": "Pieter",
+          "text": "No es muy grande. Hay un salón, un dormitorio, una cocina y un baño.",
+          "translation": "Het is niet zo groot. Er is een woonkamer, een slaapkamer, een keuken en een badkamer."
+        },
+        {
+          "speaker": "Marta",
+          "text": "¿Hay balcón?",
+          "translation": "Is er een balkon?"
+        },
+        {
+          "speaker": "Pieter",
+          "text": "Sí, hay un balcón pequeño. Está al lado del salón.",
+          "translation": "Ja, er is een klein balkon. Het is naast de woonkamer."
+        },
+        {
+          "speaker": "Marta",
+          "text": "¿Y tienes muebles?",
+          "translation": "En heb je meubels?"
+        },
+        {
+          "speaker": "Pieter",
+          "text": "Tengo una cama, una mesa y dos sillas. No tengo sofá.",
+          "translation": "Ik heb een bed, een tafel en twee stoelen. Ik heb geen bank."
+        },
+        {
+          "speaker": "Marta",
+          "text": "¿Está cerca del centro?",
+          "translation": "Is het dicht bij het centrum?"
+        },
+        {
+          "speaker": "Pieter",
+          "text": "Sí, está muy cerca. Pero no hay ascensor, ¡y es el quinto piso!",
+          "translation": "Ja, het is heel dichtbij. Maar er is geen lift, en het is de vijfde verdieping!"
+        }
+      ],
+      "glossary": [
+        {
+          "word": "los muebles",
+          "meaning": "de meubels"
+        },
+        {
+          "word": "quinto",
+          "meaning": "vijfde"
+        }
+      ],
+      "voices": {
+        "Marta": "vrouw",
+        "Pieter": "man"
+      }
+    }
+  },
+  "exercises": [
+    {
+      "id": "nl-es.A1.wonen.r.001",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "El piso tiene dos dormitorios, un salón grande y una cocina pequeña. Hay ascensor, pero no hay balcón.",
+        "text": "Wat heeft het appartement niet?"
+      },
+      "choices": ["een balkon", "een woonkamer", "een lift"],
+      "answers": ["een balkon"],
+      "grammarTags": ["hay", "housing"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.wonen.r.002",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "En mi dormitorio hay una cama, un armario y una mesa. La mesa está delante de la ventana.",
+        "text": "Waar staat de tafel?"
+      },
+      "choices": ["voor het raam", "naast de kast", "achter het bed"],
+      "answers": ["voor het raam"],
+      "grammarTags": ["estar", "prepositions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.wonen.r.003",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "—¿Dónde está el gato? ¿Está encima del sofá?\n—No, está debajo de la cama.",
+        "text": "Waar is de kat?"
+      },
+      "choices": ["op de bank", "op het bed", "onder het bed"],
+      "answers": ["onder het bed"],
+      "grammarTags": ["prepositions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.wonen.r.004",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Vivo en una casa antigua. Está lejos del centro, pero tiene un jardín muy grande.",
+        "text": "Wat klopt?"
+      },
+      "choices": [
+        "Het huis is nieuw.",
+        "Het huis heeft een grote tuin.",
+        "Het huis is dicht bij het centrum."
+      ],
+      "answers": ["Het huis heeft een grote tuin."],
+      "grammarTags": ["housing"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.wonen.r.005",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "La cocina está a la izquierda, el baño está a la derecha y el salón está al lado de la cocina.",
+        "text": "Wat is er rechts?"
+      },
+      "choices": ["de woonkamer", "de keuken", "de badkamer"],
+      "answers": ["de badkamer"],
+      "grammarTags": ["prepositions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.wonen.r.006",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "En el salón hay un sofá, dos sillas y una lámpara. La televisión está en el dormitorio.",
+        "text": "Waar is de televisie?"
+      },
+      "choices": ["in de slaapkamer", "in de keuken", "in de woonkamer"],
+      "answers": ["in de slaapkamer"],
+      "grammarTags": ["estar", "housing"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.wonen.r.007",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Mis abuelos viven en un piso antiguo. No hay ascensor, pero hay un jardín.",
+        "text": "Is er een lift?"
+      },
+      "choices": ["dat staat er niet", "nee", "ja"],
+      "answers": ["nee"],
+      "grammarTags": ["hay"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.wonen.r.008",
+      "skill": "reading",
+      "type": "text-answer",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "En nuestra calle hay veinte casas. Nuestra casa es el número doce.",
+        "text": "Op welk nummer wonen ze? Antwoord in cijfers."
+      },
+      "answers": ["12"],
+      "acceptAlso": ["nummer 12"],
+      "grammarTags": ["numbers", "housing"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.wonen.r.009",
+      "skill": "reading",
+      "type": "text-answer",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Encima de la mesa hay una planta. Debajo de la mesa está mi perro, Toby.",
+        "text": "Wie of wat is er onder de tafel? Antwoord met één woord."
+      },
+      "answers": ["Toby"],
+      "acceptAlso": ["de hond", "hond"],
+      "grammarTags": ["prepositions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.wonen.r.010",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Mi casa está entre la casa de Ana y la casa de Luis.",
+        "text": "Wie zijn mijn buren?"
+      },
+      "choices": ["alleen Luis", "alleen Ana", "Ana en Luis"],
+      "answers": ["Ana en Luis"],
+      "grammarTags": ["prepositions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.wonen.w.001",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Waar is de badkamer?"
+      },
+      "answers": ["¿Dónde está el baño?"],
+      "grammarTags": ["estar", "questions"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.wonen.w.002",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "In de keuken staat een tafel."
+      },
+      "answers": ["En la cocina hay una mesa."],
+      "acceptAlso": ["Hay una mesa en la cocina."],
+      "grammarTags": ["hay"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.wonen.w.003",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "De kat ligt onder het bed."
+      },
+      "answers": ["El gato está debajo de la cama."],
+      "grammarTags": ["estar", "prepositions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.wonen.w.004",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Er is geen lift."
+      },
+      "answers": ["No hay ascensor."],
+      "grammarTags": ["hay"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.wonen.w.005",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Mijn huis heeft een grote tuin."
+      },
+      "answers": ["Mi casa tiene un jardín grande."],
+      "acceptAlso": ["Mi casa tiene un gran jardín."],
+      "grammarTags": ["housing"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.wonen.w.006",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "De lamp staat naast de bank."
+      },
+      "answers": ["La lámpara está al lado del sofá."],
+      "grammarTags": ["estar", "prepositions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.wonen.w.007",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul hay of está in.",
+      "prompt": {
+        "text": "En mi calle ___ muchas casas."
+      },
+      "answers": ["hay"],
+      "grammarTags": ["hay"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.wonen.w.008",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul hay of está in.",
+      "prompt": {
+        "text": "El sofá ___ delante de la ventana."
+      },
+      "answers": ["está"],
+      "grammarTags": ["estar"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.wonen.w.009",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul de juiste vorm van estar in.",
+      "prompt": {
+        "text": "Mis padres ___ en el jardín."
+      },
+      "answers": ["están"],
+      "grammarTags": ["estar"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.wonen.w.010",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul del of de la in.",
+      "prompt": {
+        "text": "La silla está al lado ___ armario."
+      },
+      "answers": ["del"],
+      "grammarTags": ["prepositions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.wonen.l.001",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Waar is de hond?",
+      "prompt": {
+        "audio": "audio/A1/wonen/l001.ogg"
+      },
+      "transcript": "El perro está en el jardín, detrás de la casa.",
+      "choices": ["in de tuin", "op het balkon", "in de keuken"],
+      "answers": ["in de tuin"],
+      "grammarTags": ["estar", "prepositions"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.wonen.l.002",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat staat er in de slaapkamer?",
+      "prompt": {
+        "audio": "audio/A1/wonen/l002.ogg"
+      },
+      "transcript": "En el dormitorio hay una cama y un armario grande.",
+      "choices": ["een bed en een tafel", "een bed en een kast", "een bank en een kast"],
+      "answers": ["een bed en een kast"],
+      "grammarTags": ["hay"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.wonen.l.003",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Waar woont de man?",
+      "prompt": {
+        "audio": "audio/A1/wonen/l003.ogg"
+      },
+      "transcript": "Vivo en un piso pequeño cerca del centro.",
+      "choices": ["in een groot huis", "dicht bij het centrum", "ver van het centrum"],
+      "answers": ["dicht bij het centrum"],
+      "grammarTags": ["housing"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.wonen.l.004",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Waar is het toilet?",
+      "prompt": {
+        "audio": "audio/A1/wonen/l004.ogg"
+      },
+      "transcript": "El baño está a la izquierda, al lado de la cocina.",
+      "choices": ["rechts", "links", "achter de keuken"],
+      "answers": ["links"],
+      "grammarTags": ["prepositions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.wonen.l.005",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Hoeveel stoelen zijn er?",
+      "prompt": {
+        "audio": "audio/A1/wonen/l005.ogg"
+      },
+      "transcript": "Hay una mesa grande y seis sillas.",
+      "choices": ["zeven", "zes", "vier"],
+      "answers": ["zes"],
+      "grammarTags": ["hay", "numbers"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.wonen.l.006",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Hoe is het huis?",
+      "prompt": {
+        "audio": "audio/A1/wonen/l006.ogg"
+      },
+      "transcript": "Es una casa antigua, pero la cocina es nueva.",
+      "choices": [
+        "oud, met een oude keuken",
+        "nieuw, met een oude keuken",
+        "oud, met een nieuwe keuken"
+      ],
+      "answers": ["oud, met een nieuwe keuken"],
+      "grammarTags": ["housing"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.wonen.l.007",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/wonen/l007.ogg"
+      },
+      "transcript": "¿Dónde está la nevera?",
+      "answers": ["¿Dónde está la nevera?"],
+      "grammarTags": ["estar", "questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.wonen.l.008",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/wonen/l008.ogg"
+      },
+      "transcript": "Hay una planta encima de la mesa.",
+      "answers": ["Hay una planta encima de la mesa."],
+      "grammarTags": ["hay", "prepositions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.wonen.l.009",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/wonen/l009.ogg"
+      },
+      "transcript": "Vivimos en un barrio muy bonito.",
+      "answers": ["Vivimos en un barrio muy bonito."],
+      "grammarTags": ["housing"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.wonen.l.010",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/wonen/l010.ogg"
+      },
+      "transcript": "Mi hermana está en casa.",
+      "answers": ["Mi hermana está en casa."],
+      "grammarTags": ["estar"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.wonen.s.001",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Waar is het toilet?",
+      "prompt": {
+        "text": "Waar is het toilet?",
+        "audio": "audio/A1/wonen/s001.ogg"
+      },
+      "transcript": "¿Dónde está el baño?",
+      "answers": ["¿Dónde está el baño?"],
+      "grammarTags": ["estar", "questions"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.wonen.s.002",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik woon in een appartement.",
+      "prompt": {
+        "text": "Ik woon in een appartement.",
+        "audio": "audio/A1/wonen/s002.ogg"
+      },
+      "transcript": "Vivo en un piso.",
+      "answers": ["Vivo en un piso."],
+      "acceptAlso": ["Yo vivo en un piso."],
+      "grammarTags": ["housing"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.wonen.s.003",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: In de woonkamer staat een bank.",
+      "prompt": {
+        "text": "In de woonkamer staat een bank.",
+        "audio": "audio/A1/wonen/s003.ogg"
+      },
+      "transcript": "En el salón hay un sofá.",
+      "answers": ["En el salón hay un sofá."],
+      "acceptAlso": ["Hay un sofá en el salón."],
+      "grammarTags": ["hay"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.wonen.s.004",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: De keuken is rechts.",
+      "prompt": {
+        "text": "De keuken is rechts.",
+        "audio": "audio/A1/wonen/s004.ogg"
+      },
+      "transcript": "La cocina está a la derecha.",
+      "answers": ["La cocina está a la derecha."],
+      "grammarTags": ["estar", "prepositions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.wonen.s.005",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Is er een lift?",
+      "prompt": {
+        "text": "Is er een lift?",
+        "audio": "audio/A1/wonen/s005.ogg"
+      },
+      "transcript": "¿Hay ascensor?",
+      "answers": ["¿Hay ascensor?"],
+      "acceptAlso": ["¿Hay un ascensor?"],
+      "grammarTags": ["hay", "questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.wonen.s.006",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik ben thuis.",
+      "prompt": {
+        "text": "Ik ben thuis.",
+        "audio": "audio/A1/wonen/s006.ogg"
+      },
+      "transcript": "Estoy en casa.",
+      "answers": ["Estoy en casa."],
+      "acceptAlso": ["Yo estoy en casa."],
+      "grammarTags": ["estar"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.wonen.s.007",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Mijn slaapkamer is klein.",
+      "prompt": {
+        "text": "Mijn slaapkamer is klein.",
+        "audio": "audio/A1/wonen/s007.ogg"
+      },
+      "transcript": "Mi dormitorio es pequeño.",
+      "answers": ["Mi dormitorio es pequeño."],
+      "acceptAlso": ["Mi habitación es pequeña."],
+      "grammarTags": ["housing"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.wonen.s.008",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Het horloge ligt op de tafel.",
+      "prompt": {
+        "text": "Het horloge ligt op de tafel.",
+        "audio": "audio/A1/wonen/s008.ogg"
+      },
+      "transcript": "El reloj está encima de la mesa.",
+      "answers": ["El reloj está encima de la mesa."],
+      "acceptAlso": ["El reloj está en la mesa.", "El reloj está sobre la mesa."],
+      "grammarTags": ["estar", "prepositions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.wonen.s.009",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Het appartement heeft twee balkons.",
+      "prompt": {
+        "text": "Het appartement heeft twee balkons.",
+        "audio": "audio/A1/wonen/s009.ogg"
+      },
+      "transcript": "El piso tiene dos balcones.",
+      "answers": ["El piso tiene dos balcones."],
+      "grammarTags": ["housing"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.wonen.s.010",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: De tuin is achter het huis.",
+      "prompt": {
+        "text": "De tuin is achter het huis.",
+        "audio": "audio/A1/wonen/s010.ogg"
+      },
+      "transcript": "El jardín está detrás de la casa.",
+      "answers": ["El jardín está detrás de la casa."],
+      "grammarTags": ["prepositions"],
+      "placement": false
+    }
+  ]
+}

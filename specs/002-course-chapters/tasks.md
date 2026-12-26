@@ -200,17 +200,17 @@ on its own. Writing the Spanish A1 content is its own phase (Phase 8), after the
 
 **Purpose**: All of Spanish A1 as reviewed chapters following the Plan Curricular A1 inventories (C12). Each chapter: ≥ 30 words with forms, ≥ 40 exercises (≥ 20% per skill, ≥ 1 placement item), grammar ≤ ~400 words, a text or dialogue, audio, sources. Each task ends with `npm run content:audio`, `npm run content:validate` (0 errors) and `npm run content:stats` for that chapter.
 
-- [ ] T070 [P] Complete chapter 1 `content/nl-es/A1/01-kennismaken.json` (greetings, ser, names, nationalities, numbers 0–10) to the targets
-- [ ] T071 [P] Write chapter 2 `content/nl-es/A1/02-getallen-en-tijd.json` (numbers to 100, days, time, ¿qué hora es?)
-- [ ] T072 [P] Write chapter 3 `content/nl-es/A1/03-familie.json` (family, tener, possessives, age)
-- [ ] T073 [P] Write chapter 4 `content/nl-es/A1/04-wonen.json` (home, rooms, hay, estar for location, prepositions of place)
-- [ ] T074 [P] Write chapter 5 `content/nl-es/A1/05-eten-en-drinken.json` (food, drinks, ordering, querer, gustar with nouns)
-- [ ] T075 [P] Write chapter 6 `content/nl-es/A1/06-dagelijks-leven.json` (daily routine, regular -ar/-er/-ir verbs, reflexive verbs, frequency)
-- [ ] T076 [P] Write chapter 7 `content/nl-es/A1/07-de-stad.json` (places in town, directions, ir a + place, imperative of common verbs)
-- [ ] T077 [P] Write chapter 8 `content/nl-es/A1/08-winkelen.json` (shops, clothes, colours, prices, demonstratives)
-- [ ] T078 [P] Write chapter 9 `content/nl-es/A1/09-vrije-tijd.json` (hobbies, sports, gustar with verbs, también/tampoco)
-- [ ] T079 [P] Write chapter 10 `content/nl-es/A1/10-reizen.json` (transport, weather, ir a + infinitive for plans, tickets)
-- [ ] T080 Remove the 001 sample level file `content/nl-es/A1.json` and its audio, keep A2–C2 sample files; run `npm test` and all e2e tests and update tests that relied on the sample A1 content
+- [X] T070 [P] Complete chapter 1 `content/nl-es/A1/01-kennismaken.json` (greetings, ser, names, nationalities, numbers 0–10) to the targets
+- [X] T071 [P] Write chapter 2 `content/nl-es/A1/02-getallen-en-tijd.json` (numbers to 100, days, time, ¿qué hora es?)
+- [X] T072 [P] Write chapter 3 `content/nl-es/A1/03-familie.json` (family, tener, possessives, age)
+- [X] T073 [P] Write chapter 4 `content/nl-es/A1/04-wonen.json` (home, rooms, hay, estar for location, prepositions of place)
+- [X] T074 [P] Write chapter 5 `content/nl-es/A1/05-eten-en-drinken.json` (food, drinks, ordering, querer, gustar with nouns)
+- [X] T075 [P] Write chapter 6 `content/nl-es/A1/06-dagelijks-leven.json` (daily routine, regular -ar/-er/-ir verbs, reflexive verbs, frequency)
+- [X] T076 [P] Write chapter 7 `content/nl-es/A1/07-de-stad.json` (places in town, directions, ir a + place, imperative of common verbs)
+- [X] T077 [P] Write chapter 8 `content/nl-es/A1/08-winkelen.json` (shops, clothes, colours, prices, demonstratives)
+- [X] T078 [P] Write chapter 9 `content/nl-es/A1/09-vrije-tijd.json` (hobbies, sports, gustar with verbs, también/tampoco)
+- [X] T079 [P] Write chapter 10 `content/nl-es/A1/10-reizen.json` (transport, weather, ir a + infinitive for plans, tickets)
+- [X] T080 Remove the 001 sample level file `content/nl-es/A1.json` and its audio, keep A2–C2 sample files; run `npm test` and all e2e tests and update tests that relied on the sample A1 content
 - [ ] T081 Review: a fluent Spanish speaker reviews A1 chapters 1–10 (arranged by the project owner), including that the grammar used in texts and exercises was introduced in this or an earlier chapter (FR-019) and resolving the validator's unknown-word warnings (FR-007); apply corrections and set each chapter's data-model.md Chapter.review to `reviewed` with reviewer and date
 - [ ] T082 Release gate for SC-002: `npm run content:validate` 0 errors, `npm run content:stats` meets all A1 targets with 10/10 reviewed; record the numbers in `specs/002-course-chapters/validation.md`
 

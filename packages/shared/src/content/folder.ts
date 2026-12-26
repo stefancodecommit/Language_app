@@ -234,6 +234,12 @@ export function validateCourseFolder(
       });
       readLevelFile(level);
       levels.push(level);
+    } else {
+      warnings.push({
+        file: `${folder}/${level}`,
+        field: '(folder)',
+        message: 'no reviewed chapters yet; the level is left out',
+      });
     }
   }
 

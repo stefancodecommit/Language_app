@@ -1,0 +1,1293 @@
+{
+  "formatVersion": 2,
+  "id": "nl-es.A1.eten-en-drinken",
+  "courseId": "nl-es",
+  "level": "A1",
+  "number": 5,
+  "title": "Eten en drinken",
+  "goal": "Je kunt iets bestellen in een café of restaurant en zeggen wat je lekker vindt.",
+  "cefr": "A1 Gesprekken: eten en drinken bestellen",
+  "curriculum": [
+    "PCIC A1 Gramática 7.1.3 (pronombres átonos de OI: me, te, le)",
+    "PCIC A1 Gramática 9.1.1 (presente: querer, gustar)",
+    "PCIC A1 Funciones 3.2 (expresar gustos)",
+    "PCIC A1 Funciones 4.3 (pedir objetos)",
+    "PCIC A1 Nociones específicas 5.2 (bebida)",
+    "PCIC A1 Nociones específicas 5.3 (alimentos)",
+    "PCIC A1 Nociones específicas 5.7 (restaurante)"
+  ],
+  "review": {
+    "status": "concept",
+    "aiDrafted": true
+  },
+  "sources": [],
+  "lesson": {
+    "grammar": {
+      "title": "Bestellen en smaak: querer en gustar",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Met {{quiero}} zeg je wat je wilt hebben. In {{querer}} verandert de e in ie, behalve bij {{nosotros}} en {{vosotros}}."
+        },
+        {
+          "type": "table",
+          "head": ["", "querer (willen)"],
+          "rows": [
+            ["ik", "{{quiero}}"],
+            ["jij", "{{quieres}}"],
+            ["hij, zij, u", "{{quiere}}"],
+            ["wij", "{{queremos}}"],
+            ["jullie", "{{queréis}}"],
+            ["zij, u (meervoud)", "{{quieren}}"]
+          ]
+        },
+        {
+          "type": "example",
+          "target": "Quiero un café con leche, por favor.",
+          "translation": "Ik wil graag een koffie met melk.",
+          "audio": "audio/A1/eten-en-drinken/g01.ogg"
+        },
+        {
+          "type": "tip",
+          "text": "In een restaurant kun je ook {{para mí}} (voor mij) zeggen: {{Para mí, la sopa}}."
+        },
+        {
+          "type": "p",
+          "text": "{{Me gusta}} betekent letterlijk \"het bevalt mij\". Het woord erachter bepaalt de vorm: enkelvoud {{gusta}}, meervoud {{gustan}}."
+        },
+        {
+          "type": "table",
+          "head": ["", "enkelvoud", "meervoud"],
+          "rows": [
+            ["ik vind lekker", "{{me gusta el queso}}", "{{me gustan los tomates}}"],
+            ["jij vindt lekker", "{{te gusta el queso}}", "{{te gustan los tomates}}"],
+            ["hij, zij, u vindt lekker", "{{le gusta el queso}}", "{{le gustan los tomates}}"]
+          ]
+        },
+        {
+          "type": "example",
+          "target": "¿Te gusta el pescado? Sí, me gusta mucho.",
+          "translation": "Hou je van vis? Ja, heel erg.",
+          "audio": "audio/A1/eten-en-drinken/g02.ogg"
+        },
+        {
+          "type": "example",
+          "target": "No me gustan los huevos.",
+          "translation": "Ik hou niet van eieren.",
+          "audio": "audio/A1/eten-en-drinken/g03.ogg"
+        },
+        {
+          "type": "p",
+          "text": "Na {{gusta}} en {{gustan}} krijgt een zelfstandig naamwoord meestal een lidwoord: {{me gusta el café}}. Na {{quiero}} hoeft dat niet: {{quiero café}}."
+        },
+        {
+          "type": "tip",
+          "text": "{{El agua}} is vrouwelijk, maar krijgt in het enkelvoud {{el}}: {{el agua fría}}."
+        }
+      ]
+    },
+    "vocabulary": [
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.001",
+        "term": "querer",
+        "partOfSpeech": "verb",
+        "meaning": "willen",
+        "forms": ["querer", "quiero", "quieres", "quiere", "queremos", "queréis", "quieren"],
+        "audio": "audio/A1/eten-en-drinken/v001.ogg",
+        "example": {
+          "text": "¿Quieres un té?",
+          "translation": "Wil je thee?",
+          "audio": "audio/A1/eten-en-drinken/v001-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.002",
+        "term": "gustar",
+        "partOfSpeech": "verb",
+        "meaning": "lekker, leuk vinden (bevallen)",
+        "forms": ["gustar", "gusta", "gustan"],
+        "audio": "audio/A1/eten-en-drinken/v002.ogg",
+        "example": {
+          "text": "Me gusta el chocolate.",
+          "translation": "Ik hou van chocola.",
+          "audio": "audio/A1/eten-en-drinken/v002-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.003",
+        "term": "tomar",
+        "partOfSpeech": "verb",
+        "meaning": "nemen, drinken",
+        "forms": ["tomar", "tomo", "tomas", "toma", "tomamos", "tomáis", "toman", "tome"],
+        "audio": "audio/A1/eten-en-drinken/v003.ogg",
+        "example": {
+          "text": "¿Qué quiere tomar?",
+          "translation": "Wat wilt u drinken?",
+          "audio": "audio/A1/eten-en-drinken/v003-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.004",
+        "term": "el restaurante",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het restaurant",
+        "forms": ["restaurante", "restaurantes"],
+        "audio": "audio/A1/eten-en-drinken/v004.ogg",
+        "example": {
+          "text": "El restaurante está en la plaza.",
+          "translation": "Het restaurant is op het plein.",
+          "audio": "audio/A1/eten-en-drinken/v004-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.005",
+        "term": "la plaza",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "het plein",
+        "forms": ["plaza", "plazas"],
+        "audio": "audio/A1/eten-en-drinken/v005.ogg",
+        "example": {
+          "text": "Hay un café en la plaza.",
+          "translation": "Er is een café op het plein.",
+          "audio": "audio/A1/eten-en-drinken/v005-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.006",
+        "term": "el camarero",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de ober",
+        "forms": ["camarero", "camarera", "camareros", "camareras"],
+        "audio": "audio/A1/eten-en-drinken/v006.ogg",
+        "example": {
+          "text": "El camarero es muy simpático.",
+          "translation": "De ober is heel aardig.",
+          "audio": "audio/A1/eten-en-drinken/v006-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.007",
+        "term": "la carta",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de menukaart",
+        "forms": ["carta", "cartas"],
+        "audio": "audio/A1/eten-en-drinken/v007.ogg",
+        "example": {
+          "text": "La carta, por favor.",
+          "translation": "De menukaart, alstublieft.",
+          "audio": "audio/A1/eten-en-drinken/v007-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.008",
+        "term": "la cuenta",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de rekening",
+        "forms": ["cuenta", "cuentas"],
+        "audio": "audio/A1/eten-en-drinken/v008.ogg",
+        "example": {
+          "text": "La cuenta, por favor.",
+          "translation": "De rekening, alstublieft.",
+          "audio": "audio/A1/eten-en-drinken/v008-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.009",
+        "term": "el agua",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "het water",
+        "forms": ["agua", "aguas"],
+        "audio": "audio/A1/eten-en-drinken/v009.ogg",
+        "example": {
+          "text": "Quiero un vaso de agua.",
+          "translation": "Ik wil een glas water.",
+          "audio": "audio/A1/eten-en-drinken/v009-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.010",
+        "term": "el vaso",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het glas",
+        "forms": ["vaso", "vasos"],
+        "audio": "audio/A1/eten-en-drinken/v010.ogg",
+        "example": {
+          "text": "Hay tres vasos en la mesa.",
+          "translation": "Er staan drie glazen op de tafel.",
+          "audio": "audio/A1/eten-en-drinken/v010-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.011",
+        "term": "la botella",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de fles",
+        "forms": ["botella", "botellas"],
+        "audio": "audio/A1/eten-en-drinken/v011.ogg",
+        "example": {
+          "text": "Queremos una botella de agua.",
+          "translation": "Wij willen een fles water.",
+          "audio": "audio/A1/eten-en-drinken/v011-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.012",
+        "term": "el café",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de koffie, het café",
+        "forms": ["café", "cafés"],
+        "audio": "audio/A1/eten-en-drinken/v012.ogg",
+        "example": {
+          "text": "Un café con leche, por favor.",
+          "translation": "Een koffie met melk, alstublieft.",
+          "audio": "audio/A1/eten-en-drinken/v012-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.013",
+        "term": "el té",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de thee",
+        "forms": ["té", "tés"],
+        "audio": "audio/A1/eten-en-drinken/v013.ogg",
+        "example": {
+          "text": "No me gusta el té.",
+          "translation": "Ik hou niet van thee.",
+          "audio": "audio/A1/eten-en-drinken/v013-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.014",
+        "term": "la leche",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de melk",
+        "forms": ["leche"],
+        "audio": "audio/A1/eten-en-drinken/v014.ogg",
+        "example": {
+          "text": "El niño quiere leche.",
+          "translation": "Het kind wil melk.",
+          "audio": "audio/A1/eten-en-drinken/v014-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.015",
+        "term": "el zumo",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het sap",
+        "forms": ["zumo", "zumos"],
+        "audio": "audio/A1/eten-en-drinken/v015.ogg",
+        "example": {
+          "text": "Un zumo de naranja, por favor.",
+          "translation": "Een sinaasappelsap, alstublieft.",
+          "audio": "audio/A1/eten-en-drinken/v015-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.016",
+        "term": "la cerveza",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "het bier",
+        "forms": ["cerveza", "cervezas"],
+        "audio": "audio/A1/eten-en-drinken/v016.ogg",
+        "example": {
+          "text": "Dos cervezas, por favor.",
+          "translation": "Twee bier, alstublieft.",
+          "audio": "audio/A1/eten-en-drinken/v016-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.017",
+        "term": "el vino",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de wijn",
+        "forms": ["vino", "vinos"],
+        "audio": "audio/A1/eten-en-drinken/v017.ogg",
+        "example": {
+          "text": "Me gusta el vino tinto.",
+          "translation": "Ik hou van rode wijn.",
+          "audio": "audio/A1/eten-en-drinken/v017-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.018",
+        "term": "tinto",
+        "partOfSpeech": "adjective",
+        "meaning": "rood (van wijn)",
+        "forms": ["tinto", "tintos"],
+        "audio": "audio/A1/eten-en-drinken/v018.ogg",
+        "example": {
+          "text": "Queremos un vino tinto.",
+          "translation": "Wij willen een rode wijn.",
+          "audio": "audio/A1/eten-en-drinken/v018-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.019",
+        "term": "el pan",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het brood",
+        "forms": ["pan", "panes"],
+        "audio": "audio/A1/eten-en-drinken/v019.ogg",
+        "example": {
+          "text": "Quiero pan con tomate.",
+          "translation": "Ik wil brood met tomaat.",
+          "audio": "audio/A1/eten-en-drinken/v019-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.020",
+        "term": "el queso",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de kaas",
+        "forms": ["queso", "quesos"],
+        "audio": "audio/A1/eten-en-drinken/v020.ogg",
+        "example": {
+          "text": "El queso está en la nevera.",
+          "translation": "De kaas ligt in de koelkast.",
+          "audio": "audio/A1/eten-en-drinken/v020-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.021",
+        "term": "el jamón",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de ham",
+        "forms": ["jamón", "jamones"],
+        "audio": "audio/A1/eten-en-drinken/v021.ogg",
+        "example": {
+          "text": "A mi padre le gusta el jamón.",
+          "translation": "Mijn vader houdt van ham.",
+          "audio": "audio/A1/eten-en-drinken/v021-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.022",
+        "term": "el huevo",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het ei",
+        "forms": ["huevo", "huevos"],
+        "audio": "audio/A1/eten-en-drinken/v022.ogg",
+        "example": {
+          "text": "En la nevera hay seis huevos.",
+          "translation": "In de koelkast liggen zes eieren.",
+          "audio": "audio/A1/eten-en-drinken/v022-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.023",
+        "term": "la carne",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "het vlees",
+        "forms": ["carne", "carnes"],
+        "audio": "audio/A1/eten-en-drinken/v023.ogg",
+        "example": {
+          "text": "No me gusta la carne.",
+          "translation": "Ik hou niet van vlees.",
+          "audio": "audio/A1/eten-en-drinken/v023-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.024",
+        "term": "el pollo",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de kip",
+        "forms": ["pollo", "pollos"],
+        "audio": "audio/A1/eten-en-drinken/v024.ogg",
+        "example": {
+          "text": "Para mí, el pollo con patatas.",
+          "translation": "Voor mij de kip met aardappelen.",
+          "audio": "audio/A1/eten-en-drinken/v024-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.025",
+        "term": "el pescado",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de vis (om te eten)",
+        "forms": ["pescado", "pescados"],
+        "audio": "audio/A1/eten-en-drinken/v025.ogg",
+        "example": {
+          "text": "¿Te gusta el pescado?",
+          "translation": "Hou je van vis?",
+          "audio": "audio/A1/eten-en-drinken/v025-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.026",
+        "term": "el arroz",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de rijst",
+        "forms": ["arroz"],
+        "audio": "audio/A1/eten-en-drinken/v026.ogg",
+        "example": {
+          "text": "Quiero arroz con pollo.",
+          "translation": "Ik wil rijst met kip.",
+          "audio": "audio/A1/eten-en-drinken/v026-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.027",
+        "term": "la patata",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de aardappel",
+        "forms": ["patata", "patatas"],
+        "audio": "audio/A1/eten-en-drinken/v027.ogg",
+        "example": {
+          "text": "Me gustan las patatas.",
+          "translation": "Ik hou van aardappelen.",
+          "audio": "audio/A1/eten-en-drinken/v027-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.028",
+        "term": "la ensalada",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de salade",
+        "forms": ["ensalada", "ensaladas"],
+        "audio": "audio/A1/eten-en-drinken/v028.ogg",
+        "example": {
+          "text": "La ensalada es muy grande.",
+          "translation": "De salade is heel groot.",
+          "audio": "audio/A1/eten-en-drinken/v028-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.029",
+        "term": "la sopa",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de soep",
+        "forms": ["sopa", "sopas"],
+        "audio": "audio/A1/eten-en-drinken/v029.ogg",
+        "example": {
+          "text": "De primero, una sopa.",
+          "translation": "Als voorgerecht een soep.",
+          "audio": "audio/A1/eten-en-drinken/v029-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.030",
+        "term": "la verdura",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de groente",
+        "forms": ["verdura", "verduras"],
+        "audio": "audio/A1/eten-en-drinken/v030.ogg",
+        "example": {
+          "text": "Nos gusta la verdura.",
+          "translation": "Wij houden van groente.",
+          "audio": "audio/A1/eten-en-drinken/v030-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.031",
+        "term": "la fruta",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "het fruit",
+        "forms": ["fruta", "frutas"],
+        "audio": "audio/A1/eten-en-drinken/v031.ogg",
+        "example": {
+          "text": "De postre hay fruta.",
+          "translation": "Als toetje is er fruit.",
+          "audio": "audio/A1/eten-en-drinken/v031-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.032",
+        "term": "la manzana",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de appel",
+        "forms": ["manzana", "manzanas"],
+        "audio": "audio/A1/eten-en-drinken/v032.ogg",
+        "example": {
+          "text": "Quiero dos manzanas.",
+          "translation": "Ik wil twee appels.",
+          "audio": "audio/A1/eten-en-drinken/v032-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.033",
+        "term": "la naranja",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de sinaasappel",
+        "forms": ["naranja", "naranjas"],
+        "audio": "audio/A1/eten-en-drinken/v033.ogg",
+        "example": {
+          "text": "Me gustan mucho las naranjas.",
+          "translation": "Ik hou veel van sinaasappels.",
+          "audio": "audio/A1/eten-en-drinken/v033-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.034",
+        "term": "el tomate",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de tomaat",
+        "forms": ["tomate", "tomates"],
+        "audio": "audio/A1/eten-en-drinken/v034.ogg",
+        "example": {
+          "text": "Es una ensalada de tomate.",
+          "translation": "Het is een tomatensalade.",
+          "audio": "audio/A1/eten-en-drinken/v034-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.035",
+        "term": "la tortilla",
+        "partOfSpeech": "noun",
+        "gender": "f",
+        "meaning": "de omelet (met aardappel)",
+        "forms": ["tortilla", "tortillas"],
+        "audio": "audio/A1/eten-en-drinken/v035.ogg",
+        "example": {
+          "text": "La tortilla es de patata.",
+          "translation": "De omelet is met aardappel.",
+          "audio": "audio/A1/eten-en-drinken/v035-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.036",
+        "term": "el bocadillo",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het belegde broodje",
+        "forms": ["bocadillo", "bocadillos"],
+        "audio": "audio/A1/eten-en-drinken/v036.ogg",
+        "example": {
+          "text": "Quiero un bocadillo de queso.",
+          "translation": "Ik wil een broodje kaas.",
+          "audio": "audio/A1/eten-en-drinken/v036-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.037",
+        "term": "el chocolate",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "de chocola",
+        "forms": ["chocolate", "chocolates"],
+        "audio": "audio/A1/eten-en-drinken/v037.ogg",
+        "example": {
+          "text": "A mi hija le gusta el chocolate.",
+          "translation": "Mijn dochter houdt van chocola.",
+          "audio": "audio/A1/eten-en-drinken/v037-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.038",
+        "term": "el helado",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het ijsje",
+        "forms": ["helado", "helados"],
+        "audio": "audio/A1/eten-en-drinken/v038.ogg",
+        "example": {
+          "text": "¿Quieres un helado?",
+          "translation": "Wil je een ijsje?",
+          "audio": "audio/A1/eten-en-drinken/v038-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.039",
+        "term": "el postre",
+        "partOfSpeech": "noun",
+        "gender": "m",
+        "meaning": "het toetje",
+        "forms": ["postre", "postres"],
+        "audio": "audio/A1/eten-en-drinken/v039.ogg",
+        "example": {
+          "text": "¿Qué hay de postre?",
+          "translation": "Wat is er als toetje?",
+          "audio": "audio/A1/eten-en-drinken/v039-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.040",
+        "term": "frío",
+        "partOfSpeech": "adjective",
+        "meaning": "koud",
+        "forms": ["frío", "fría", "fríos", "frías"],
+        "audio": "audio/A1/eten-en-drinken/v040.ogg",
+        "example": {
+          "text": "La sopa está fría.",
+          "translation": "De soep is koud.",
+          "audio": "audio/A1/eten-en-drinken/v040-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.041",
+        "term": "caliente",
+        "partOfSpeech": "adjective",
+        "meaning": "warm, heet",
+        "forms": ["caliente", "calientes"],
+        "audio": "audio/A1/eten-en-drinken/v041.ogg",
+        "example": {
+          "text": "El café está muy caliente.",
+          "translation": "De koffie is heel heet.",
+          "audio": "audio/A1/eten-en-drinken/v041-ex.ogg"
+        }
+      },
+      {
+        "id": "nl-es.A1.eten-en-drinken.v.042",
+        "term": "rico",
+        "partOfSpeech": "adjective",
+        "meaning": "lekker",
+        "forms": ["rico", "rica", "ricos", "ricas"],
+        "audio": "audio/A1/eten-en-drinken/v042.ogg",
+        "example": {
+          "text": "¡Qué rico!",
+          "translation": "Wat lekker!",
+          "audio": "audio/A1/eten-en-drinken/v042-ex.ogg"
+        }
+      }
+    ],
+    "text": {
+      "kind": "dialogue",
+      "title": "En el restaurante",
+      "audio": "audio/A1/eten-en-drinken/text.ogg",
+      "lines": [
+        {
+          "speaker": "Camarero",
+          "text": "Buenas tardes. ¿Qué quiere tomar?",
+          "translation": "Goedemiddag. Wat wilt u drinken?"
+        },
+        {
+          "speaker": "Laura",
+          "text": "Agua fría, por favor. ¿Qué hay de primero?",
+          "translation": "Koud water, alstublieft. Wat is er als voorgerecht?"
+        },
+        {
+          "speaker": "Camarero",
+          "text": "Hay sopa de verdura y ensalada de tomate.",
+          "translation": "Er is groentesoep en tomatensalade."
+        },
+        {
+          "speaker": "Laura",
+          "text": "Para mí, la ensalada. Me gustan mucho los tomates.",
+          "translation": "Voor mij de salade. Ik hou erg van tomaten."
+        },
+        {
+          "speaker": "Camarero",
+          "text": "Muy bien. ¿Y de segundo?",
+          "translation": "Heel goed. En als hoofdgerecht?"
+        },
+        {
+          "speaker": "Laura",
+          "text": "No me gusta la carne. ¿Hay pescado?",
+          "translation": "Ik hou niet van vlees. Is er vis?"
+        },
+        {
+          "speaker": "Camarero",
+          "text": "Sí, hay pescado con patatas. ¡Está muy rico!",
+          "translation": "Ja, er is vis met aardappelen. Het is heel lekker!"
+        },
+        {
+          "speaker": "Laura",
+          "text": "Perfecto. Quiero el pescado.",
+          "translation": "Perfect. Ik wil de vis."
+        },
+        {
+          "speaker": "Camarero",
+          "text": "¿Y de postre? ¿Fruta o helado?",
+          "translation": "En als toetje? Fruit of ijs?"
+        },
+        {
+          "speaker": "Laura",
+          "text": "Un helado de chocolate. Y después la cuenta, por favor.",
+          "translation": "Een chocolade-ijsje. En daarna de rekening, alstublieft."
+        }
+      ],
+      "glossary": [
+        {
+          "word": "perfecto",
+          "meaning": "perfect"
+        }
+      ],
+      "voices": {
+        "Camarero": "man",
+        "Laura": "vrouw"
+      }
+    }
+  },
+  "exercises": [
+    {
+      "id": "nl-es.A1.eten-en-drinken.r.001",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "—¿Qué quiere tomar?\n—Un zumo de naranja y un bocadillo de jamón, por favor.",
+        "text": "Wat bestelt de klant?"
+      },
+      "choices": [
+        "sinaasappelsap en een broodje kaas",
+        "sinaasappelsap en een broodje ham",
+        "koffie en een broodje ham"
+      ],
+      "answers": ["sinaasappelsap en een broodje ham"],
+      "grammarTags": ["restaurant", "food"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.r.002",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "De primero hay sopa o ensalada. De segundo hay pollo con patatas o pescado con arroz.",
+        "text": "Waar krijg je rijst bij?"
+      },
+      "choices": ["bij de vis", "bij de soep", "bij de kip"],
+      "answers": ["bij de vis"],
+      "grammarTags": ["food"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.r.003",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "A mi hermana le gusta mucho la fruta, pero no le gustan las manzanas.",
+        "text": "Waar houdt de zus niet van?"
+      },
+      "choices": ["sinaasappels", "appels", "fruit"],
+      "answers": ["appels"],
+      "grammarTags": ["gustar"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.r.004",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "En la nevera hay leche, seis huevos y un queso. No hay carne.",
+        "text": "Wat ligt er niet in de koelkast?"
+      },
+      "choices": ["vlees", "kaas", "melk"],
+      "answers": ["vlees"],
+      "grammarTags": ["hay", "food"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.r.005",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "—¿Te gusta el café?\n—No, no me gusta. Quiero un té con leche.",
+        "text": "Wat wil de tweede persoon?"
+      },
+      "choices": ["koffie met melk", "thee zonder melk", "thee met melk"],
+      "answers": ["thee met melk"],
+      "grammarTags": ["querer", "gustar"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.r.006",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "—Perdón, la sopa está fría.\n—¡Perdón, señora!",
+        "text": "Wat is het probleem?"
+      },
+      "choices": ["de soep is koud", "er is geen soep", "de soep is te heet"],
+      "answers": ["de soep is koud"],
+      "grammarTags": ["restaurant"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.r.007",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Somos cuatro. Queremos tres cervezas y una botella de agua.",
+        "text": "Hoeveel mensen drinken waarschijnlijk geen bier?"
+      },
+      "choices": ["vier", "één", "drie"],
+      "answers": ["één"],
+      "grammarTags": ["querer", "numbers"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.r.008",
+      "skill": "reading",
+      "type": "text-answer",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "—¿Qué quieres de postre, Pablo?\n—Un helado. ¿Y tú, Ana?\n—Para mí, fruta.",
+        "text": "Wie neemt ijs? Antwoord met één naam."
+      },
+      "answers": ["Pablo"],
+      "grammarTags": ["restaurant"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.r.009",
+      "skill": "reading",
+      "type": "text-answer",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "Me gustan las patatas, los tomates y los huevos. Quiero una tortilla de patata y tres huevos.",
+        "text": "Hoeveel eieren wil deze persoon? Antwoord met een getal in cijfers."
+      },
+      "answers": ["3"],
+      "grammarTags": ["numbers", "food"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.r.010",
+      "skill": "reading",
+      "type": "multiple-choice",
+      "instruction": "Lees de tekst en beantwoord de vraag.",
+      "prompt": {
+        "passage": "—La cuenta, por favor.\n—Muy bien, señor. Aquí está.",
+        "text": "Wat vraagt de klant?"
+      },
+      "choices": ["de rekening", "de menukaart", "een toetje"],
+      "answers": ["de rekening"],
+      "grammarTags": ["restaurant"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.w.001",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik wil een koffie met melk."
+      },
+      "answers": ["Quiero un café con leche."],
+      "acceptAlso": ["Yo quiero un café con leche."],
+      "grammarTags": ["querer"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.w.002",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik hou van kaas."
+      },
+      "answers": ["Me gusta el queso."],
+      "acceptAlso": ["A mí me gusta el queso."],
+      "grammarTags": ["gustar"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.w.003",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Ik hou niet van vis."
+      },
+      "answers": ["No me gusta el pescado."],
+      "acceptAlso": ["A mí no me gusta el pescado."],
+      "grammarTags": ["gustar"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.w.004",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "De rekening, alstublieft."
+      },
+      "answers": ["La cuenta, por favor."],
+      "grammarTags": ["restaurant"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.w.005",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Wil je een appel?"
+      },
+      "answers": ["¿Quieres una manzana?"],
+      "acceptAlso": ["¿Tú quieres una manzana?"],
+      "grammarTags": ["querer", "questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.w.006",
+      "skill": "writing",
+      "type": "translate",
+      "instruction": "Vertaal naar het Spaans.",
+      "prompt": {
+        "text": "Wij willen een fles water."
+      },
+      "answers": ["Queremos una botella de agua."],
+      "acceptAlso": [
+        "Nosotros queremos una botella de agua.",
+        "Nosotras queremos una botella de agua."
+      ],
+      "grammarTags": ["querer"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.w.007",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul gusta of gustan in.",
+      "prompt": {
+        "text": "Me ___ los tomates."
+      },
+      "answers": ["gustan"],
+      "grammarTags": ["gustar"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.w.008",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul de juiste vorm van querer in.",
+      "prompt": {
+        "text": "Mis hijos ___ un helado."
+      },
+      "answers": ["quieren"],
+      "grammarTags": ["querer"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.w.009",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul gusta of gustan in.",
+      "prompt": {
+        "text": "¿Te ___ la verdura?"
+      },
+      "answers": ["gusta"],
+      "grammarTags": ["gustar"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.w.010",
+      "skill": "writing",
+      "type": "text-answer",
+      "instruction": "Vul me, te of le in.",
+      "prompt": {
+        "text": "A mi madre ___ gusta el vino."
+      },
+      "answers": ["le"],
+      "grammarTags": ["gustar"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.l.001",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat bestelt de vrouw?",
+      "prompt": {
+        "audio": "audio/A1/eten-en-drinken/l001.ogg"
+      },
+      "transcript": "Buenas tardes. Quiero una ensalada y un vaso de agua, por favor.",
+      "choices": ["een salade en water", "een soep en water", "een salade en wijn"],
+      "answers": ["een salade en water"],
+      "grammarTags": ["restaurant"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.l.002",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Waar houdt de man van?",
+      "prompt": {
+        "audio": "audio/A1/eten-en-drinken/l002.ogg"
+      },
+      "transcript": "Me gusta mucho la carne, pero no me gusta el pescado.",
+      "choices": ["van vis", "van vlees", "van allebei"],
+      "answers": ["van vlees"],
+      "grammarTags": ["gustar"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.l.003",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat is er als toetje?",
+      "prompt": {
+        "audio": "audio/A1/eten-en-drinken/l003.ogg"
+      },
+      "transcript": "De postre hay fruta y helado de chocolate.",
+      "choices": ["alleen fruit", "ijs en kaas", "fruit en ijs"],
+      "answers": ["fruit en ijs"],
+      "grammarTags": ["food"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.l.004",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Hoeveel sinaasappels wil de vrouw?",
+      "prompt": {
+        "audio": "audio/A1/eten-en-drinken/l004.ogg"
+      },
+      "transcript": "Quiero cinco naranjas y dos manzanas, por favor.",
+      "choices": ["vijf", "twee", "zeven"],
+      "answers": ["vijf"],
+      "grammarTags": ["numbers", "querer"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.l.005",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Hoe is de koffie?",
+      "prompt": {
+        "audio": "audio/A1/eten-en-drinken/l005.ogg"
+      },
+      "transcript": "El café está muy caliente.",
+      "choices": ["heet", "lekker", "koud"],
+      "answers": ["heet"],
+      "grammarTags": ["food"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.l.006",
+      "skill": "listening",
+      "type": "multiple-choice",
+      "instruction": "Luister. Wat wil het kind?",
+      "prompt": {
+        "audio": "audio/A1/eten-en-drinken/l006.ogg"
+      },
+      "transcript": "Mi hija quiere un bocadillo de queso y un vaso de leche.",
+      "choices": ["een broodje kaas en melk", "een broodje kaas en sap", "een broodje ham en melk"],
+      "answers": ["een broodje kaas en melk"],
+      "grammarTags": ["querer", "food"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.l.007",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/eten-en-drinken/l007.ogg"
+      },
+      "transcript": "La cuenta, por favor.",
+      "answers": ["La cuenta, por favor."],
+      "grammarTags": ["restaurant"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.l.008",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/eten-en-drinken/l008.ogg"
+      },
+      "transcript": "Me gusta mucho el chocolate.",
+      "answers": ["Me gusta mucho el chocolate."],
+      "grammarTags": ["gustar"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.l.009",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/eten-en-drinken/l009.ogg"
+      },
+      "transcript": "¿Qué quieres tomar?",
+      "answers": ["¿Qué quieres tomar?"],
+      "grammarTags": ["querer", "questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.l.010",
+      "skill": "listening",
+      "type": "dictation",
+      "instruction": "Luister en schrijf op wat je hoort.",
+      "prompt": {
+        "audio": "audio/A1/eten-en-drinken/l010.ogg"
+      },
+      "transcript": "Quiero arroz con pollo.",
+      "answers": ["Quiero arroz con pollo."],
+      "grammarTags": ["querer", "food"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.s.001",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Een koffie, alstublieft.",
+      "prompt": {
+        "text": "Een koffie, alstublieft.",
+        "audio": "audio/A1/eten-en-drinken/s001.ogg"
+      },
+      "transcript": "Un café, por favor.",
+      "answers": ["Un café, por favor."],
+      "grammarTags": ["restaurant"],
+      "placement": true
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.s.002",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik wil een glas water.",
+      "prompt": {
+        "text": "Ik wil een glas water.",
+        "audio": "audio/A1/eten-en-drinken/s002.ogg"
+      },
+      "transcript": "Quiero un vaso de agua.",
+      "answers": ["Quiero un vaso de agua."],
+      "acceptAlso": ["Yo quiero un vaso de agua."],
+      "grammarTags": ["querer"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.s.003",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Hou je van wijn?",
+      "prompt": {
+        "text": "Hou je van wijn?",
+        "audio": "audio/A1/eten-en-drinken/s003.ogg"
+      },
+      "transcript": "¿Te gusta el vino?",
+      "answers": ["¿Te gusta el vino?"],
+      "grammarTags": ["gustar", "questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.s.004",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik hou van sinaasappels.",
+      "prompt": {
+        "text": "Ik hou van sinaasappels.",
+        "audio": "audio/A1/eten-en-drinken/s004.ogg"
+      },
+      "transcript": "Me gustan las naranjas.",
+      "answers": ["Me gustan las naranjas."],
+      "acceptAlso": ["A mí me gustan las naranjas."],
+      "grammarTags": ["gustar"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.s.005",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: De menukaart, alstublieft.",
+      "prompt": {
+        "text": "De menukaart, alstublieft.",
+        "audio": "audio/A1/eten-en-drinken/s005.ogg"
+      },
+      "transcript": "La carta, por favor.",
+      "answers": ["La carta, por favor."],
+      "grammarTags": ["restaurant"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.s.006",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Voor mij de soep.",
+      "prompt": {
+        "text": "Voor mij de soep.",
+        "audio": "audio/A1/eten-en-drinken/s006.ogg"
+      },
+      "transcript": "Para mí, la sopa.",
+      "answers": ["Para mí, la sopa."],
+      "grammarTags": ["restaurant"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.s.007",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Ik hou niet van bier.",
+      "prompt": {
+        "text": "Ik hou niet van bier.",
+        "audio": "audio/A1/eten-en-drinken/s007.ogg"
+      },
+      "transcript": "No me gusta la cerveza.",
+      "answers": ["No me gusta la cerveza."],
+      "acceptAlso": ["A mí no me gusta la cerveza."],
+      "grammarTags": ["gustar"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.s.008",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Wat is er als toetje?",
+      "prompt": {
+        "text": "Wat is er als toetje?",
+        "audio": "audio/A1/eten-en-drinken/s008.ogg"
+      },
+      "transcript": "¿Qué hay de postre?",
+      "answers": ["¿Qué hay de postre?"],
+      "grammarTags": ["restaurant", "questions"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.s.009",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Wij willen twee ijsjes.",
+      "prompt": {
+        "text": "Wij willen twee ijsjes.",
+        "audio": "audio/A1/eten-en-drinken/s009.ogg"
+      },
+      "transcript": "Queremos dos helados.",
+      "answers": ["Queremos dos helados."],
+      "acceptAlso": ["Nosotros queremos dos helados.", "Nosotras queremos dos helados."],
+      "grammarTags": ["querer"],
+      "placement": false
+    },
+    {
+      "id": "nl-es.A1.eten-en-drinken.s.010",
+      "skill": "speaking",
+      "type": "speak",
+      "instruction": "Zeg in het Spaans: Wat lekker!",
+      "prompt": {
+        "text": "Wat lekker!",
+        "audio": "audio/A1/eten-en-drinken/s010.ogg"
+      },
+      "transcript": "¡Qué rico!",
+      "answers": ["¡Qué rico!"],
+      "acceptAlso": ["¡Qué rica!", "¡Qué bueno!"],
+      "grammarTags": ["food"],
+      "placement": false
+    }
+  ]
+}

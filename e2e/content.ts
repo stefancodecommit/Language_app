@@ -1,5 +1,5 @@
 /** A temporary copy of the real course content that tests may change. */
-import { cpSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { ITEMS, type Item } from './helpers.js';
@@ -7,6 +7,7 @@ import { ITEMS, type Item } from './helpers.js';
 export type ChapterFile = {
   number: number;
   title: string;
+  review: Record<string, unknown>;
   sources: Record<string, string>[];
   exercises: (Item & { placement?: boolean })[];
 };
@@ -15,6 +16,17 @@ export function copyContent() {
   const content = mkdtempSync(join(tmpdir(), 'langapp-content-'));
   cpSync('content/nl-es', join(content, 'nl-es'), { recursive: true });
   return content;
+}
+
+/** Changes every A1 chapter of a copy; chapters for which `change` returns false are removed. */
+export function editChapters(content: string, change: (c: ChapterFile) => boolean | void) {
+  const dir = join(content, 'nl-es/A1');
+  for (const name of readdirSync(dir)) {
+    const path = join(dir, name);
+    const chapter = JSON.parse(readFileSync(path, 'utf8')) as ChapterFile;
+    if (change(chapter) === false) rmSync(path);
+    else writeFileSync(path, JSON.stringify(chapter));
+  }
 }
 
 /** Adds (or replaces) chapter `n` as a copy of A1 chapter 1; returns its slug and audio folder. */

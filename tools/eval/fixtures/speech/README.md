@@ -22,7 +22,7 @@ List every file in `manifest.json` next to this README:
   "recordings": [
     {
       "file": "r001.wav",
-      "exerciseId": "nl-es.A1.s.0001",
+      "exerciseId": "nl-es.A1.kennismaken.s.001",
       "spokenCorrectly": true,
       "speaker": "S1"
     }
