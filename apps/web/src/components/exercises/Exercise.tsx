@@ -1,6 +1,7 @@
 /** Renders the component for an exercise's type; used by practice sessions and placement. */
 import { Dictation } from './Dictation.js';
 import { MultipleChoice } from './MultipleChoice.js';
+import { Recall } from './Recall.js';
 import { Speak } from './Speak.js';
 import { TextAnswer } from './TextAnswer.js';
 import { Translate } from './Translate.js';
@@ -24,6 +25,8 @@ export function Exercise(
       return <Translate {...base} />;
     case 'dictation':
       return <Dictation {...base} />;
+    case 'recall':
+      return <Recall {...base} />;
     case 'speak':
       return (
         <Speak

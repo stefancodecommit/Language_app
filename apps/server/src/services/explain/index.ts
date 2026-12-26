@@ -7,10 +7,10 @@ import type { Skill } from '@langapp/shared';
 import { AppError, invalid, notFound } from '../../errors.js';
 import { mongoose } from '../../db.js';
 import { Course } from '../../models/course.js';
-import { Exercise } from '../../models/exercise.js';
+import { Chapter } from '../../models/chapter.js';
 import { getOrCreateProfile } from '../../models/learner-profile.js';
 import { Session } from '../../models/session.js';
-import type { Ex } from '../sessions/index.js';
+import { loadExercises } from '../sessions/index.js';
 import { buildExplanationPrompt } from './prompt.js';
 import type { Explainer } from './types.js';
 import type { ReviewService } from '../review/index.js';
@@ -62,8 +62,11 @@ export function createExplanationService(deps: {
       const explainer = deps.explainer();
       if (profile.features?.explanations !== 'on' || !explainer) throw unavailable();
 
-      const e = (await Exercise.findById(attempt.exerciseId).lean()) as unknown as Ex | null;
+      const e = (await loadExercises([attempt.exerciseId])).get(attempt.exerciseId);
       if (!e) throw notFound('Deze oefening bestaat niet meer.');
+      const chapter = e.chapterId
+        ? await Chapter.findById(e.chapterId, { 'lesson.grammar.title': 1 }).lean()
+        : null;
       const course = await Course.findById(session.courseId).lean();
       const closest = attempt.closest || e.answers[0] || '';
       const words = closest.split(' ');
@@ -83,6 +86,7 @@ export function createExplanationService(deps: {
             .filter((w): w is string => !!w),
         },
         grammarTags: [...(e.grammarTags ?? [])],
+        chapterGrammar: (chapter?.lesson?.grammar as { title?: string } | undefined)?.title,
       });
 
       return {

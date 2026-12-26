@@ -44,10 +44,22 @@ export async function playRound(app: ReturnType<typeof api>, s: SessionView, rig
           .send({ exerciseId: ex.id, reason: 'no-microphone' });
       }
     } else {
-      await app
-        .post(`/sessions/${s.sessionId}/answers`)
-        .send({ exerciseId: ex.id, response: right ? ANSWERS.get(ex.id)! : 'mal' });
+      await app.post(`/sessions/${s.sessionId}/answers`).send({
+        exerciseId: ex.id,
+        response: right ? (ANSWERS.get(ex.id) ?? TERMS.get(ex.id))! : 'mal',
+      });
     }
   }
   return (await app.post(`/sessions/${s.sessionId}/complete`)).body;
 }
+
+/** vocabulary id → term, from the fixture chapter files (answers of recall exercises). */
+export const TERMS = new Map<string, string>(
+  readdirSync(join(FIXTURE_V2, 'nl-es/A1')).flatMap((f) =>
+    (
+      JSON.parse(readFileSync(join(FIXTURE_V2, 'nl-es/A1', f), 'utf8')) as {
+        lesson: { vocabulary: { id: string; term: string }[] };
+      }
+    ).lesson.vocabulary.map((v) => [v.id, v.term] as const),
+  ),
+);

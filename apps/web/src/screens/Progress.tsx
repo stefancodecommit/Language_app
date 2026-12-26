@@ -139,6 +139,22 @@ export function Progress() {
             {p.explainedReviewAccuracy !== null && (
               <p>{t('progress.explainedAccuracy', { percent: p.explainedReviewAccuracy })}</p>
             )}
+            {p.vocabularyFirstReviewAccuracy !== null && (
+              <>
+                <p>{t('progress.wordAccuracy', { percent: p.vocabularyFirstReviewAccuracy })}</p>
+                <ul>
+                  {p.vocabularyByChapter.map((c) => (
+                    <li key={c.chapterId}>
+                      {t('progress.wordAccuracyChapter', {
+                        number: c.number,
+                        title: c.title,
+                        percent: c.accuracy,
+                      })}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </section>
 
           <section aria-labelledby="placement-title">

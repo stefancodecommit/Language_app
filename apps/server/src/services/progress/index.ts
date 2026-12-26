@@ -11,11 +11,13 @@ import {
   type WeakTag,
 } from '@langapp/shared';
 import { notFound } from '../../errors.js';
+import { Chapter } from '../../models/chapter.js';
 import { Course } from '../../models/course.js';
 import { Exercise } from '../../models/exercise.js';
 import { getOrCreateProfile } from '../../models/learner-profile.js';
 import { ReviewItem } from '../../models/review-item.js';
 import { Session } from '../../models/session.js';
+import { orderChapters } from '../chapters/overview.js';
 
 const RECENT_SESSIONS = 10;
 const WEAK_TAG_MIN_ATTEMPTS = 2;
@@ -39,6 +41,34 @@ export function explainedFirstReviewAccuracy(histories: Entry[][]): number | nul
     });
   }
   return reviewed ? Math.round((100 * right) / reviewed) : null;
+}
+
+type WordItem = { chapterId?: string | null; history: Entry[] };
+
+/** SC-004 (002): of the words that were reviewed, the share answered right the first time. */
+export function vocabularyFirstReviewAccuracy(items: WordItem[]): number | null {
+  const first = items.flatMap((i) => i.history.slice(0, 1));
+  return first.length
+    ? Math.round((100 * first.filter((h) => h.result === 'correct').length) / first.length)
+    : null;
+}
+
+async function vocabularyByChapter(
+  courseId: string,
+  words: WordItem[],
+): Promise<CourseProgress['vocabularyByChapter']> {
+  const chapters = await Chapter.find({ courseId }, { level: 1, number: 1, title: 1 }).lean();
+  return orderChapters(
+    chapters.map((c) => ({
+      id: c._id as string,
+      level: c.level as Level,
+      number: c.number,
+      title: c.title,
+    })),
+  ).flatMap(({ id, number, title }) => {
+    const accuracy = vocabularyFirstReviewAccuracy(words.filter((w) => w.chapterId === id));
+    return accuracy === null ? [] : [{ chapterId: id, number, title, accuracy }];
+  });
 }
 
 export function createProgressService(deps: { now?: () => Date } = {}) {
@@ -98,7 +128,11 @@ export function createProgressService(deps: { now?: () => Date } = {}) {
         .sort((a, b) => b.errorRate - a.errorRate || b.attempts - a.attempts)
         .slice(0, WEAK_TAGS_SHOWN);
 
-      const items = await ReviewItem.find({ courseId }, { history: 1, fsrs: 1 }).lean();
+      const items = await ReviewItem.find(
+        { courseId },
+        { history: 1, fsrs: 1, kind: 1, chapterId: 1 },
+      ).lean();
+      const words = items.filter((i) => i.kind === 'vocabulary');
       return {
         courseId,
         currentLevel:
@@ -118,6 +152,8 @@ export function createProgressService(deps: { now?: () => Date } = {}) {
           recent.map((s) => s.reviewAccuracy).filter((v): v is number => typeof v === 'number'),
         ),
         explainedReviewAccuracy: explainedFirstReviewAccuracy(items.map((i) => i.history)),
+        vocabularyFirstReviewAccuracy: vocabularyFirstReviewAccuracy(words),
+        vocabularyByChapter: await vocabularyByChapter(courseId, words),
       };
     },
 

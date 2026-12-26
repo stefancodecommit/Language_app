@@ -3,6 +3,7 @@
  * and recording chapter rounds. Used by the chapter service and the session service.
  */
 import {
+  levelIndex,
   type ChapterProgressView,
   type ChapterRoundResult,
   type Level,
@@ -109,4 +110,47 @@ export async function recordChapterRound(input: {
     partsMissing: state ? partsMissing(state.partsOpened) : ['grammar', 'vocabulary', 'text'],
     nextChapterId: next,
   };
+}
+
+export type OpenedChapter = {
+  id: string;
+  level: Level;
+  /** When its vocabulary was opened, and the words in it. */
+  vocabularyOpened: Date | null;
+  wordIds: string[];
+};
+
+/**
+ * The chapters the learner has opened, most recently opened first (FR-013). A chapter that was only
+ * skipped by the placement test is not opened.
+ */
+export async function openedChapters(courseId: string): Promise<OpenedChapter[]> {
+  const progress = await ChapterProgress.find({ courseId }).lean();
+  const chapters = new Map(
+    (
+      await Chapter.find(
+        { _id: { $in: progress.map((p) => p.chapterId) } },
+        { level: 1, number: 1, 'lesson.vocabulary.id': 1 },
+      ).lean()
+    ).map((c) => [c._id as string, c]),
+  );
+  return progress
+    .flatMap((p) => {
+      const c = chapters.get(p.chapterId);
+      const parts = Object.values(p.partsOpened ?? {}).filter((d): d is Date => d instanceof Date);
+      if (!c || (p.status === 'skipped' && !parts.length && !p.sessions)) return [];
+      return {
+        id: p.chapterId,
+        level: c.level as Level,
+        number: c.number,
+        openedAt: Math.min(...(parts.length ? parts : [p.startedAt]).map((d) => d.getTime())),
+        vocabularyOpened: p.partsOpened?.vocabulary ?? null,
+        wordIds: (c.lesson!.vocabulary as { id: string }[]).map((v) => v.id),
+      };
+    })
+    .sort(
+      (a, b) =>
+        b.openedAt - a.openedAt || levelIndex(b.level) - levelIndex(a.level) || b.number - a.number,
+    )
+    .map(({ id, level, vocabularyOpened, wordIds }) => ({ id, level, vocabularyOpened, wordIds }));
 }

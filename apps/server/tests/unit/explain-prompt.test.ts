@@ -70,4 +70,10 @@ describe('buildExplanationPrompt', () => {
     expect(r.user).toMatch(/bijna goed/i);
     expect(r.user).toMatch(/accent/i);
   });
+
+  it("gives the chapter's grammar title as context, only for chapter exercises", () => {
+    const r = buildExplanationPrompt({ ...input, chapterGrammar: 'Het werkwoord ser' });
+    expect(r.user).toContain('Grammatica van dit hoofdstuk: "Het werkwoord ser"');
+    expect(user).not.toContain('Grammatica van dit hoofdstuk');
+  });
 });

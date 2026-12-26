@@ -13,7 +13,7 @@ export type Item = {
   choices?: string[];
 };
 
-/** Every exercise in the content: format-1 level files and format-2 chapter files (002). */
+/** Every exercise and chapter word in the content: format-1 level files and format-2 chapters. */
 export const ITEMS = new Map<string, Item>(
   LEVELS.flatMap((level) => {
     const files: string[] = [];
@@ -23,11 +23,20 @@ export const ITEMS = new Map<string, Item>(
         files.push(`content/nl-es/${level}/${f}`);
       }
     }
-    return files.flatMap((file) =>
-      (JSON.parse(readFileSync(file, 'utf8')) as { exercises: Item[] }).exercises.map(
-        (e) => [e.id, e] as const,
-      ),
-    );
+    return files.flatMap((file) => {
+      const content = JSON.parse(readFileSync(file, 'utf8')) as {
+        exercises: Item[];
+        lesson?: { vocabulary: { id: string; term: string }[] };
+      };
+      // Chapter words come back as recall exercises (002 US3).
+      const words = (content.lesson?.vocabulary ?? []).map((v): Item => ({
+        id: v.id,
+        skill: 'writing',
+        type: 'recall',
+        answers: [v.term],
+      }));
+      return [...content.exercises, ...words].map((e) => [e.id, e] as const);
+    });
   }),
 );
 

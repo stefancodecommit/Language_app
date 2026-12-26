@@ -20,6 +20,8 @@ export type ExplanationInput = {
   result: 'incorrect' | 'almost';
   diff: { category: AnswerDiff['category']; words: string[] };
   grammarTags: string[];
+  /** Title of the grammar explained in the exercise's chapter (002 T046). */
+  chapterGrammar?: string | undefined;
 };
 
 export type ExplanationPrompt = { system: string; user: string; maxTokens: number };
@@ -77,6 +79,9 @@ export function buildExplanationPrompt(input: ExplanationInput): ExplanationProm
       : []),
     ...(input.grammarTags.length
       ? [`Grammaticaonderwerpen: ${input.grammarTags.join(', ')}.`]
+      : []),
+    ...(input.chapterGrammar
+      ? [`Grammatica van dit hoofdstuk: ${quote(input.chapterGrammar)}`]
       : []),
     '',
     'Schrijf nu de uitleg.',

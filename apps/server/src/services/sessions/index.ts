@@ -21,15 +21,30 @@ import { Session, type SessionDocument } from '../../models/session.js';
 import { checkAnswer, type CheckResult } from '../checker/index.js';
 import { pointsFor, reviewAccuracy, scoreSession } from '../scoring/index.js';
 import { assessRecognition, type SpeechRecogniser } from '../speech/index.js';
-import { noReviews, selectExercises, type ReviewProvider } from './select.js';
+import {
+  mixedChapters,
+  mixedPool,
+  noReviews,
+  RECENT_CHAPTERS,
+  selectExercises,
+  type PoolItem,
+  type ReviewProvider,
+} from './select.js';
 import { Chapter } from '../../models/chapter.js';
 import { selectChapterRound } from '../chapters/progress.js';
-import { recordChapterRound } from '../chapters/rounds.js';
+import { openedChapters, recordChapterRound } from '../chapters/rounds.js';
 import { chapterLevelUp, levelStatuses } from '../chapters/overview.js';
 import type { ReviewService } from '../review/index.js';
+import { checkRecall, loadRecallExercises } from '../review/recall.js';
 import { LEVEL_UP_SESSIONS, levelUpSuggestion } from '../progress/level-up.js';
 
-export type Ex = ExerciseDoc & { _id: string };
+/** A content exercise, or a recall exercise generated from a chapter word (002 FR-014). */
+export type Ex = Omit<ExerciseDoc, 'type'> & {
+  _id: string;
+  type: ExerciseView['type'];
+  /** Recall: the noun without its article, which is almost right. */
+  withoutArticle?: string | null;
+};
 
 export type SessionServiceDeps = {
   recogniser: SpeechRecogniser;
@@ -54,7 +69,7 @@ export function toExerciseView(e: Ex, isReview: boolean): ExerciseView {
   return {
     id: e._id,
     skill: e.skill as Skill,
-    type: e.type as ExerciseView['type'],
+    type: e.type,
     instruction: e.instruction,
     prompt,
     ...(e.choices?.length ? { choices: [...e.choices] } : {}),
@@ -99,7 +114,8 @@ export async function learnerFeatures() {
 
 export async function loadExercises(ids: string[]): Promise<Map<string, Ex>> {
   const docs = (await Exercise.find({ _id: { $in: ids } }).lean()) as unknown as Ex[];
-  return new Map(docs.map((d) => [d._id, d]));
+  const words: Ex[] = await loadRecallExercises(ids);
+  return new Map([...docs, ...words].map((d) => [d._id, d]));
 }
 
 async function findSession(id: string): Promise<SessionDocument> {
@@ -179,9 +195,9 @@ export function createSessionService(deps: SessionServiceDeps) {
     await s.save();
     await deps.review?.record({
       courseId: s.courseId,
-      kind: 'exercise',
+      kind: e.type === 'recall' ? 'vocabulary' : 'exercise',
       itemId: e._id,
-      chapterId: (e as { chapterId?: string | null }).chapterId ?? null,
+      chapterId: e.chapterId ?? null,
       result,
       at: now(),
     });
@@ -220,10 +236,73 @@ export function createSessionService(deps: SessionServiceDeps) {
     return courseLevels.includes(next) ? next : null;
   }
 
+  /**
+   * What a mixed session may use (002 FR-013, FR-015): exercises of the opened chapters and due
+   * words and mistakes from them; the whole level as in 001 when no chapter counts for it.
+   */
+  async function mixedCandidates(courseId: string, level: Level, levelHasChapters: boolean) {
+    const opened = await openedChapters(courseId);
+    // Words of chapters opened before cards existed, or added to the content since.
+    for (const c of opened) {
+      if (!c.vocabularyOpened) continue;
+      await deps.review?.addVocabulary({
+        courseId,
+        chapterId: c.id,
+        wordIds: c.wordIds,
+        openedAt: c.vocabularyOpened,
+      });
+    }
+    const chapters = mixedChapters(opened, level, levelHasChapters);
+    const source = levelHasChapters ? chapters : [];
+    const fields = { _id: 1, skill: 1, level: 1, chapterId: 1 };
+    const exercises = await Exercise.find(
+      source.length ? { courseId, chapterId: { $in: source } } : { courseId, level },
+      fields,
+    ).lean();
+    const pool: PoolItem[] = mixedPool(
+      exercises.map((e) => ({
+        id: e._id as string,
+        skill: e.skill as Skill,
+        level: e.level as Level,
+        chapterId: e.chapterId ?? null,
+      })),
+      source,
+    );
+
+    const due = await reviewProvider({ courseId });
+    const recent = new Set(pool.filter((p) => p.recent).map((p) => p.id));
+    const mistakes = await Exercise.find({ _id: { $in: due }, courseId }, fields).lean();
+    const words = await loadRecallExercises(due);
+    const review: PoolItem[] = [
+      ...mistakes
+        .filter((e) => {
+          if (source.length) return source.includes(e.chapterId ?? '');
+          // Review items come from the chosen level or below, never from unopened chapters
+          // once the learner has opened one.
+          const reachable = !e.chapterId || !opened.length || chapters.includes(e.chapterId);
+          return reachable && levelIndex(e.level as Level) <= levelIndex(level);
+        })
+        .map((e) => ({
+          id: e._id as string,
+          skill: e.skill as Skill,
+          ...(recent.has(e._id as string) ? { recent: true } : {}),
+        })),
+      ...words
+        .filter((w) => chapters.includes(w.chapterId))
+        .map((w) => ({
+          id: w._id,
+          skill: w.skill,
+          reviewOnly: true,
+          ...(source.slice(0, RECENT_CHAPTERS).includes(w.chapterId) ? { recent: true } : {}),
+        })),
+    ];
+    return { pool: [...pool, ...review], reviewIds: due };
+  }
+
   async function exerciseIn(s: SessionDocument, exerciseId: string): Promise<Ex> {
     requireInProgress(s);
     requireUnanswered(s, exerciseId);
-    const e = (await Exercise.findById(exerciseId).lean()) as unknown as Ex | null;
+    const e = (await loadExercises([exerciseId])).get(exerciseId);
     if (!e) throw invalid('Deze oefening bestaat niet meer.');
     return e;
   }
@@ -239,28 +318,13 @@ export function createSessionService(deps: SessionServiceDeps) {
       }
 
       const size = deps.size;
-      const pool = await Exercise.find({ courseId, level }, { _id: 1, skill: 1 }).lean();
-      const reviewIds = await reviewProvider({
+      const { pool, reviewIds } = await mixedCandidates(
         courseId,
         level,
-        limit: Math.floor((size ?? 12) * 0.3),
-      });
-      const reviewPool = reviewIds.length
-        ? await Exercise.find(
-            { _id: { $in: reviewIds }, courseId },
-            { _id: 1, skill: 1, level: 1 },
-          ).lean()
-        : [];
-      // Review items come from the chosen level or below.
-      const allowedReview = reviewPool.filter(
-        (r) => levelIndex(r.level as Level) <= levelIndex(level),
+        (course.chapterLevels as string[] | undefined)?.includes(level) ?? false,
       );
-      const items = [...pool, ...allowedReview].map((p) => ({
-        id: p._id as string,
-        skill: p.skill as Skill,
-      }));
       const picked = selectExercises({
-        pool: items,
+        pool,
         reviewIds,
         ...(size ? { size } : {}),
         ...(deps.random ? { random: deps.random } : {}),
@@ -296,10 +360,13 @@ export function createSessionService(deps: SessionServiceDeps) {
       const s = await findSession(id);
       const e = await exerciseIn(s, exerciseId);
       if (e.type === 'speak') throw invalid('Beantwoord deze oefening door te spreken.');
-      const check = checkAnswer(response, [...e.answers], {
-        acceptAlso: [...(e.acceptAlso ?? [])],
-        mode: e.type === 'multiple-choice' ? 'choice' : 'text',
-      });
+      const check =
+        e.type === 'recall'
+          ? checkRecall(e, response)
+          : checkAnswer(response, [...e.answers], {
+              acceptAlso: [...(e.acceptAlso ?? [])],
+              mode: e.type === 'multiple-choice' ? 'choice' : 'text',
+            });
       return record(s, e, { response, check });
     },
 

@@ -42,6 +42,11 @@ const progress: CourseProgress = {
   reviewItems: 7,
   reviewAccuracy: 80,
   explainedReviewAccuracy: 75,
+  vocabularyFirstReviewAccuracy: 82,
+  vocabularyByChapter: [
+    { chapterId: 'nl-es.A1.kennismaken', number: 1, title: 'Kennismaken', accuracy: 90 },
+    { chapterId: 'nl-es.A1.familie', number: 2, title: 'Familie', accuracy: 74 },
+  ],
 };
 const placement: PlacementHistory = {
   results: [
@@ -82,6 +87,8 @@ describe('progress screen', () => {
     );
     expect(screen.getByText(/3 oefeningen staan klaar om te herhalen/)).toBeInTheDocument();
     expect(screen.getByText(/Herhalingen goed beantwoord: 80%/)).toBeInTheDocument();
+    expect(screen.getByText('Woorden bij de eerste herhaling goed: 82%')).toBeInTheDocument();
+    expect(screen.getByText('Hoofdstuk 2: Familie: 74%')).toBeInTheDocument();
     const placements = screen.getByRole('region', { name: 'Niveautests' });
     expect(within(placements).getByText(/aanbevolen A2, gekozen A1/)).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
@@ -101,6 +108,8 @@ describe('progress screen', () => {
         reviewItems: 0,
         reviewAccuracy: null,
         explainedReviewAccuracy: null,
+        vocabularyFirstReviewAccuracy: null,
+        vocabularyByChapter: [],
       }),
       'GET /courses/nl-es/placement': () => ({ results: [], inProgress: null }),
     });
@@ -109,6 +118,7 @@ describe('progress screen', () => {
       await screen.findByText(/Je hebt nog geen oefensessie afgerond in Spaans/),
     ).toBeInTheDocument();
     expect(screen.queryByRole('table')).not.toBeInTheDocument();
+    expect(screen.queryByText(/Woorden bij de eerste herhaling/)).not.toBeInTheDocument();
   });
 });
 

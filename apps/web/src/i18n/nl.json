@@ -96,6 +96,8 @@
     "noReviews": "Er zijn nog geen oefeningen om te herhalen.",
     "reviewAccuracy": "Herhalingen goed beantwoord: {{percent}}%",
     "explainedAccuracy": "Fouten waarvan je de uitleg las, de eerste keer daarna goed: {{percent}}%",
+    "wordAccuracy": "Woorden bij de eerste herhaling goed: {{percent}}%",
+    "wordAccuracyChapter": "Hoofdstuk {{number}}: {{title}}: {{percent}}%",
     "placements": "Niveautests",
     "placementItem": "{{date}}: aanbevolen {{recommended}}, gekozen {{chosen}}",
     "placementItemOpen": "{{date}}: aanbevolen {{recommended}}",
@@ -141,7 +143,8 @@
     "finish": "Bekijk je resultaat",
     "notFound": "Deze oefensessie bestaat niet (meer).",
     "backHome": "Terug naar oefenen",
-    "review": "Herhaling: deze oefening ging eerder mis"
+    "review": "Herhaling: deze oefening ging eerder mis",
+    "reviewWord": "Herhaling: een woord dat je hebt geleerd"
   },
   "exercise": {
     "check": "Controleren",
@@ -164,7 +167,8 @@
     "skipSpeech": "Oefening overslaan",
     "retry_one": "Ik kon je niet goed verstaan. Probeer het nog eens (nog {{count}} poging).",
     "retry_other": "Ik kon je niet goed verstaan. Probeer het nog eens (nog {{count}} pogingen).",
-    "yourTranslationPlain": "Jouw vertaling"
+    "yourTranslationPlain": "Jouw vertaling",
+    "recallHint": "Schrijf het lidwoord erbij als het woord er een heeft."
   },
   "feedback": {
     "result": {

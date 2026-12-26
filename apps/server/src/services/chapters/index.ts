@@ -6,6 +6,7 @@ import type { ChapterView, LessonPart, SessionView } from '@langapp/shared';
 import { notFound } from '../../errors.js';
 import { Chapter } from '../../models/chapter.js';
 import { Exercise } from '../../models/exercise.js';
+import type { ReviewService } from '../review/index.js';
 import type { SessionService } from '../sessions/index.js';
 import { getProgress, neighbours, nextStepChapterId, openPart } from './rounds.js';
 
@@ -28,7 +29,12 @@ type StoredText = {
 
 const chapterNotFound = () => notFound('Dit hoofdstuk bestaat niet.');
 
-export function createChapterService(deps: { sessions: SessionService; now?: () => Date }) {
+export function createChapterService(deps: {
+  sessions: SessionService;
+  /** Spaced repetition: opened vocabulary becomes review items (002 FR-014). */
+  review?: ReviewService;
+  now?: () => Date;
+}) {
   const now = deps.now ?? (() => new Date());
 
   async function find(chapterId: string) {
@@ -89,7 +95,16 @@ export function createChapterService(deps: { sessions: SessionService; now?: () 
 
     async openPart(chapterId: string, part: LessonPart) {
       const c = await find(chapterId);
-      return openPart(c.courseId, chapterId, part, now());
+      const progress = await openPart(c.courseId, chapterId, part, now());
+      if (part === 'vocabulary') {
+        await deps.review?.addVocabulary({
+          courseId: c.courseId,
+          chapterId,
+          wordIds: (c.lesson!.vocabulary as StoredVocab[]).map((v) => v.id),
+          openedAt: new Date(progress.partsOpened.vocabulary!),
+        });
+      }
+      return progress;
     },
 
     async startSession(chapterId: string): Promise<SessionView> {

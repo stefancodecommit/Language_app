@@ -208,7 +208,7 @@ export function Session() {
           {current.isReview && (
             <p className="review-mark">
               <span aria-hidden="true">↻ </span>
-              {t('session.review')}
+              {t(current.type === 'recall' ? 'session.reviewWord' : 'session.review')}
             </p>
           )}
           <Exercise

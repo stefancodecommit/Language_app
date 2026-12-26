@@ -29,7 +29,7 @@ export function wiredApp(opts: { now: () => Date; recordingsDir?: string; tmpDir
   const app = api(
     testApp({
       sessions,
-      chapters: createChapterService({ sessions, now: opts.now }),
+      chapters: createChapterService({ sessions, review, now: opts.now }),
       explanations: createExplanationService({ explainer: () => createFakeExplainer(), review }),
       progress: createProgressService({ now: opts.now }),
       data: createDataService({

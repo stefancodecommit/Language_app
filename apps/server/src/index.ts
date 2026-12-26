@@ -130,7 +130,7 @@ export async function main(): Promise<void> {
     routers: apiRouters({
       getModels: async () => models.list(),
       sessions,
-      chapters: createChapterService({ sessions, now }),
+      chapters: createChapterService({ sessions, review, now }),
       placement: createPlacementService({ recogniser }),
       explanations: createExplanationService({ explainer, review }),
       progress: createProgressService({ now }),

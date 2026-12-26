@@ -1,11 +1,15 @@
 /**
- * Review service (T107; FR-022, research R7). Keeps one ReviewItem per course and exercise,
- * updates it after every scored answer, and provides the due items for session selection.
+ * Review service (T107; FR-022, research R7). Keeps one ReviewItem per course and exercise or
+ * chapter word (002 T042), updates it after every scored answer, and provides the due items for
+ * session selection.
  */
+import { createEmptyCard } from 'ts-fsrs';
 import type { Result } from '@langapp/shared';
 import { ReviewItem, type ReviewItemDocument } from '../../models/review-item.js';
 import type { ReviewProvider } from '../sessions/select.js';
 import { scheduleReview, type Card } from './schedule.js';
+
+const FIRST_VOCABULARY_REVIEW_MS = 24 * 60 * 60 * 1000;
 
 const toCard = (item: ReviewItemDocument): Card =>
   ({
@@ -36,22 +40,47 @@ const fromCard = (c: Card) => ({
 export function createReviewService(deps: { now?: () => Date } = {}) {
   const now = deps.now ?? (() => new Date());
 
-  /** Due items for a course, most overdue first. */
-  const dueProvider: ReviewProvider = async ({ courseId, limit }) => {
-    if (limit <= 0) return [];
-    const due = await ReviewItem.find(
-      { courseId, kind: 'exercise', 'fsrs.due': { $lte: now() } },
-      { itemId: 1 },
-    )
+  /** All due items of a course, most overdue first; the session keeps those it may use. */
+  const dueProvider: ReviewProvider = async ({ courseId }) => {
+    const due = await ReviewItem.find({ courseId, 'fsrs.due': { $lte: now() } }, { itemId: 1 })
       .sort({ 'fsrs.due': 1 })
-      // More than needed: the session drops items above the chosen level.
-      .limit(limit * 4)
       .lean();
     return due.map((d) => d.itemId);
   };
 
   return {
     dueProvider,
+
+    /**
+     * One card per word of a chapter whose vocabulary was opened, first due a day later so the
+     * words do not flood the next session (002 FR-014, C9). Existing cards are left alone.
+     */
+    async addVocabulary(input: {
+      courseId: string;
+      chapterId: string;
+      wordIds: string[];
+      openedAt: Date;
+    }): Promise<void> {
+      const { courseId, chapterId, wordIds, openedAt } = input;
+      const existing = await ReviewItem.distinct('itemId', {
+        courseId,
+        kind: 'vocabulary',
+        itemId: { $in: wordIds },
+      });
+      const missing = wordIds.filter((id) => !existing.includes(id));
+      if (!missing.length) return;
+      const due = new Date(openedAt.getTime() + FIRST_VOCABULARY_REVIEW_MS);
+      const fsrs = { ...fromCard(createEmptyCard(openedAt)), due };
+      try {
+        await ReviewItem.insertMany(
+          missing.map((itemId) => ({ courseId, kind: 'vocabulary', itemId, chapterId, fsrs })),
+          { ordered: false },
+        );
+      } catch (err) {
+        // Created at the same moment by another request.
+        if ((err as { code?: number }).code !== 11000) throw err;
+      }
+    },
 
     /** Updates (or creates) the review item after a scored answer. */
     async record(input: {
@@ -95,9 +124,9 @@ export function createReviewService(deps: { now?: () => Date } = {}) {
       await item.save();
     },
 
-    /** The learner read an explanation for the latest mistake on this exercise. */
+    /** The learner read an explanation for the latest mistake on this exercise or word. */
     async markExplained(input: { courseId: string; itemId: string }) {
-      const item = await ReviewItem.findOne({ ...input, kind: 'exercise' });
+      const item = await ReviewItem.findOne(input);
       const last = item?.history.at(-1);
       if (!item || !last || last.result === 'correct') return;
       last.explained = true;

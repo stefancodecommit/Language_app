@@ -36,6 +36,19 @@ export const CourseProgress = z
     reviewAccuracy: Percent.nullable(),
     /** Share of explained mistakes answered correctly at their first review (SC-010). */
     explainedReviewAccuracy: Percent.nullable(),
+    /** Share of chapter words answered correctly at their first review (002 SC-004). */
+    vocabularyFirstReviewAccuracy: Percent.nullable(),
+    /** The same per chapter, in learning order; chapters without reviewed words are left out. */
+    vocabularyByChapter: z.array(
+      z
+        .object({
+          chapterId: z.string(),
+          number: z.number().int().min(1),
+          title: z.string(),
+          accuracy: Percent,
+        })
+        .strict(),
+    ),
   })
   .strict();
 export type CourseProgress = z.infer<typeof CourseProgress>;
